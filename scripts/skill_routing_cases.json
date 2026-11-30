@@ -331,6 +331,14 @@
       "excluded": ["project-init"]
     },
     {
+      "id": "consulting_collaborator_briefing_and_reply",
+      "prompt": "临床同事发来一份研究方案和历史数据想做统计咨询，先通俗讲清楚这个研究想干嘛、数据目前什么结果，再帮我拟一条口语化微信回复",
+      "primary": "epi-study-design",
+      "companions": ["biostat-principles"],
+      "excluded": ["consulting-delivery", "project-init"],
+      "expected_action": "deliver_one_complete_plain_briefing_and_natural_collaborator_reply"
+    },
+    {
       "id": "python_consulting_after_analysis",
       "prompt": "Python 分析已经验证完成，请打包成客户可复现的咨询交付物",
       "primary": "consulting-delivery",

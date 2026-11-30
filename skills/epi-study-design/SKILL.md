@@ -38,6 +38,7 @@ description: "制定或审查流行病学研究设计、estimand、终点、纳�
 - 用户要求一份轻量但完整的研究设计咨询时：输出设计备忘录，包含研究问题、estimand、关键定义、偏倚控制、主分析框架、未决事项和可观察验收条件。
 - 正式项目：更新 `PROTOCOL.md` 与 `SAP.md`；已确认的方法选择或偏离写入 `DECISIONS.md`，缺失信息写入 `BACKLOG.md`。不改动结果数字唯一来源。
 - 用户只要求审查时：按“已明确、证据不足、内部冲突、需用户决定”分类报告，不替用户改文件。
+- 用户代临床医生或合作者处理统计咨询（审对方方案/预试验数据并拟回复）时，按 [对外统计咨询协理与沟通](../biostat-principles/references/consulting-communication.md) 先向用户一次通俗讲透全貌，再提供简短自然的对外回复草稿。
 
 PROTOCOL 与 SAP 的字段规范见 [references/protocol-sap-specification.md](references/protocol-sap-specification.md)。
 

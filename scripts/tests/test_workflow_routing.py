@@ -1778,6 +1778,48 @@ class WorkflowRoutingTests(unittest.TestCase):
         self.assertIn("明确标注不可编辑", checklist)
         self.assertIn("小于 1 通常表示预测过于极端", checklist)
 
+    def test_consulting_communication_contract_is_single_source_and_scoped(self) -> None:
+        principles = (ROOT / "skills" / "biostat-principles" / "SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        design = (ROOT / "skills" / "epi-study-design" / "SKILL.md").read_text(
+            encoding="utf-8"
+        )
+        consulting_ref = (
+            ROOT
+            / "skills"
+            / "biostat-principles"
+            / "references"
+            / "consulting-communication.md"
+        ).read_text(encoding="utf-8")
+        cases = {
+            case["id"]: case
+            for case in json.loads(
+                (ROOT / "scripts" / "skill_routing_cases.json").read_text(
+                    encoding="utf-8"
+                )
+            )["cases"]
+        }
+
+        self.assertIn("帮他人做统计咨询", principles)
+        self.assertIn("references/consulting-communication.md", principles)
+        self.assertIn("../biostat-principles/references/consulting-communication.md", design)
+        for fragment in (
+            "先做对" if False else "通俗表达不等于降低统计标准",
+            "给用户的“一次讲透”通俗简报",
+            "讲透一次即可",
+            "给合作者的回复草稿规范",
+            "尊重临床主导权",
+            "守住统计硬边界",
+            "该场景走 `consulting-delivery`",
+        ):
+            self.assertIn(fragment, consulting_ref)
+
+        case = cases["consulting_collaborator_briefing_and_reply"]
+        self.assertEqual(case["primary"], "epi-study-design")
+        self.assertIn("biostat-principles", case["companions"])
+        self.assertIn("consulting-delivery", case["excluded"])
+
 
 if __name__ == "__main__":
     unittest.main()
