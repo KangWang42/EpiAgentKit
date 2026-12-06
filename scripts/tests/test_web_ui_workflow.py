@@ -409,6 +409,45 @@ class WebUiWorkflowTests(unittest.TestCase):
             [],
         )
 
+    def test_cross_project_ui_ergonomics_and_async_backend_contracts(self) -> None:
+        skill = (ROOT / "skills/build-web-ui/SKILL.md").read_text(encoding="utf-8")
+        design = (ROOT / "skills/build-web-ui/references/design-playbook.md").read_text(
+            encoding="utf-8"
+        )
+        components = (
+            ROOT / "skills/build-web-ui/references/interaction-components.md"
+        ).read_text(encoding="utf-8")
+        fluency = (ROOT / "skills/build-web-ui/references/data-fluency.md").read_text(
+            encoding="utf-8"
+        )
+        for fragment in (
+            "轻量语义胶囊或无框文字链接",
+            "可横向滚动胶囊条并保留滚动位置",
+            "隐藏对当前标签页无效的全局筛选或时间段栏",
+            "两条及以上非阻断提示默认折叠为单行中性摘要",
+            "轻量折叠抽屉或浮层就地维护",
+        ):
+            self.assertIn(fragment, skill)
+        for fragment in (
+            "桌面高度 `≥ 36px`、触控端 `≥ 40px`",
+            "2 条及以上无需人工介入的提示默认收进单行可展开中性摘要",
+            "动作重量分级与行内轻交互",
+            "优先折叠中间重复段",
+        ):
+            self.assertIn(fragment, design)
+        for fragment in (
+            "选中时平滑居中并在重绘后保持滚动位置",
+            "默认收起的折叠条、抽屉或底部浮层就地维护",
+            "折叠为单行中性可展开摘要",
+        ):
+            self.assertIn(fragment, components)
+        for fragment in (
+            "未提交表单草稿",
+            "202 Accepted",
+            "只返回脱敏摘要、状态与余量",
+        ):
+            self.assertIn(fragment, fluency)
+
 
 if __name__ == "__main__":
     unittest.main()
