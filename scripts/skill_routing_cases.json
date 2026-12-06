@@ -494,6 +494,20 @@
       "primary": "build-web-ui",
       "companions": [],
       "excluded": ["research-visuals", "publication-figures"]
+    },
+    {
+      "id": "build_account_pool_autologin_and_otp",
+      "prompt": "给我做一个自有账号池自动补足、无头浏览器自动登录和 TOTP/短信/邮箱接码流程，遇人机验证转人工接管",
+      "primary": "account-ops-automation",
+      "companions": [],
+      "excluded": ["chatgpt-web-collaboration", "project-init"]
+    },
+    {
+      "id": "account_ops_with_console_ui",
+      "prompt": "完善账号自动登录和接码池后端流程，并同步把管理台账号页的紧凑状态条和就地接码抽屉界面做好",
+      "primary": "account-ops-automation",
+      "companions": ["build-web-ui"],
+      "excluded": ["chatgpt-web-collaboration", "research-visuals"]
     }
   ]
 }

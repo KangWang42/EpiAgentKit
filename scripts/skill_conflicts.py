@@ -18,6 +18,13 @@ from pathlib import Path
 
 
 CONFLICT_DOMAINS = {
+    "account-ops-automation": (
+        "账号池自动补足",
+        "账号自动登录与接码",
+        "自动接码工作流",
+        "headless auto-login and otp workflow",
+        "account pool replenishment automation",
+    ),
     "chatgpt-web-collaboration": (
         "chatgpt 网页协作",
         "gpt 网页端",
