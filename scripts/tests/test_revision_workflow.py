@@ -1166,6 +1166,58 @@ class RevisionWorkflowTests(unittest.TestCase):
             FINAL_CHECK.data_readiness_check(project, findings)
             self.assertIn("readiness.hash_mismatch", {item["check"] for item in findings})
 
+    def test_docx_audit_detects_pagination_dots_and_ideographic_spaces(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            dirty = root / "dirty.docx"
+            make_docx(
+                dirty,
+                paragraphs=[],
+                body_extra=(
+                    "<w:p><w:pPr><w:keepNext/><w:keepLines/><w:pageBreakBefore/></w:pPr>"
+                    "<w:r><w:t>审稿意见\u3000正文内容</w:t></w:r></w:p>"
+                ),
+            )
+            default_findings = AUDIT_DOCX.audit(dirty)
+            default_map = {item["rule"]: item["level"] for item in default_findings}
+            self.assertEqual(default_map.get("formatting.pagination_dots"), "WARN")
+            self.assertEqual(default_map.get("formatting.ideographic_space"), "WARN")
+
+            strict_findings = AUDIT_DOCX.audit(
+                dirty,
+                requirements={
+                    "schema_version": 2,
+                    "forbid_pagination_dots": True,
+                    "forbid_ideographic_space": True,
+                },
+            )
+            strict_map = {item["rule"]: item["level"] for item in strict_findings}
+            self.assertEqual(strict_map.get("requirements.pagination_dots"), "ERROR")
+            self.assertEqual(strict_map.get("requirements.ideographic_space"), "ERROR")
+
+            clean = root / "clean.docx"
+            make_docx(
+                clean,
+                paragraphs=[],
+                body_extra=(
+                    '<w:p><w:pPr><w:keepNext w:val="0"/><w:pageBreakBefore w:val="0"/></w:pPr>'
+                    "<w:r><w:t>审稿意见：正文内容</w:t></w:r></w:p>"
+                ),
+            )
+            clean_findings = AUDIT_DOCX.audit(
+                clean,
+                requirements={
+                    "schema_version": 2,
+                    "forbid_pagination_dots": True,
+                    "forbid_ideographic_space": True,
+                },
+            )
+            clean_rules = {item["rule"] for item in clean_findings}
+            self.assertNotIn("requirements.pagination_dots", clean_rules)
+            self.assertNotIn("requirements.ideographic_space", clean_rules)
+            self.assertNotIn("formatting.pagination_dots", clean_rules)
+            self.assertNotIn("formatting.ideographic_space", clean_rules)
+
 
 if __name__ == "__main__":
     unittest.main()

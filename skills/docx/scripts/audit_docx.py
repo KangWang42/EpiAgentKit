@@ -1236,6 +1236,48 @@ def audit_delivery_requirements(
     return findings
 
 
+def is_active_ooxml_flag(node: etree._Element) -> bool:
+    value = node.get(W + "val")
+    if value is None:
+        return True
+    return value.strip().lower() not in {"0", "false", "off"}
+
+
+def inspect_pagination_dots(parts: dict[str, bytes], document: etree._Element) -> dict[str, int]:
+    counts = {"keepNext": 0, "keepLines": 0, "pageBreakBefore": 0, "style_flags": 0}
+    for tag in ("keepNext", "keepLines", "pageBreakBefore"):
+        for node in document.xpath(f".//w:pPr/w:{tag}", namespaces=NS):
+            if is_active_ooxml_flag(node):
+                counts[tag] += 1
+    for style_part in ("word/styles.xml", "word/stylesWithEffects.xml"):
+        root = parse_xml(parts, style_part)
+        if root is None:
+            continue
+        for tag in ("keepNext", "keepLines", "pageBreakBefore"):
+            for node in root.xpath(f".//w:pPr/w:{tag}", namespaces=NS):
+                if is_active_ooxml_flag(node):
+                    counts["style_flags"] += 1
+    return counts
+
+
+def inspect_ideographic_spaces(parts: dict[str, bytes]) -> tuple[int, str]:
+    total = 0
+    first_evidence = ""
+    for part_name in sorted(name for name in parts if ACTIVE_TEXT_PART.match(name)):
+        root = parse_xml(parts, part_name)
+        if root is None:
+            continue
+        for para in root.xpath(".//w:p", namespaces=NS):
+            text = "".join(para.xpath(".//w:t/text()", namespaces=NS))
+            count = text.count("\u3000")
+            if count:
+                total += count
+                if not first_evidence:
+                    snippet = text.replace("\u3000", "[U+3000]")[:60]
+                    first_evidence = f"{location(part_name, para)}:{snippet}"
+    return total, first_evidence
+
+
 def audit(
     path: Path,
     *,
@@ -1454,6 +1496,42 @@ def audit(
                     "Inspect the source pixels, embedded format, display size, and final rendered labels manually.",
                 )
             )
+
+    pagination_counts = inspect_pagination_dots(parts, document)
+    total_doc_flags = (
+        pagination_counts["keepNext"]
+        + pagination_counts["keepLines"]
+        + pagination_counts["pageBreakBefore"]
+    )
+    forbid_dots = bool(requirements and requirements.get("forbid_pagination_dots") is True)
+    if total_doc_flags > 0 or (forbid_dots and pagination_counts["style_flags"] > 0):
+        findings.append(
+            finding(
+                "ERROR" if forbid_dots else "WARN",
+                "requirements.pagination_dots" if forbid_dots else "formatting.pagination_dots",
+                (
+                    f"keepNext={pagination_counts['keepNext']};"
+                    f"keepLines={pagination_counts['keepLines']};"
+                    f"pageBreakBefore={pagination_counts['pageBreakBefore']};"
+                    f"style_flags={pagination_counts['style_flags']}"
+                ),
+                "Active keepNext, keepLines, or pageBreakBefore properties render black margin dots in Word/WPS and can cause awkward half-empty pages.",
+                "Remove unnecessary keepNext/keepLines/pageBreakBefore from paragraphs and styles; use an explicit <w:br w:type=\"page\"/> break only where a clean page start is required.",
+            )
+        )
+
+    ideo_count, ideo_sample = inspect_ideographic_spaces(parts)
+    forbid_ideo = bool(requirements and requirements.get("forbid_ideographic_space") is True)
+    if ideo_count > 0:
+        findings.append(
+            finding(
+                "ERROR" if forbid_ideo else "WARN",
+                "requirements.ideographic_space" if forbid_ideo else "formatting.ideographic_space",
+                f"count={ideo_count};first={ideo_sample}",
+                "Full-width ideographic spaces (U+3000) appear as exposed hollow boxes or floating gaps when used as label/colon fillers in Word.",
+                "Replace U+3000 label fillers with standard Chinese punctuation (e.g. '：') or a normal single space where appropriate.",
+            )
+        )
 
     table_count = int(document.xpath("count(.//w:tbl)", namespaces=NS))
     field_count = len(field_nodes)

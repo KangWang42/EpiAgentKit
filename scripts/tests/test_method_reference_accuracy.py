@@ -250,5 +250,39 @@ class PlaceholderScanTests(unittest.TestCase):
             self.assertNotIn("[待确认]", body, relative)
 
 
+class MixedMethodsAndRevisionHardeningTests(unittest.TestCase):
+    def test_mixed_methods_reference_is_conditionally_linked_and_complete(self) -> None:
+        publishing = read("skills/academic-publishing/SKILL.md")
+        self.assertIn("references/method-mixed-methods.md", publishing)
+        mm = read("skills/academic-publishing/references/method-mixed-methods.md")
+        for fragment in (
+            "GRAMMS",
+            "COREQ",
+            "聚敛式",
+            "解释性序列",
+            "质性受访者一般资料表",
+            "直接引语",
+            "Joint Display",
+            "证据空缺",
+        ):
+            self.assertIn(fragment, mm)
+
+    def test_timeline_omnibus_and_concise_rebuttal_rules_exist(self) -> None:
+        killers = read("skills/academic-publishing/references/review-killers.md")
+        self.assertIn("伦理审批时间与资料收集时序", killers)
+        self.assertIn("资料收集结束后才发表的文献", killers)
+        self.assertIn("测量构念及统计口径", killers)
+
+        stats = read("skills/academic-publishing/references/statistical-reporting.md")
+        self.assertIn("总体检验", stats)
+        self.assertIn("单个哑变量的", stats)
+        self.assertIn("效应最强", stats)
+        self.assertIn("唯一取数问卷", stats)
+
+        sub = read("skills/academic-publishing/references/submission-materials.md")
+        self.assertIn("one compact paragraph per reviewer point", sub)
+        self.assertIn("hidden-comments rendered print view", sub)
+
+
 if __name__ == "__main__":
     unittest.main()

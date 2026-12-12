@@ -25,6 +25,10 @@
 
 连续黑白学术版式必须把 `allowed_text_colors` 明确设为 `["000000"]`；不能因为该字段省略后审计没有报错，就把颜色要求视为已满足。Pandoc 可能在 `w:hyperlink` 的运行或 `Hyperlink` 字符样式中保留 `THEME:ACCENT1` 等主题颜色，因此颜色审计要覆盖正文、题注、页眉页脚、表格和超链接的有效运行颜色及被使用样式。图像包内的像素颜色不参与这项检查。
 
+生成或整理中文 Word 稿件与审稿回复时，避免两类高频排版缺陷：
+- **页边黑点与多余强制分页**：不要在普通正文段落、表格单元格或通用样式上批量设置 `keepNext`、`keepLines` 或 `pageBreakBefore`（Word/WPS 会在这些段落左侧显示黑色小方块/圆点，并造成半页空白）；确需另起一页（如末页附表）时使用显式分页符 `<w:br w:type="page"/>`。需要严格清零时在任务清单中设 `"forbid_pagination_dots": true`。
+- **外露全角空格（`\u3000`）**：不要用全角空格替代中文标点或标签分隔（如 `审稿意见　`、`注　`），在 Word 显示格式标记或排版时会露为空白方框/断档；改用标准中文冒号（`：`）或单个普通空格（如 `表1 `、`附表 `）。需要严格清零时在任务清单中设 `"forbid_ideographic_space": true`。
+
 ## 机器可读格式
 
 ```json
@@ -33,6 +37,8 @@
   "allowed_text_colors": ["000000"],
   "allowed_fill_colors": ["FFFFFF", "AUTO"],
   "allowed_border_colors": ["000000", "AUTO"],
+  "forbid_pagination_dots": true,
+  "forbid_ideographic_space": true,
   "require_all_tables_listed": true,
   "require_all_figures_listed": true,
   "required_text": [],

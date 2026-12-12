@@ -56,6 +56,7 @@ description: "起草或结构性重写论文、学位论文部件和投稿材料
 - 实际采用 Bootstrap 或其它重抽样估计：[Bootstrap 与重抽样报告要求](references/method-resampling.md)。
 - 实际采用分位数回归：[分位数回归报告要求](references/method-quantile-regression.md)。
 - 实际构建、验证或比较预后模型、风险评分或分期系统：[预后模型与风险分层稿件要求](references/method-prognostic-models.md)。
+- 实际采用混合方法设计或包含质性访谈/文本分析部件：[混合方法与质性研究报告要求](references/method-mixed-methods.md)。
 - 采用其它专项方法：使用相应分析 skill，并由 `evidence-research` 核验方法依据和适用报告规范；不得选择名称相近的上述分支代替。
 
 “读取最少必要参考”是排除与当前稿件无关的语言、论文类型或投稿材料分支，不是跳过适用的内容规范。

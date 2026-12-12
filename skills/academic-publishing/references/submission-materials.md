@@ -66,10 +66,10 @@ Use the revision-state and response-matrix contract in
 Principles:
 - Open with a brief thank-you and a one-line summary of major changes.
 - Answer **every** numbered point, in the reviewer's order. Never skip or merge silently.
-- For each point: quote the comment → state the response → quote the exact revised text → give its location
-  (page/line or section). Show the change, do not just assert it.
+- Keep each item's `Response` concise and scannable: default to **one compact paragraph per reviewer point** (use inline numbering `(1)(2)...` when one point contains multiple sub-questions). State the action taken, key verified numbers/evidence, and exact locations without repeating the quoted revised text across multiple paragraphs, adding redundant trailing "see also" lines, or forcing per-item page breaks that create half-empty pages.
+- For each point: quote the comment → give the one-paragraph response → quote the concise before/after text that proves the change → cite its exact location (section and page/line verified against the final hidden-comments rendered print view). Show the change, do not just assert it.
 - Be courteous even when disagreeing; if declining a change, justify with evidence, not opinion.
-- Keep the manuscript and the response consistent — every claimed change must actually exist in the revision.
+- Keep the manuscript and the response consistent — every claimed change must actually exist in the revision. When handing a working revision to coauthors/advisors with red text or Word comments for factual verification, keep those marks restricted to genuinely unverified facts, list every linked section/table/reply item that must be updated together once verified, and strip all internal prompts, red text, comments, working filename suffixes, and identifying author metadata before final journal upload.
 - Record every point in `revision-state.json` with its issue type, required action, location, before/after summary,
   evidence, change id, workflow status, and response. Do not write “we added/performed/revised” until the action is verified.
 - Treat the clean manuscript as the final-visible baseline. Derive clean, marked, and response artifacts from the same change ids;
