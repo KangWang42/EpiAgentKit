@@ -110,3 +110,9 @@ python scripts/office/pack.py isolated/unpacked/ output.docx --original document
 ```
 
 完成后运行包验证，并核对关系、内容类型、图片字节、替代文字、显示尺寸和受影响页面。不得用重新打包成功替代这些检查。
+
+### 替换既有图片（含 WPS / Office 365 双媒体）与段落分页标记
+
+- 用户经 WPS 或 Office 365 编辑保存后的 `.docx`，同一 `<w:drawing>` 常同时引用 `<a:blip r:embed="..."/>`（PNG 回退）与 `<asvg:svgBlip r:embed="..."/>`（矢量 SVG 主显示）。局部替换图片时必须先检查该绘图全部关系并**同步替换 PNG 与 SVG 对应媒体文件**（否则 WPS/Word 仍优先渲染旧 SVG），同时按新图真实宽高比更新 `<wp:extent>` 与 `<a:ext>` 的 `cy` 值，防止纵向拉伸变形。
+- 直接打包修改后的 ZIP 部件时，以字符串文件名而非旧 `ZipInfo` 对象调用 `writestr(name, data)`，避免残留过期的长度、校验或标志位。
+- 段落设置 `<w:keepNext/>` 会在 Word/WPS 开启“显示编辑标记（¶）”时在段落左侧显示黑色小方块（不随打印或 PDF 导出）。若用户要求彻底消除该编辑标记，可在保留其手工编辑的前提下移除 `<w:keepNext/>`，随后导出 PDF 逐页检查是否出现孤立页底小标题或跨页拆分的图题，并对确有孤立的标题在其前补入显式 `<w:br w:type="page"/>` 分页符。
