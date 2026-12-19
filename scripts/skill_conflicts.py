@@ -169,6 +169,11 @@ CONFLICT_DOMAINS = {
         "结构图、层级图",
         "svg diagrams",
     ),
+    "sysu-master-thesis": (
+        "中山大学硕士学位论文",
+        "中山大学硕士论文格式",
+        "sysu master thesis",
+    ),
     "sysu-ppt": (
         "中山大学组会",
         "中山大学学术汇报",

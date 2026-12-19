@@ -1,0 +1,4 @@
+interface:
+  display_name: "中山大学硕士学位论文规范"
+  short_description: "按中山大学要求编排或核对硕士论文、研究结果、图表和报告"
+  default_prompt: "用 $sysu-master-thesis 核对这份结果报告，区分学校要求和项目约定，先列出需要调整的位置。"
