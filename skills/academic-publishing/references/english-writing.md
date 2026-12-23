@@ -181,9 +181,14 @@ short close. The venue and argument decide how many paragraphs or subheadings ar
 - Group findings that share evidence or an explanation; do not assign one subsection to every significant
   factor or repeat a fixed finding–comparison–mechanism–implication sequence.
 - Compare populations, measurements, analyses, and estimates rather than writing only "consistent with."
-- Offer a mechanism only when supported by data or literature; not every finding needs one.
-- State limitations in terms of their effect on bias, precision, or applicability. Add mitigation only when it
-  actually occurred, and do not force a fixed number of limitations.
+- Offer a mechanism only when supported by data or literature; not every finding needs one. Express evidentiary
+  restraint through proportionate verbs and concise hedging (e.g., "may," "suggests," "is consistent with"),
+  never by appending defensive disclaimer sentences outside the dedicated Limitations paragraph/subsection
+  (e.g., "however, in the absence of X/Y/Z assays, this cannot be considered proven" or "caution is warranted
+  due to small sample size").
+- Keep all study shortcomings strictly inside the dedicated Limitations paragraph/subsection, stating only core
+  effects on bias, precision, or applicability without technical self-defensive nitpicking. Add mitigation only
+  when it actually occurred, and do not force a fixed number of limitations.
 - Make implications proportionate to design and uncertainty.
 
 Self-check: returns to the Introduction's gap; explains each main finding; compares specifically with prior
