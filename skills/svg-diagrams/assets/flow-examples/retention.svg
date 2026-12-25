@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 560"
+  font-family="Source Han Sans SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title>随访保留式</title>
+  <desc>样式参考，内容与数字为虚构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect data-role="canvas" x="0" y="0" width="820" height="560" fill="#FFFFFF"/>
+  <rect id="baseline" data-role="flow-main" data-node-id="baseline" data-layer="main" x="230" y="30" width="260" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text data-role="flow-label" x="360" y="60.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="600">基线调查</text>
+  <text data-role="flow-label" x="360" y="86.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="400">n = 640</text>
+  <rect id="l1" data-role="flow-exclusion" data-node-id="l1" data-layer="losses" x="560" y="88" width="230" height="128" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text data-role="flow-label" x="574" y="118.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">死亡 = 14</text>
+  <text data-role="flow-label" x="574" y="144.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">迁出 = 31</text>
+  <text data-role="flow-label" x="574" y="170.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">退出 = 6</text>
+  <text data-role="flow-label" x="574" y="196.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">缺访 = 7</text>
+  <rect id="m12" data-role="flow-main" data-node-id="m12" data-layer="main" x="230" y="238" width="260" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text data-role="flow-label" x="360" y="268.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="600">完成 12 个月随访</text>
+  <text data-role="flow-label" x="360" y="294.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="400">n = 582</text>
+  <rect id="l2" data-role="flow-exclusion" data-node-id="l2" data-layer="losses" x="560" y="320" width="230" height="102" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text data-role="flow-label" x="574" y="350.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">死亡 = 11</text>
+  <text data-role="flow-label" x="574" y="376.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">迁出 = 24</text>
+  <text data-role="flow-label" x="574" y="402.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">退出 = 9</text>
+  <rect id="m24" data-role="flow-main" data-node-id="m24" data-layer="main" x="230" y="446" width="260" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.5"/>
+  <text data-role="flow-label" x="360" y="476.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="600">完成 24 个月随访</text>
+  <text data-role="flow-label" x="360" y="502.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="400">n = 545</text>
+  <text data-role="flow-label" x="178" y="262" text-anchor="end" fill="#000000" font-size="16" font-weight="400">缺 12 个月随访</text>
+  <text data-role="flow-label" x="178" y="288" text-anchor="end" fill="#000000" font-size="16" font-weight="400">但完成 24 个月随访</text>
+  <text data-role="flow-label" x="178" y="314" text-anchor="end" fill="#000000" font-size="16" font-weight="400">n = 7</text>
+  <path data-role="connector" data-arrow="true" data-source="baseline" data-target="m12" data-relation="retained" d="M360 106 V238" fill="none" stroke="#000000" stroke-width="2.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="baseline" data-target="l1" data-relation="lost" d="M360 152 H560" fill="none" stroke="#000000" stroke-width="2.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="m12" data-target="m24" data-relation="retained" d="M360 314 V446" fill="none" stroke="#000000" stroke-width="2.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="m12" data-target="l2" data-relation="lost" d="M360 371 H560" fill="none" stroke="#000000" stroke-width="2.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="baseline" data-target="m24" data-relation="returned" d="M230 68 H190 V484 H230" fill="none" stroke="#000000" stroke-width="2.25" marker-end="url(#arrow)"/>
+</svg>

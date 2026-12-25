@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 574"
+  font-family="Source Han Sans SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title>等宽铺满式</title>
+  <desc>样式参考，内容与数字为虚构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#262626"/>
+    </marker>
+  </defs>
+  <rect data-role="canvas" x="0" y="0" width="860" height="574" fill="#FFFFFF"/>
+  <rect id="admitted" data-role="flow-main" data-node-id="admitted" data-layer="main" x="30" y="30" width="800" height="52" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="430" y="61.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">住院接受康复治疗的脑卒中患者（n=1,864）</text>
+  <rect id="early" data-role="flow-exclusion" data-node-id="early" data-layer="exclusions-right" x="480" y="106" width="350" height="48" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="655" y="135.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">发病不足 6 个月（n=21）</text>
+  <rect id="age" data-role="flow-exclusion" data-node-id="age" data-layer="exclusions-left" x="30" y="166" width="350" height="48" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="205" y="195.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">年龄不足 18 岁（n=5）</text>
+  <rect id="other" data-role="flow-exclusion" data-node-id="other" data-layer="exclusions-right" x="480" y="226" width="350" height="102" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="655" y="256.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">其他诊断（n=12）</text>
+  <text data-role="flow-label" x="655" y="282.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">蛛网膜下腔出血（n=8）</text>
+  <text data-role="flow-label" x="655" y="308.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">脑外伤（n=4）</text>
+  <rect id="analysed" data-role="flow-main" data-node-id="analysed" data-layer="main" x="30" y="356" width="800" height="52" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="430" y="387.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">完成治疗和评估（n=1,826）</text>
+  <rect id="infarct" data-role="flow-terminal" data-node-id="infarct" data-layer="groups" data-size-group="g" x="30" y="468" width="380" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="220" y="498.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">脑梗死（n=934）</text>
+  <text data-role="flow-label" x="220" y="524.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">治疗后评分缺失（n=6）</text>
+  <rect id="bleed" data-role="flow-terminal" data-node-id="bleed" data-layer="groups" data-size-group="g" x="450" y="468" width="380" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="640" y="498.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">脑出血（n=892）</text>
+  <text data-role="flow-label" x="640" y="524.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">治疗前评分缺失（n=2）</text>
+  <path data-role="connector" data-arrow="true" data-source="admitted" data-target="analysed" data-relation="retained" d="M430 82 V356" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="admitted" data-target="early" data-relation="excluded" d="M430 130 H480" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="admitted" data-target="age" data-relation="excluded" d="M430 190 H380" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="admitted" data-target="other" data-relation="excluded" d="M430 277 H480" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="false" data-source="analysed" data-relation="branch-trunk" d="M430 408 V438" fill="none" stroke="#262626" stroke-width="1.5"/>
+  <path data-role="connector" data-arrow="false" data-source="analysed" data-relation="branch-trunk" d="M220 438 H640" fill="none" stroke="#262626" stroke-width="1.5"/>
+  <path data-role="connector" data-arrow="true" data-source="analysed" data-target="infarct" data-relation="group" d="M220 438 V468" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="analysed" data-target="bleed" data-relation="group" d="M640 438 V468" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 850"
+  font-family="Source Han Sans SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title>黑白经典式</title>
+  <desc>样式参考，内容与数字为虚构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#262626"/>
+    </marker>
+  </defs>
+  <rect data-role="canvas" x="0" y="0" width="860" height="850" fill="#FFFFFF"/>
+  <rect id="registry" data-role="flow-main" data-node-id="registry" data-layer="main" x="30" y="30" width="320" height="48" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="190" y="59.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">血流感染登记病例（n=1,420）</text>
+  <rect id="ineligible" data-role="flow-exclusion" data-node-id="ineligible" data-layer="exclusions" x="330" y="110" width="440" height="206" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="550" y="140.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">不符合纳入标准（n=612，43%）</text>
+  <text data-role="flow-label" x="344" y="166.98" text-anchor="start" fill="#262626" font-size="18" font-weight="600">混合感染或重复发作（n=148）</text>
+  <text data-role="flow-label" x="360" y="192.98" text-anchor="start" fill="#262626" font-size="16" font-weight="400">重复发作（n=61）</text>
+  <text data-role="flow-label" x="360" y="218.98" text-anchor="start" fill="#262626" font-size="16" font-weight="400">混合感染（n=87）</text>
+  <text data-role="flow-label" x="344" y="244.98" text-anchor="start" fill="#262626" font-size="18" font-weight="600">非目标病原体（n=464）</text>
+  <text data-role="flow-label" x="360" y="270.98" text-anchor="start" fill="#262626" font-size="16" font-weight="400">革兰阴性菌（n=352）</text>
+  <text data-role="flow-label" x="360" y="296.98" text-anchor="start" fill="#262626" font-size="16" font-weight="400">真菌（n=112）</text>
+  <rect id="eligible" data-role="flow-main" data-node-id="eligible" data-layer="main" x="30" y="350" width="320" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="190" y="380.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">符合纳入标准</text>
+  <text data-role="flow-label" x="190" y="406.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">（n=808，57%）</text>
+  <rect id="untreated" data-role="flow-exclusion" data-node-id="untreated" data-layer="exclusions" x="330" y="460" width="300" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="480" y="490.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">未接受有效治疗</text>
+  <text data-role="flow-label" x="480" y="516.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">（n=31，2%）</text>
+  <rect id="analysis" data-role="flow-main" data-node-id="analysis" data-layer="main" x="30" y="570" width="320" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="190" y="600.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">纳入分析</text>
+  <text data-role="flow-label" x="190" y="626.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">（n=777，55%）</text>
+  <rect id="short" data-role="flow-terminal" data-node-id="short" data-layer="groups" data-size-group="arms" x="30" y="734" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="145" y="764.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">短疗程（&lt;10 天）</text>
+  <text data-role="flow-label" x="145" y="790.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n=251，32%</text>
+  <rect id="medium" data-role="flow-terminal" data-node-id="medium" data-layer="groups" data-size-group="arms" x="315" y="734" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="430" y="764.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">中疗程（10–18 天）</text>
+  <text data-role="flow-label" x="430" y="790.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n=243，31%</text>
+  <rect id="long" data-role="flow-terminal" data-node-id="long" data-layer="groups" data-size-group="arms" x="600" y="734" width="230" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="715" y="764.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">长疗程（&gt;18 天）</text>
+  <text data-role="flow-label" x="715" y="790.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n=283，36%</text>
+  <path data-role="connector" data-arrow="true" data-source="registry" data-target="eligible" data-relation="retained" d="M190 78 V350" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="registry" data-target="ineligible" data-relation="excluded" d="M190 213 H330" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="eligible" data-target="analysis" data-relation="retained" d="M190 426 V570" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="eligible" data-target="untreated" data-relation="excluded" d="M190 498 H330" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="false" data-source="analysis" data-relation="branch-trunk" d="M190 646 V690" fill="none" stroke="#262626" stroke-width="1.5"/>
+  <path data-role="connector" data-arrow="false" data-source="analysis" data-relation="branch-trunk" d="M145 690 H715" fill="none" stroke="#262626" stroke-width="1.5"/>
+  <path data-role="connector" data-arrow="true" data-source="analysis" data-target="short" data-relation="group" d="M145 690 V734" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="analysis" data-target="medium" data-relation="group" d="M430 690 V734" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="analysis" data-target="long" data-relation="group" d="M715 690 V734" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 700"
+  font-family="Source Han Sans SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title>数字领先式</title>
+  <desc>样式参考，内容与数字为虚构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#6B6B6B"/>
+    </marker>
+  </defs>
+  <rect data-role="canvas" x="0" y="0" width="860" height="700" fill="#FFFFFF"/>
+  <rect id="scanned" data-role="flow-main" data-node-id="scanned" data-layer="main" x="110" y="30" width="360" height="76" rx="0" fill="#F4F4F4" stroke="#A6A6A6" stroke-width="1"/>
+  <text data-role="flow-label" x="186" y="60.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">52,640</text>
+  <text data-role="flow-label" x="194" y="60.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">接受腹部超声检查的成人</text>
+  <text data-role="flow-label" x="186" y="86.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600"></text>
+  <text data-role="flow-label" x="194" y="86.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">（2010 至 2024 年）</text>
+  <rect id="prior" data-role="flow-exclusion" data-node-id="prior" data-layer="exclusions" x="500" y="128" width="330" height="44" rx="0" fill="#F4F4F4" stroke="#A6A6A6" stroke-width="1"/>
+  <text data-role="flow-label" x="576" y="155.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">3,210</text>
+  <text data-role="flow-label" x="584" y="155.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">检查前已切除胆囊</text>
+  <rect id="organ" data-role="flow-main" data-node-id="organ" data-layer="main" x="110" y="196" width="360" height="44" rx="0" fill="#F4F4F4" stroke="#A6A6A6" stroke-width="1"/>
+  <text data-role="flow-label" x="186" y="223.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">49,430</text>
+  <text data-role="flow-label" x="194" y="223.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">保留</text>
+  <rect id="none" data-role="flow-exclusion" data-node-id="none" data-layer="exclusions" x="500" y="262" width="330" height="44" rx="0" fill="#F4F4F4" stroke="#A6A6A6" stroke-width="1"/>
+  <text data-role="flow-label" x="576" y="289.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">45,118</text>
+  <text data-role="flow-label" x="584" y="289.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">未见息肉</text>
+  <rect id="polyp" data-role="flow-main" data-node-id="polyp" data-layer="main" x="110" y="330" width="360" height="44" rx="0" fill="#F4F4F4" stroke="#A6A6A6" stroke-width="1"/>
+  <text data-role="flow-label" x="186" y="357.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">4,312</text>
+  <text data-role="flow-label" x="194" y="357.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">发现息肉</text>
+  <rect id="unsized" data-role="flow-terminal" data-node-id="unsized" data-layer="size" data-size-group="s" x="30" y="440" width="240" height="44" rx="0" fill="#F4F4F4" stroke="#A6A6A6" stroke-width="1"/>
+  <text data-role="flow-label" x="106" y="467.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">1,204</text>
+  <text data-role="flow-label" x="114" y="467.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">未记录大小</text>
+  <rect id="sized" data-role="flow-terminal" data-node-id="sized" data-layer="size" data-size-group="s" x="430" y="440" width="240" height="44" rx="0" fill="#F4F4F4" stroke="#A6A6A6" stroke-width="1"/>
+  <text data-role="flow-label" x="506" y="467.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">3,108</text>
+  <text data-role="flow-label" x="514" y="467.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">记录大小</text>
+  <rect id="followed" data-role="flow-terminal" data-node-id="followed" data-layer="followup" x="290" y="560" width="300" height="102" rx="0" fill="#F4F4F4" stroke="#A6A6A6" stroke-width="1"/>
+  <text data-role="flow-label" x="366" y="590.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">2,016</text>
+  <text data-role="flow-label" x="374" y="590.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">有随访检查</text>
+  <text data-role="flow-label" x="400" y="616.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">1,377</text>
+  <text data-role="flow-label" x="408" y="616.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">随访 1 次</text>
+  <text data-role="flow-label" x="400" y="642.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">639</text>
+  <text data-role="flow-label" x="408" y="642.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">随访 2 次及以上</text>
+  <rect id="unfollowed" data-role="flow-terminal" data-node-id="unfollowed" data-layer="followup" x="620" y="560" width="210" height="44" rx="0" fill="#F4F4F4" stroke="#A6A6A6" stroke-width="1"/>
+  <text data-role="flow-label" x="696" y="587.98" text-anchor="end" fill="#262626" font-size="18" font-weight="600">1,092</text>
+  <text data-role="flow-label" x="704" y="587.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">无随访检查</text>
+  <path data-role="connector" data-arrow="true" data-source="scanned" data-target="organ" data-relation="retained" d="M290 106 V196" fill="none" stroke="#6B6B6B" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="scanned" data-target="prior" data-relation="excluded" d="M290 150 H500" fill="none" stroke="#6B6B6B" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="organ" data-target="polyp" data-relation="retained" d="M290 240 V330" fill="none" stroke="#6B6B6B" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="organ" data-target="none" data-relation="excluded" d="M290 284 H500" fill="none" stroke="#6B6B6B" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="false" data-source="polyp" data-relation="branch-trunk" d="M290 374 V406" fill="none" stroke="#6B6B6B" stroke-width="1.25"/>
+  <path data-role="connector" data-arrow="false" data-source="polyp" data-relation="branch-trunk" d="M150 406 H550" fill="none" stroke="#6B6B6B" stroke-width="1.25"/>
+  <path data-role="connector" data-arrow="true" data-source="polyp" data-target="unsized" data-relation="group" d="M150 406 V440" fill="none" stroke="#6B6B6B" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="polyp" data-target="sized" data-relation="group" d="M550 406 V440" fill="none" stroke="#6B6B6B" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="false" data-source="sized" data-relation="branch-trunk" d="M550 484 V522" fill="none" stroke="#6B6B6B" stroke-width="1.25"/>
+  <path data-role="connector" data-arrow="false" data-source="sized" data-relation="branch-trunk" d="M440 522 H725" fill="none" stroke="#6B6B6B" stroke-width="1.25"/>
+  <path data-role="connector" data-arrow="true" data-source="sized" data-target="followed" data-relation="group" d="M440 522 V560" fill="none" stroke="#6B6B6B" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="sized" data-target="unfollowed" data-relation="group" d="M725 522 V560" fill="none" stroke="#6B6B6B" stroke-width="1.25" marker-end="url(#arrow)"/>
+</svg>

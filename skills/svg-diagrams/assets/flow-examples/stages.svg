@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 760"
+  font-family="Source Han Sans SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title>阶段标签式</title>
+  <desc>样式参考，内容与数字为虚构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#262626"/>
+    </marker>
+  </defs>
+  <rect data-role="canvas" x="0" y="0" width="960" height="760" fill="#FFFFFF"/>
+  <rect data-role="flow-stage" x="30" y="42" width="140" height="42" rx="8" fill="#C9D7EF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="100" y="69" text-anchor="middle" fill="#262626" font-size="17" font-weight="600">筛选与入组</text>
+  <rect data-role="flow-stage" x="30" y="388" width="140" height="42" rx="8" fill="#C9D7EF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="100" y="415" text-anchor="middle" fill="#262626" font-size="17" font-weight="600">随访</text>
+  <rect data-role="flow-stage" x="30" y="652" width="140" height="42" rx="8" fill="#C9D7EF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="100" y="679" text-anchor="middle" fill="#262626" font-size="17" font-weight="600">分析</text>
+  <rect id="assessed" data-role="flow-main" data-node-id="assessed" data-layer="main" x="290" y="30" width="300" height="66" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="440" y="68.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">接受资格评估（n=2,360）</text>
+  <rect id="screened" data-role="flow-exclusion" data-node-id="screened" data-layer="exclusions" x="660" y="70" width="270" height="102" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="674" y="100.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">排除（n=410）</text>
+  <text data-role="flow-label" x="674" y="126.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">• 不符合纳入标准（n=268）</text>
+  <text data-role="flow-label" x="674" y="152.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">• 拒绝参加（n=142）</text>
+  <rect id="enrolled" data-role="flow-main" data-node-id="enrolled" data-layer="main" x="290" y="200" width="300" height="50" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="440" y="230.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">入组（n=1,950）</text>
+  <rect id="device" data-role="flow-exclusion" data-node-id="device" data-layer="exclusions" x="660" y="200" width="270" height="50" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="674" y="230.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">未参加设备监测（n=320）</text>
+  <rect id="lost" data-role="flow-exclusion" data-node-id="lost" data-layer="exclusions" x="660" y="278" width="270" height="102" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="674" y="308.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">失访（n=180）</text>
+  <text data-role="flow-label" x="674" y="334.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">• 无法联系（n=117）</text>
+  <text data-role="flow-label" x="674" y="360.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">• 撤回同意（n=63）</text>
+  <rect id="followed" data-role="flow-main" data-node-id="followed" data-layer="main" x="290" y="370" width="300" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="440" y="400.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">完成随访且有设备数据</text>
+  <text data-role="flow-label" x="440" y="426.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">（n=1,450）</text>
+  <rect id="incomplete" data-role="flow-exclusion" data-node-id="incomplete" data-layer="exclusions-left" x="30" y="515" width="290" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="44" y="545.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">完整记录分析中排除（n=290）</text>
+  <text data-role="flow-label" x="44" y="571.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">• 有效佩戴不足 7 天（n=290）</text>
+  <rect id="complete" data-role="flow-terminal" data-node-id="complete" data-layer="analyses" data-size-group="a" x="290" y="640" width="210" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="395" y="670.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">完整记录分析</text>
+  <text data-role="flow-label" x="395" y="696.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">（n=1,160）</text>
+  <rect id="primary" data-role="flow-terminal" data-node-id="primary" data-layer="analyses" data-size-group="a" x="540" y="640" width="210" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="645" y="670.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">主要分析（多重插补）</text>
+  <text data-role="flow-label" x="645" y="696.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">（n=1,450）</text>
+  <path data-role="connector" data-arrow="true" data-source="assessed" data-target="enrolled" data-relation="retained" d="M440 96 V200" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="assessed" data-target="screened" data-relation="excluded" d="M440 121 H660" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="enrolled" data-target="followed" data-relation="retained" d="M440 250 V370" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="enrolled" data-target="lost" data-relation="excluded" d="M440 329 H660" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="enrolled" data-target="device" data-relation="excluded" d="M590 225 H660" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="followed" data-target="complete" data-relation="analysis" d="M395 446 V640" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="followed" data-target="incomplete" data-relation="excluded" d="M395 553 H320" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="followed" data-target="primary" data-relation="analysis" d="M570 446 V640" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

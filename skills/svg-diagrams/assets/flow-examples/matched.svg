@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 740"
+  font-family="Times New Roman, Source Han Serif SC, SimSun, serif">
+  <title>匹配队列式</title>
+  <desc>样式参考，内容与数字为虚构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#262626"/>
+    </marker>
+  </defs>
+  <rect data-role="canvas" x="0" y="0" width="900" height="740" fill="#FFFFFF"/>
+  <rect id="source" data-role="flow-main" data-node-id="source" data-layer="main" x="270" y="30" width="360" height="102" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="450" y="60.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">数据库中有 2 次以上就诊记录者</text>
+  <text data-role="flow-label" x="450" y="86.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">（2020 年 1 月至 2023 年 12 月）</text>
+  <text data-role="flow-label" x="450" y="112.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">（n=96,400）</text>
+  <rect id="prior" data-role="flow-exclusion" data-node-id="prior" data-layer="exclusions" x="540" y="166" width="330" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="554" y="196.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">排除：索引日期前已有结局诊断</text>
+  <text data-role="flow-label" x="554" y="222.98" text-anchor="start" fill="#262626" font-size="18" font-weight="400">（n=11,820）</text>
+  <rect id="population" data-role="flow-main" data-node-id="population" data-layer="main" x="330" y="286" width="240" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="450" y="316.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">研究人群</text>
+  <text data-role="flow-label" x="450" y="342.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">（n=84,580）</text>
+  <rect id="exposed" data-role="flow-terminal" data-node-id="exposed" data-layer="before" data-size-group="g" x="60" y="416" width="260" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="190" y="446.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">暴露组</text>
+  <text data-role="flow-label" x="190" y="472.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">（n=9,640）</text>
+  <rect id="unexposed" data-role="flow-terminal" data-node-id="unexposed" data-layer="before" data-size-group="g" x="580" y="416" width="260" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="710" y="446.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">非暴露组</text>
+  <text data-role="flow-label" x="710" y="472.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">（n=74,940）</text>
+  <rect id="matching" data-role="flow-note" data-node-id="matching" data-layer="method" x="330" y="520" width="240" height="102" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="450" y="550.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">1:1 倾向评分匹配</text>
+  <text data-role="flow-label" x="450" y="576.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">年龄、性别、合并症</text>
+  <text data-role="flow-label" x="450" y="602.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">和既往就诊次数</text>
+  <rect id="mexposed" data-role="flow-terminal" data-node-id="mexposed" data-layer="after" data-size-group="g" x="60" y="646" width="260" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="190" y="676.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">暴露组</text>
+  <text data-role="flow-label" x="190" y="702.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">（n=9,512）</text>
+  <rect id="munexposed" data-role="flow-terminal" data-node-id="munexposed" data-layer="after" data-size-group="g" x="580" y="646" width="260" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1"/>
+  <text data-role="flow-label" x="710" y="676.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">非暴露组</text>
+  <text data-role="flow-label" x="710" y="702.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">（n=9,512）</text>
+  <path data-role="connector" data-arrow="true" data-source="source" data-target="population" data-relation="retained" d="M450 132 V286" fill="none" stroke="#262626" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="source" data-target="prior" data-relation="excluded" d="M450 204 H540" fill="none" stroke="#262626" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="false" data-source="population" data-relation="branch-trunk" d="M450 362 V389" fill="none" stroke="#262626" stroke-width="1.25"/>
+  <path data-role="connector" data-arrow="false" data-source="population" data-relation="branch-trunk" d="M190 389 H710" fill="none" stroke="#262626" stroke-width="1.25"/>
+  <path data-role="connector" data-arrow="true" data-source="population" data-target="exposed" data-relation="group" d="M190 389 V416" fill="none" stroke="#262626" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="population" data-target="unexposed" data-relation="group" d="M710 389 V416" fill="none" stroke="#262626" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="exposed" data-target="mexposed" data-relation="matched" d="M190 492 V646" fill="none" stroke="#262626" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="unexposed" data-target="munexposed" data-relation="matched" d="M710 492 V646" fill="none" stroke="#262626" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="exposed" data-target="matching" data-relation="matching" d="M190 571 H330" fill="none" stroke="#262626" stroke-width="1.25" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="unexposed" data-target="matching" data-relation="matching" d="M710 571 H570" fill="none" stroke="#262626" stroke-width="1.25" marker-end="url(#arrow)"/>
+</svg>

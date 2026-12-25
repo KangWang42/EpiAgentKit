@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 660"
+  font-family="Source Han Sans SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title>多单位并列式</title>
+  <desc>样式参考，内容与数字为虚构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#262626"/>
+    </marker>
+  </defs>
+  <rect data-role="canvas" x="0" y="0" width="860" height="660" fill="#FFFFFF"/>
+  <rect id="records" data-role="flow-main" data-node-id="records" data-layer="main" x="30" y="30" width="400" height="102" rx="10" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="230" y="60.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">医院导出的住院记录</text>
+  <text data-role="flow-label" x="230" y="86.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">患者，n = 9,860</text>
+  <text data-role="flow-label" x="230" y="112.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">住院，n = 12,480</text>
+  <rect id="age" data-role="flow-exclusion" data-node-id="age" data-layer="exclusions" x="540" y="142" width="290" height="102" rx="10" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="685" y="172.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">年龄不足 18 岁</text>
+  <text data-role="flow-label" x="685" y="198.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">患者，n = 905</text>
+  <text data-role="flow-label" x="685" y="224.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">住院，n = 1,120</text>
+  <rect id="episodes" data-role="flow-main" data-node-id="episodes" data-layer="main" x="30" y="255" width="400" height="128" rx="10" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="230" y="285.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">成人住院，划分感染发作</text>
+  <text data-role="flow-label" x="230" y="311.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">患者，n = 8,955</text>
+  <text data-role="flow-label" x="230" y="337.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">住院，n = 11,360</text>
+  <text data-role="flow-label" x="230" y="363.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">发作，n = 13,204</text>
+  <rect id="culture" data-role="flow-exclusion" data-node-id="culture" data-layer="exclusions" x="540" y="381" width="290" height="128" rx="10" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="685" y="411.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">没有培养结果</text>
+  <text data-role="flow-label" x="685" y="437.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">患者，n = 1,105</text>
+  <text data-role="flow-label" x="685" y="463.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">住院，n = 1,540</text>
+  <text data-role="flow-label" x="685" y="489.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">发作，n = 2,310</text>
+  <rect id="included" data-role="flow-main" data-node-id="included" data-layer="main" x="30" y="506" width="400" height="128" rx="10" fill="#FFFFFF" stroke="#262626" stroke-width="1.25"/>
+  <text data-role="flow-label" x="230" y="536.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">纳入分析</text>
+  <text data-role="flow-label" x="230" y="562.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">患者，n = 7,850</text>
+  <text data-role="flow-label" x="230" y="588.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">住院，n = 9,820</text>
+  <text data-role="flow-label" x="230" y="614.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">发作，n = 10,894</text>
+  <text data-role="flow-label" x="385" y="185" text-anchor="middle" fill="#262626" font-size="16" font-weight="400">排除</text>
+  <text data-role="flow-label" x="385" y="437" text-anchor="middle" fill="#262626" font-size="16" font-weight="400">排除</text>
+  <path data-role="connector" data-arrow="true" data-source="records" data-target="episodes" data-relation="retained" d="M230 132 V255" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="records" data-target="age" data-relation="excluded" d="M230 193 H540" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="episodes" data-target="included" data-relation="retained" d="M230 383 V506" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="episodes" data-target="culture" data-relation="excluded" d="M230 445 H540" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

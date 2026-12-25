@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 590"
+  font-family="Source Han Sans SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title>旁支分析式</title>
+  <desc>样式参考，内容与数字为虚构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#262626"/>
+    </marker>
+  </defs>
+  <rect data-role="canvas" x="0" y="0" width="980" height="590" fill="#FFFFFF"/>
+  <rect id="all" data-role="flow-main" data-node-id="all" data-layer="main" x="390" y="30" width="230" height="70" rx="0" fill="#E3E3E3" stroke="#4D4D4D" stroke-width="1.25"/>
+  <text data-role="flow-label" x="505" y="70.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">18,420 人</text>
+  <rect id="linked" data-role="flow-main" data-node-id="linked" data-layer="main" x="390" y="180" width="230" height="70" rx="0" fill="#E3E3E3" stroke="#4D4D4D" stroke-width="1.25"/>
+  <text data-role="flow-label" x="505" y="220.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">17,160 人</text>
+  <rect id="genotyped" data-role="flow-main" data-node-id="genotyped" data-layer="main" x="390" y="330" width="230" height="70" rx="0" fill="#E3E3E3" stroke="#4D4D4D" stroke-width="1.25"/>
+  <text data-role="flow-label" x="505" y="370.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">14,680 人</text>
+  <rect id="unrelated" data-role="flow-main" data-node-id="unrelated" data-layer="main" x="390" y="480" width="230" height="70" rx="0" fill="#E3E3E3" stroke="#4D4D4D" stroke-width="1.25"/>
+  <text data-role="flow-label" x="505" y="520.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">12,750 人</text>
+  <rect id="unlinked" data-role="flow-exclusion" data-node-id="unlinked" data-layer="exclusions" x="710" y="107" width="240" height="70" rx="0" fill="#E3E3E3" stroke="#4D4D4D" stroke-width="1.25"/>
+  <text data-role="flow-label" x="830" y="134.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">排除 1,260 人</text>
+  <text data-role="flow-label" x="830" y="160.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">无法关联死亡登记</text>
+  <rect id="nogeno" data-role="flow-exclusion" data-node-id="nogeno" data-layer="exclusions" x="710" y="257" width="240" height="70" rx="0" fill="#E3E3E3" stroke="#4D4D4D" stroke-width="1.25"/>
+  <text data-role="flow-label" x="830" y="284.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">排除 2,480 人</text>
+  <text data-role="flow-label" x="830" y="310.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">基因分型缺失或质控未通过</text>
+  <rect id="related" data-role="flow-exclusion" data-node-id="related" data-layer="exclusions" x="710" y="407" width="240" height="70" rx="0" fill="#E3E3E3" stroke="#4D4D4D" stroke-width="1.25"/>
+  <text data-role="flow-label" x="830" y="434.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">排除 1,930 人</text>
+  <text data-role="flow-label" x="830" y="460.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">存在亲缘关系</text>
+  <text data-role="flow-label" x="150" y="188" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">观察性分析</text>
+  <rect id="observational" data-role="flow-terminal" data-node-id="observational" data-layer="analyses" x="30" y="200" width="240" height="46" rx="10" fill="#E3E3E3" stroke="#4D4D4D" stroke-width="1.25"/>
+  <text data-role="flow-label" x="150" y="228.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">结局 1,049 例</text>
+  <text data-role="flow-label" x="150" y="338" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">敏感性分析</text>
+  <rect id="sensitivity" data-role="flow-terminal" data-node-id="sensitivity" data-layer="analyses" x="30" y="350" width="240" height="46" rx="10" fill="#E3E3E3" stroke="#4D4D4D" stroke-width="1.25"/>
+  <text data-role="flow-label" x="150" y="378.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">结局 912 例</text>
+  <text data-role="flow-label" x="150" y="488" text-anchor="middle" fill="#262626" font-size="18" font-weight="600">主要分析</text>
+  <rect id="mr" data-role="flow-terminal" data-node-id="mr" data-layer="analyses" x="30" y="500" width="240" height="46" rx="10" fill="#E3E3E3" stroke="#4D4D4D" stroke-width="1.25"/>
+  <text data-role="flow-label" x="150" y="528.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">结局 791 例</text>
+  <path data-role="connector" data-arrow="true" data-source="all" data-target="linked" data-relation="retained" d="M505 100 V180" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="all" data-target="unlinked" data-relation="excluded" d="M505 142 H710" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="linked" data-target="genotyped" data-relation="retained" d="M505 250 V330" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="linked" data-target="nogeno" data-relation="excluded" d="M505 292 H710" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="genotyped" data-target="unrelated" data-relation="retained" d="M505 400 V480" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="genotyped" data-target="related" data-relation="excluded" d="M505 442 H710" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="linked" data-target="observational" data-relation="analysis" d="M390 223 H270" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="genotyped" data-target="sensitivity" data-relation="analysis" d="M390 373 H270" fill="none" stroke="#262626" stroke-width="1.5" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="unrelated" data-target="mr" data-relation="analysis" d="M390 523 H270" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>

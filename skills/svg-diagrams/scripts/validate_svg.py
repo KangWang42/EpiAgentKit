@@ -6,8 +6,10 @@ from __future__ import annotations
 import argparse
 import math
 import re
+import statistics
 import struct
 import sys
+import unicodedata
 import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
@@ -21,55 +23,8 @@ SEMANTIC_CATEGORIES = {
     "outcome",
     "nonlinear",
 }
-TONE_PALETTE = {
-    "primary": {
-        "fill": "#E7F1ED",
-        "stroke": {"#9FC7BB", "#3D7467"},
-        "title": "#28594F",
-    },
-    "secondary": {
-        "fill": "#F8F1E6",
-        "stroke": {"#D8B57A", "#B98543"},
-        "title": "#7A582E",
-    },
-    "critical": {
-        "fill": "#F7E8E6",
-        "stroke": {"#D9A29C", "#B45F55"},
-        "title": "#8F3F38",
-    },
-    "neutral": {
-        "fill": "#F5F5F3",
-        "stroke": {"#D2D4D0", "#A7AAA5"},
-        "title": "#333A37",
-    },
-}
-JOURNAL_FLOW = {
-    "canvas": "#FFFFFF",
-    "main_fill": "#E7F1ED",
-    "main_stroke": "#3D7467",
-    "exclusion_fill": "#F8F1E6",
-    "exclusion_stroke": "#B98543",
-    "critical_fill": "#F7E8E6",
-    "critical_stroke": "#B45F55",
-    "text": "#333A37",
-    "connector": "#737B77",
-}
-NEUTRALS = {
-    "#FFFFFF",
-    "#FDFDFB",
-    "#F5F5F3",
-    "#D2D4D0",
-    "#A7AAA5",
-    "#737B77",
-    "#68716D",
-    "#333A37",
-}
-ALLOWED_COLORS = (
-    NEUTRALS
-    | {tone["fill"] for tone in TONE_PALETTE.values()}
-    | {tone["title"] for tone in TONE_PALETTE.values()}
-    | set().union(*(tone["stroke"] for tone in TONE_PALETTE.values()))
-)
+TONES = {"primary", "secondary", "accent", "critical", "neutral"}
+FLOW_NODE_ROLES = {"flow-main", "flow-exclusion", "flow-terminal", "flow-note"}
 COLOR_RE = re.compile(r"#[0-9A-Fa-f]{3,8}\b")
 NUMBER_RE = re.compile(r"[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?")
 PATH_TOKEN_RE = re.compile(r"[A-Za-z]|[-+]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?")
@@ -79,7 +34,33 @@ SEMANTIC_NODE_ROLES = {
     "flow-main",
     "flow-exclusion",
     "flow-terminal",
+    "flow-note",
 }
+BOX_ROLES = FLOW_NODE_ROLES | {"card", "flow-stage"}
+GEOMETRY_TOLERANCE = 1e-6
+# Both limits are multiples of font size, so they hold at any canvas scale.
+MIN_TEXT_PADDING_EM = 0.4
+MIN_NODE_GAP_EM = 0.75
+# Advance widths of Arial and Times New Roman for ASCII 32 to 126, in 1/1000 em.
+SANS_WIDTHS = (
+    278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278,
+    556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556,
+    1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778,
+    667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556,
+    333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556,
+    556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584,
+)
+SERIF_WIDTHS = (
+    250, 333, 408, 500, 500, 833, 778, 180, 333, 333, 500, 564, 250, 333, 250, 278,
+    500, 500, 500, 500, 500, 500, 500, 500, 500, 500, 278, 278, 564, 564, 564, 444,
+    921, 722, 667, 667, 722, 611, 556, 722, 722, 333, 389, 722, 611, 889, 722, 722,
+    556, 722, 667, 556, 611, 722, 722, 944, 722, 722, 611, 333, 278, 333, 469, 500,
+    333, 444, 500, 444, 500, 444, 333, 500, 500, 278, 278, 500, 278, 778, 500, 500,
+    500, 500, 333, 389, 278, 500, 500, 722, 500, 500, 444, 480, 200, 480, 541,
+)
+
+
+Box = tuple[float, float, float, float]
 
 
 def local_name(tag: str) -> str:
@@ -448,6 +429,145 @@ def validate_preview(
     return problems, summary
 
 
+def style_conflicts(styles: dict[str, set[tuple[str | None, ...]]]) -> list[str]:
+    """Report roles or tones that change color within one figure."""
+    return [
+        f"{key} uses inconsistent colors: {sorted(map(str, values))}"
+        for key, values in styles.items()
+        if len(values) > 1
+    ]
+
+
+def size_group_problems(
+    size_groups: dict[str, list[tuple[float, float, str]]],
+) -> list[str]:
+    problems: list[str] = []
+    for size_group, nodes in size_groups.items():
+        if len({(round(width, 6), round(height, 6)) for width, height, _ in nodes}) > 1:
+            labels = ", ".join(label for _, _, label in nodes)
+            problems.append(
+                f"nodes in data-size-group={size_group!r} are not equal-sized: {labels}"
+            )
+    return problems
+
+
+def text_width(text: str, size: float, weight: float, family: str) -> float:
+    """Estimate rendered width from font metrics; fallback fonts can differ by a few percent."""
+    widths = SANS_WIDTHS if "sans" in family.lower() else SERIF_WIDTHS
+    bold = 1.06 if weight >= 600 else 1.0
+    units = 0.0
+    for char in text:
+        if " " <= char <= "~":
+            units += widths[ord(char) - 32] * bold
+        elif unicodedata.east_asian_width(char) in {"W", "F"}:
+            units += 1000
+        elif not unicodedata.combining(char):
+            units += 550
+    return units / 1000 * size
+
+
+def text_lines(root: ET.Element) -> list[tuple[str, Box, float]]:
+    """Return (text, estimated bounds, font size) per visual line, skipping transformed groups."""
+    lines: list[tuple[str, Box, float]] = []
+
+    def styled(element: ET.Element, inherited: dict[str, str]) -> dict[str, str]:
+        names = ("font-size", "font-weight", "font-family", "text-anchor", "dominant-baseline")
+        return inherited | {name: value for name in names if (value := prop(element, name))}
+
+    def add(text: str, x: float, y: float, style: dict[str, str]) -> None:
+        text = " ".join(text.split())
+        size = number(style.get("font-size"))
+        if not text or not size:
+            return
+        raw_weight = style.get("font-weight", "400")
+        weight = 700.0 if raw_weight == "bold" else number(raw_weight) or 400.0
+        width = text_width(text, size, weight, style.get("font-family", ""))
+        left = x - width * {"middle": 0.5, "end": 1.0}.get(style.get("text-anchor", ""), 0.0)
+        if style.get("dominant-baseline") in {"middle", "central"}:
+            y += 0.35 * size
+        lines.append((text, (left, y - 0.72 * size, left + width, y + 0.21 * size), size))
+
+    def walk(element: ET.Element, inherited: dict[str, str]) -> None:
+        if element.get("transform") or local_name(element.tag) == "defs":
+            return
+        style = styled(element, inherited)
+        if local_name(element.tag) != "text":
+            for child in element:
+                walk(child, style)
+            return
+        x, y = number(element.get("x")) or 0.0, number(element.get("y")) or 0.0
+        text, line_style = element.text or "", style
+        for child in element:
+            # A <tspan> with its own position starts a line; otherwise it continues the current one.
+            if any(child.get(name) for name in ("x", "y", "dy")):
+                add(text, x, y, line_style)
+                text, line_style = "", styled(child, style)
+                size = number(line_style.get("font-size")) or 0.0
+                x = number(child.get("x")) if child.get("x") else x
+                y = number(child.get("y")) if child.get("y") else y
+                shift = number(child.get("dy")) or 0.0
+                y += shift * size if (child.get("dy") or "").strip().endswith("em") else shift
+            text += "".join(child.itertext()) + (child.tail or "")
+        add(text, x, y, line_style)
+
+    walk(root, {})
+    return lines
+
+
+def rect_bounds(element: ET.Element) -> Box | None:
+    x, y = number(element.get("x")) or 0.0, number(element.get("y")) or 0.0
+    width, height = number(element.get("width")), number(element.get("height"))
+    if local_name(element.tag) != "rect" or width is None or height is None:
+        return None
+    return x, y, x + width, y + height
+
+
+def validate_spacing(root: ET.Element, profile: str) -> list[str]:
+    """Report text crowding its box border and boxes crowding each other."""
+    problems: list[str] = []
+    nodes = [
+        (bounds, element_label(element))
+        for element in root.iter()
+        if element.get("data-role") in BOX_ROLES
+        and (bounds := rect_bounds(element)) is not None
+    ]
+    lines = text_lines(root)
+
+    for text, (left, top, right, bottom), size in lines:
+        center_y = (top + bottom) / 2
+        for box, label in nodes:
+            overlap = min(right, box[2]) - max(left, box[0])
+            if not box[1] <= center_y <= box[3] or overlap < (right - left) / 2:
+                continue
+            padding = min(left - box[0], box[2] - right, top - box[1], box[3] - bottom)
+            if padding < MIN_TEXT_PADDING_EM * size:
+                problems.append(
+                    f"text too close to box edge: {text!r} in {label} has about {padding:.1f} px, "
+                    f"needs {MIN_TEXT_PADDING_EM * size:.1f}; widen the box or shorten the text"
+                )
+
+    if not lines:
+        return problems
+    min_gap = MIN_NODE_GAP_EM * statistics.median(size for _, _, size in lines)
+    for i, (first, label_a) in enumerate(nodes):
+        for second, label_b in nodes[i + 1 :]:
+            gap_x = max(first[0], second[0]) - min(first[2], second[2])
+            gap_y = max(first[1], second[1]) - min(first[3], second[3])
+            gap = max(gap_x, gap_y)
+            # Editorial cards may be nested, and grid cells may share an edge.
+            if profile == "editorial" and gap <= GEOMETRY_TOLERANCE:
+                continue
+            if gap < -GEOMETRY_TOLERANCE:
+                problems.append(f"flow boxes overlap: {label_a}, {label_b}")
+                continue
+            if gap < min_gap - GEOMETRY_TOLERANCE:
+                problems.append(
+                    f"boxes too close: {label_a}, {label_b} are {gap:.1f} px apart, "
+                    f"need {min_gap:.1f}"
+                )
+    return problems
+
+
 def validate_editorial(
     root: ET.Element,
     purpose: str | None,
@@ -460,8 +580,8 @@ def validate_editorial(
 ) -> list[str]:
     problems: list[str] = []
     categories: set[str] = set()
-    tones: set[str] = set()
     size_groups: dict[str, list[tuple[float, float, str]]] = defaultdict(list)
+    styles: dict[str, set[tuple[str | None, ...]]] = defaultdict(set)
     node_titles: dict[str, float] = {}
     semantic_nodes = 0
     canvases = 0
@@ -489,11 +609,9 @@ def validate_editorial(
             raw = prop(element, attribute)
             if not raw:
                 continue
-            matches = COLOR_RE.findall(raw)
-            for match in matches:
-                normalized = match.upper()
-                if len(normalized) != 7 or normalized not in ALLOWED_COLORS:
-                    problems.append(f"color outside editorial palette on {label}: {match}")
+            for match in COLOR_RE.findall(raw):
+                if len(match) != 7:
+                    problems.append(f"color must use #RRGGBB on {label}: {match}")
             if re.search(r"\b(?:rgb|rgba|hsl|hsla)\s*\(", raw, re.I):
                 problems.append(f"non-hex color is not allowed on {label}: {raw}")
 
@@ -504,33 +622,25 @@ def validate_editorial(
                 categories.add(category)
 
         if tone:
-            if tone not in TONE_PALETTE:
+            if tone not in TONES:
                 problems.append(f"unknown data-tone on {label}: {tone}")
-            else:
-                tones.add(tone)
 
         if role == "canvas":
             canvases += 1
-            expected = {"#FFFFFF"} if purpose == "paper" else {"#FFFFFF", "#FDFDFB"}
-            actual = color(prop(element, "fill"))
-            if actual not in expected:
-                problems.append(f"canvas fill must be one of {sorted(expected)}: {label}")
+            if color(prop(element, "fill")) != "#FFFFFF":
+                problems.append(f"canvas fill must be #FFFFFF: {label}")
 
         if role in {"card", "nested-layer"}:
             semantic_nodes += 1
             if category not in SEMANTIC_CATEGORIES:
                 problems.append(f"semantic node lacks valid data-category: {label}")
                 continue
-            if tone not in TONE_PALETTE:
+            if tone not in TONES:
                 problems.append(f"semantic node lacks valid data-tone: {label}")
                 continue
-            actual_fill = color(prop(element, "fill"))
-            actual_stroke = color(prop(element, "stroke"))
-            expected = TONE_PALETTE[tone]
-            if actual_fill != expected["fill"]:
-                problems.append(f"tone fill mismatch on {label}")
-            if actual_stroke not in expected["stroke"]:
-                problems.append(f"tone stroke mismatch on {label}")
+            styles[f"data-tone={tone!r}"].add(
+                (color(prop(element, "fill")), color(prop(element, "stroke")))
+            )
             stroke_width = number(prop(element, "stroke-width"))
             if stroke_width is None or not 0.8 <= stroke_width <= 1.5:
                 problems.append(f"card border must be 0.8 to 1.5 px on {label}")
@@ -552,12 +662,12 @@ def validate_editorial(
         if role == "node-title":
             if category not in SEMANTIC_CATEGORIES:
                 problems.append(f"node title lacks valid data-category: {label}")
-            elif tone not in TONE_PALETTE:
+            elif tone not in TONES:
                 problems.append(f"node title lacks valid data-tone: {label}")
             else:
-                actual_title = color(prop(element, "fill"))
-                if actual_title != TONE_PALETTE[tone]["title"]:
-                    problems.append(f"title color mismatch on {label}")
+                styles[f"node titles with data-tone={tone!r}"].add(
+                    (color(prop(element, "fill")),)
+                )
             weight = number(prop(element, "font-weight"))
             if weight is None or not 550 <= weight <= 700:
                 problems.append(f"node title weight must be 550 to 700 on {label}")
@@ -571,8 +681,7 @@ def validate_editorial(
                 problems.append(f"node title is empty: {label}")
 
         if role == "node-subtitle":
-            if color(prop(element, "fill")) != "#68716D":
-                problems.append(f"subtitle color must be #68716D on {label}")
+            styles["node subtitles"].add((color(prop(element, "fill")),))
             weight = number(prop(element, "font-weight"))
             if weight is not None and not 350 <= weight <= 450:
                 problems.append(f"subtitle weight must be regular on {label}")
@@ -587,15 +696,14 @@ def validate_editorial(
             if min_font_size is not None and (size is None or size < min_font_size):
                 problems.append(f"font size below {min_font_size:g} on {label}")
             family = prop(element, "font-family") or inherited_font
-            if "sans-serif" not in family.lower():
-                problems.append(f"text does not declare a sans-serif fallback: {label}")
+            if "serif" not in family.lower():
+                problems.append(f"text does not declare a serif or sans-serif fallback: {label}")
 
         if role in {"connector", "axis", "axis-tick"}:
-            if color(prop(element, "stroke")) != "#737B77":
-                problems.append(f"connector stroke must be #737B77 on {label}")
+            styles["connectors and axes"].add((color(prop(element, "stroke")),))
             stroke_width = number(prop(element, "stroke-width"))
-            if stroke_width is None or not 1.5 <= stroke_width <= 2.0:
-                problems.append(f"connector width must be 1.5 to 2 px on {label}")
+            if stroke_width is None or not 1.0 <= stroke_width <= 2.5:
+                problems.append(f"connector width must be 1 to 2.5 px on {label}")
             if not allow_diagonal and not connector_is_orthogonal(element):
                 problems.append(f"connector is not orthogonal: {label}")
             arrow_default = role in {"connector", "axis"}
@@ -614,21 +722,9 @@ def validate_editorial(
         problems.append(
             f"semantic category count {len(categories)} exceeds maximum {max_categories}"
         )
-    chromatic_tones = tones - {"neutral"}
-    if len(chromatic_tones) > 3:
-        problems.append(
-            f"chromatic tone count {len(chromatic_tones)} exceeds maximum 3"
-        )
 
-    for size_group, cards in size_groups.items():
-        widths = {round(width, 6) for width, _, _ in cards}
-        heights = {round(height, 6) for _, height, _ in cards}
-        if len(widths) > 1 or len(heights) > 1:
-            labels = ", ".join(label for _, _, label in cards)
-            problems.append(
-                f"cards in data-size-group={size_group!r} are not equal-sized: {labels}"
-            )
-
+    problems.extend(size_group_problems(size_groups))
+    problems.extend(style_conflicts(styles))
     return problems
 
 
@@ -637,20 +733,23 @@ def validate_journal_flow(
     purpose: str | None,
     min_font_size: float | None,
     allow_diagonal: bool,
-) -> list[str]:
-    """Validate restrained journal-style cohort and participant flow diagrams."""
+) -> tuple[list[str], list[str]]:
+    """Return errors, plus style suggestions that a deliberate design may ignore."""
     problems: list[str] = []
+    suggestions: list[str] = []
     canvases = 0
     flow_nodes = 0
-    main_centers: list[tuple[float, str]] = []
-    layer_nodes: dict[tuple[str, str], list[tuple[float, float, str]]] = defaultdict(list)
+    node_ids: dict[str, str] = {}
+    connected: set[str] = set()
+    main_centers: dict[str, set[float]] = defaultdict(set)
+    size_groups: dict[str, list[tuple[float, float, str]]] = defaultdict(list)
+    styles: dict[str, set[tuple[str | None, ...]]] = defaultdict(set)
+    stage_columns: set[tuple[float, float]] = set()
     inherited_font = prop(root, "font-family") or ""
-    allowed = set(JOURNAL_FLOW.values())
 
     for element in root.iter():
         name = local_name(element.tag)
         role = element.get("data-role")
-        tone = element.get("data-tone")
         label = element_label(element)
 
         if name in {"linearGradient", "radialGradient"}:
@@ -666,20 +765,15 @@ def validate_journal_flow(
             raw = prop(element, attribute)
             if not raw or raw.lower() in {"none", "currentcolor"}:
                 continue
-            if re.search(r"\b(?:rgb|rgba|hsl|hsla)\s*\(", raw, re.I):
+            if color(raw) is None:
                 problems.append(f"non-hex color is not allowed on {label}: {raw}")
-            for match in COLOR_RE.findall(raw):
-                normalized = match.upper()
-                if len(normalized) != 7 or normalized not in allowed:
-                    problems.append(f"color outside journal-flow palette on {label}: {match}")
 
         if role == "canvas":
             canvases += 1
-            if color(prop(element, "fill")) != JOURNAL_FLOW["canvas"]:
+            if color(prop(element, "fill")) != "#FFFFFF":
                 problems.append(f"journal-flow canvas must be #FFFFFF: {label}")
 
-        if role in {"flow-main", "flow-exclusion", "flow-terminal"}:
-            flow_nodes += 1
+        if role in FLOW_NODE_ROLES or role == "flow-stage":
             if name != "rect":
                 problems.append(f"flow node must be a <rect>: {label}")
                 continue
@@ -688,63 +782,56 @@ def validate_journal_flow(
             x = number(element.get("x"))
             radius = number(element.get("rx")) or 0.0
             stroke_width = number(prop(element, "stroke-width"))
-            if None in {width, height, x}:
+            if width is None or height is None or x is None:
                 problems.append(f"flow node needs numeric x, width, and height: {label}")
                 continue
-            if not 0 <= radius <= 2:
-                problems.append(f"flow node radius must be 0 to 2 px on {label}")
-            if stroke_width is None or not 1.0 <= stroke_width <= 1.5:
-                problems.append(f"flow node border must be 1 to 1.5 px on {label}")
+            if not 0 <= radius <= 10:
+                suggestions.append(f"flow node radius is usually 0 to 10 px on {label}")
+            if stroke_width is None or not 1.0 <= stroke_width <= 2.0:
+                problems.append(f"flow node border must be 1 to 2 px on {label}")
+            tone = element.get("data-tone")
+            styles[f"{role} with data-tone={tone!r}" if tone else role].add(
+                (color(prop(element, "fill")), color(prop(element, "stroke")))
+            )
 
-            if role == "flow-exclusion":
-                if tone not in {None, "secondary"}:
-                    problems.append(f"flow-exclusion must use data-tone='secondary': {label}")
-                expected_fill = JOURNAL_FLOW["exclusion_fill"]
-                expected_stroke = JOURNAL_FLOW["exclusion_stroke"]
-            elif role == "flow-terminal" and tone == "critical":
-                expected_fill = JOURNAL_FLOW["critical_fill"]
-                expected_stroke = JOURNAL_FLOW["critical_stroke"]
+            if role == "flow-stage":
+                stage_columns.add((round(x, 6), round(width, 6)))
+                continue
+
+            flow_nodes += 1
+            node_id = element.get("data-node-id")
+            if node_id:
+                node_ids[node_id] = label
             else:
-                if tone not in {None, "primary"}:
-                    problems.append(
-                        f"{role} must use data-tone='primary' or a critical terminal: {label}"
-                    )
-                expected_fill = JOURNAL_FLOW["main_fill"]
-                expected_stroke = JOURNAL_FLOW["main_stroke"]
-            if color(prop(element, "fill")) != expected_fill:
-                problems.append(f"flow node fill mismatch on {label}")
-            if color(prop(element, "stroke")) != expected_stroke:
-                problems.append(f"flow node stroke mismatch on {label}")
-
+                problems.append(f"flow node lacks data-node-id: {label}")
             layer = element.get("data-layer")
             if not layer:
                 problems.append(f"flow node lacks data-layer: {label}")
-            else:
-                layer_nodes[(role, layer)].append((width, height, label))
-            if role == "flow-main":
-                main_centers.append((x + width / 2, label))
+            elif role == "flow-main":
+                main_centers[layer].add(round(x + width / 2, 6))
+            size_group = element.get("data-size-group")
+            if size_group:
+                size_groups[size_group].append((width, height, label))
 
         if name == "text":
-            if color(prop(element, "fill")) != JOURNAL_FLOW["text"]:
-                problems.append(
-                    f"journal-flow text must use {JOURNAL_FLOW['text']}: {label}"
-                )
             size = number(prop(element, "font-size"))
             if min_font_size is not None and (size is None or size < min_font_size):
                 problems.append(f"font size below {min_font_size:g} on {label}")
             weight = number(prop(element, "font-weight"))
-            if weight is not None and not 400 <= weight <= 550:
-                problems.append(f"journal-flow text weight must be 400 to 550 on {label}")
+            if weight is not None and not 400 <= weight <= 700:
+                problems.append(f"journal-flow text weight must be 400 to 700 on {label}")
             family = prop(element, "font-family") or inherited_font
-            if "sans-serif" not in family.lower():
-                problems.append(f"text does not declare a sans-serif fallback: {label}")
+            if "serif" not in family.lower():
+                problems.append(f"text does not declare a serif or sans-serif fallback: {label}")
 
         if role == "connector":
-            if color(prop(element, "stroke")) != JOURNAL_FLOW["connector"]:
-                problems.append(f"connector stroke must be #737B77 on {label}")
+            styles["connectors"].add((color(prop(element, "stroke")),))
+            connected.update(
+                end for end in (element.get("data-source"), element.get("data-target")) if end
+            )
             stroke_width = number(prop(element, "stroke-width"))
-            if stroke_width is None or not 1.5 <= stroke_width <= 2.0:
-                problems.append(f"connector width must be 1.5 to 2 px on {label}")
+            if stroke_width is None or not 1.0 <= stroke_width <= 2.5:
+                problems.append(f"connector width must be 1 to 2.5 px on {label}")
             if not allow_diagonal and not connector_is_orthogonal(element):
                 problems.append(f"connector is not orthogonal: {label}")
             has_arrow = element.get("data-arrow", "true").lower() == "true"
@@ -760,22 +847,22 @@ def validate_journal_flow(
         )
     if flow_nodes == 0:
         problems.append("journal-flow profile requires at least one flow node")
-    if main_centers:
-        centers = {round(center, 6) for center, _ in main_centers}
+    if flow_nodes > 1:
+        for node_id, label in node_ids.items():
+            if node_id not in connected:
+                problems.append(f"flow node has no connector to or from it: {label}")
+    for layer, centers in main_centers.items():
         if len(centers) > 1:
-            labels = ", ".join(label for _, label in main_centers)
-            problems.append(f"flow-main nodes do not share one vertical centerline: {labels}")
-
-    for (role, layer), nodes in layer_nodes.items():
-        widths = {round(width, 6) for width, _, _ in nodes}
-        heights = {round(height, 6) for _, height, _ in nodes}
-        if len(widths) > 1 or len(heights) > 1:
-            labels = ", ".join(label for _, _, label in nodes)
             problems.append(
-                f"{role} nodes in data-layer={layer!r} are not equal-sized: {labels}"
+                f"flow-main nodes in data-layer={layer!r} do not share one vertical "
+                f"centerline: {sorted(centers)}"
             )
+    if len(stage_columns) > 1:
+        suggestions.append("flow-stage labels do not share one x position and width")
+    problems.extend(size_group_problems(size_groups))
+    suggestions.extend(style_conflicts(styles))
 
-    return problems
+    return problems, suggestions
 
 
 def main() -> int:
@@ -883,6 +970,8 @@ def main() -> int:
     )
     problems.extend(preview_problems)
 
+    if args.profile:
+        problems.extend(validate_spacing(root, args.profile))
     if args.profile == "editorial":
         problems.extend(
             validate_editorial(
@@ -897,14 +986,15 @@ def main() -> int:
             )
         )
     elif args.profile == "journal-flow":
-        problems.extend(
-            validate_journal_flow(
-                root,
-                args.purpose,
-                args.min_font_size,
-                args.allow_diagonal_connectors,
-            )
+        flow_problems, suggestions = validate_journal_flow(
+            root,
+            args.purpose,
+            args.min_font_size,
+            args.allow_diagonal_connectors,
         )
+        problems.extend(flow_problems)
+        for suggestion in suggestions:
+            print(f"Suggestion (does not fail validation): {suggestion}")
 
     if problems:
         return report(problems)
