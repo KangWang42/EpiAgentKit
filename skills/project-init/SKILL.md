@@ -50,7 +50,7 @@ init_project(
 02_code/               正式数据处理、统计分析、直接统计表图生成脚本及 vendored 辅助代码
 03_tables/             实际生成的正式统计表
 04_figures/            实际生成的正式统计图
-results/derived/       可重建中间结果
+results/derived/       整理数据（一个 CSV 和一个 Excel）；确需保留的中间文件放 cache/
 results/runs/          程序自动生成的运行记录、完整日志和环境说明
 09_backup/archive/     本地保存被当前版替代且需要恢复的正式文件
 09_backup/workbench/   本地保存实验、诊断、复现和一次性工作
@@ -65,7 +65,7 @@ run_pipeline.R|py      从项目根运行全部已确认分析的总脚本
 
 数据下载、数据接口同步或其它外部获取代码按是否需要持续复现判断：只用一次且不承担正式来源复现时放入 workbench；仍用于更新数据、重建原始输入或证明数据来源时，可在 `00_setup.R|py` 中定义为明确命名的函数，但读取设置文件时不得自动下载，也不默认在每次统计分析中执行。函数体较长但属于同一稳定获取流程时可以保留；不要为了合并文件把执行条件写成多层分支。
 
-首次生成清洗数据前，把权威分析输入的相对路径、格式、工作表或对象、用途和其它镜像角色写入项目设置与数据说明，不把 `data_neat` 等简称自行解释为目录。正式数据准备按 `biostat-principles` 的分析就绪数据要求生成 `results/derived/data-readiness.json`；项目模板提供 `02_code/vendored/data_readiness.R|py`，但不预设所有项目都使用 Excel、RDS 或同一文件名。
+首次生成清洗数据前，把权威分析输入的相对路径、格式、工作表或对象、用途和其它镜像角色写入项目设置与数据说明，不把 `data_neat` 等简称自行解释为目录。正式数据准备按 `biostat-principles` 的分析就绪数据要求生成 `results/derived/data-readiness.json`；整理数据的文件形式和版本按 `biostat-principles/references/data-output.md` 执行。项目模板提供 `02_code/vendored/data_readiness.R|py` 和 `research_data.R|py`，但不预设所有项目都使用 Excel、RDS 或同一文件名。
 
 总运行脚本使用明确的脚本清单和研究顺序，不按编号通配符自动发现文件。数据准备脚本与正式分析脚本分别列出；只有存在正式分析步骤时，才在第一项统计分析前验证数据状态、权威输入、哈希、未决项和本次运行编号。新增正式分析步骤时同时审查其职责、把路径加入正确清单并验证；论文装配、发布验收和一次性检查使用各自命令，不混入总分析入口。`paper/`、`tests/` 或 `checks/` 只在项目实际需要时创建，不为目录完整性预建空文件。
 

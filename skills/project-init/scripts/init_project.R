@@ -187,7 +187,8 @@ init_project <- function(name,
         "## 清洗数据输出要求", "",
         "| 相对路径 | 格式及工作表或对象 | 用途 | 角色 | 内容核对 |",
         "| --- | --- | --- | --- | --- |",
-        "| 待确定 | 待确定 | 下游正式分析 | 权威分析输入 | 待核对 |", "",
+        "| 待确定 | CSV | 下游正式分析 | 权威分析输入 | 待核对 |",
+        "| 待确定 | XLSX | 研究者审阅 | 与 CSV 同次生成 | 待核对 |", "",
         "## 变量", "", "| 变量 | 类型 | 单位或编码 | 定义 | 缺失 |", "| --- | --- | --- | --- | --- |"
       ),
       "01_data/README.md"
@@ -232,6 +233,7 @@ init_project <- function(name,
       helper_sources <- c(
         emit_summary.R = find_skill_file("r-biostats", "scripts/emit_summary.R"),
         data_readiness.R = find_skill_file("biostat-principles", "scripts/data_readiness.R"),
+        research_data.R = find_skill_file("r-biostats", "scripts/research_data.R"),
         fig_setup.R = find_skill_file("publication-figures", "scripts/fig_setup.R")
       )
       pipeline_source <- find_skill_file("project-init", "assets/run_pipeline.R")
@@ -265,7 +267,8 @@ init_project <- function(name,
       )
       helper_sources <- c(
         emit_summary.py = find_skill_file("python-biostats", "scripts/emit_summary.py"),
-        data_readiness.py = find_skill_file("biostat-principles", "scripts/data_readiness.py")
+        data_readiness.py = find_skill_file("biostat-principles", "scripts/data_readiness.py"),
+        research_data.py = find_skill_file("python-biostats", "scripts/research_data.py")
       )
       pipeline_source <- find_skill_file("project-init", "assets/run_pipeline.py")
       pipeline_target <- file.path(project, "run_pipeline.py")
@@ -298,6 +301,7 @@ init_project <- function(name,
     }, character(1))
     if (length(category_lines) > 1L) category_lines[-length(category_lines)] <- paste0(category_lines[-length(category_lines)], ",")
     artifact_lines <- c(
+      '    {"class": "research_data", "pattern": "results/derived/*_v*.*", "producer": "formal data preparation script", "consumers": ["analysis scripts", "researcher review"]},',
       '    {"class": "result_data_file", "pattern": "results/results.yaml", "producer": "analysis or confirmed-result import script", "consumers": ["tables", "figures", "paper", "reports"]},',
       '    {"class": "data_readiness", "pattern": "results/derived/data-readiness.json", "producer": "formal data preparation script", "consumers": ["run_pipeline", "analysis scripts", "project audit"]},',
       '    {"class": "run_record", "pattern": "results/runs/*.json", "producer": "run_pipeline", "consumers": ["validation", "formal release review"]},',

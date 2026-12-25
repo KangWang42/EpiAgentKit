@@ -66,6 +66,8 @@ OLD_NAME_PATTERN = re.compile(
     r"(?:^|[_.\-\s])(v\d+|new|final|latest|最新版|最终版|完善版|修改版)(?:$|[_.\-\s])",
     re.IGNORECASE,
 )
+# 整理数据按规则以 _v<整数> 标识版本，不属于命名问题。
+RESEARCH_DATA_PATTERN = re.compile(r"^results/derived/[^/]+_v\d+\.(csv|xlsx)$")
 LOG_PATTERN = re.compile(r"\b(error|warning|traceback|failed|nan)\b", re.IGNORECASE)
 LOG_LEVELS = {
     "error": "ERROR",
@@ -650,6 +652,8 @@ def old_names_check(
     findings: list[dict[str, str]],
 ) -> None:
     for _path, rel in active_files(project, roots, contract):
+        if RESEARCH_DATA_PATTERN.match(rel.as_posix()):
+            continue
         if any(OLD_NAME_PATTERN.search(part) for part in rel.parts):
             finding(findings, "WARN", "naming.legacy_version", rel)
 
