@@ -385,7 +385,21 @@
       "prompt": "使用中大模板制作开题 PPT，但根据每页内容关系调整版式、图文比例和视觉层级",
       "primary": "sysu-ppt",
       "companions": ["academic-ppt", "research-visuals", "pptx"],
-      "excluded": []
+      "excluded": ["sysu-master-thesis"]
+    },
+    {
+      "id": "sysu_master_thesis_format_question",
+      "prompt": "中山大学硕士学位论文第 4 章的第一张表如何编号？表题放在哪里？只回答规范，不改稿。",
+      "primary": "sysu-master-thesis",
+      "companions": [],
+      "excluded": ["graduate-opening-report", "sysu-ppt", "docx"]
+    },
+    {
+      "id": "sysu_master_thesis_binding_review",
+      "prompt": "核对中山大学硕士学位论文 Word 装订稿中人工智能工具声明的位置和适用批次，保留作者的实际披露内容。",
+      "primary": "sysu-master-thesis",
+      "companions": ["docx"],
+      "excluded": ["graduate-opening-report", "academic-ppt"]
     },
     {
       "id": "design_cohort_protocol_sap",
