@@ -217,6 +217,7 @@ class SkillOptimizationTests(unittest.TestCase):
             self.assertFalse((r_project / "02_code/utils.R").exists())
             self.assertTrue((r_project / "02_code/vendored/emit_summary.R").is_file())
             self.assertTrue((r_project / "02_code/vendored/data_readiness.R").is_file())
+            self.assertTrue((r_project / "02_code/vendored/research_data.R").is_file())
             self.assertTrue((r_project / "r_demo.Rproj").is_file())
             self.assertIn(
                 "DATA_CONTRACT <- list(",
@@ -229,6 +230,7 @@ class SkillOptimizationTests(unittest.TestCase):
             self.assertFalse((py_project / "02_code/utils.py").exists())
             self.assertTrue((py_project / "02_code/vendored/emit_summary.py").is_file())
             self.assertTrue((py_project / "02_code/vendored/data_readiness.py").is_file())
+            self.assertTrue((py_project / "02_code/vendored/research_data.py").is_file())
             self.assertTrue((py_project / "02_code/01_data_cleaning.py").is_file())
             self.assertIn(
                 "DATA_CONTRACT =",
