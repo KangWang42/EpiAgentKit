@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520"
+  font-family="Source Han Sans SC, Microsoft YaHei, PingFang SC, sans-serif">
+  <title>并行来源式</title>
+  <desc>样式参考，内容与数字为虚构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#000000"/>
+    </marker>
+  </defs>
+  <rect data-role="canvas" x="0" y="0" width="1000" height="520" fill="#FFFFFF"/>
+  <rect id="a" data-role="flow-main" data-node-id="a" data-layer="centre-a" x="300" y="30" width="180" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.75"/>
+  <text data-role="flow-label" x="390" y="60.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="600">中心甲</text>
+  <text data-role="flow-label" x="390" y="86.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="400">筛选 620 人</text>
+  <rect id="b" data-role="flow-main" data-node-id="b" data-layer="centre-b" x="520" y="30" width="180" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.75"/>
+  <text data-role="flow-label" x="610" y="60.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="600">中心乙</text>
+  <text data-role="flow-label" x="610" y="86.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="400">筛选 540 人</text>
+  <rect id="xa" data-role="flow-exclusion" data-node-id="xa" data-layer="exclusions-a" x="30" y="146" width="220" height="102" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.75"/>
+  <text data-role="flow-label" x="44" y="176.98" text-anchor="start" fill="#000000" font-size="18" font-weight="600">排除（n = 215）</text>
+  <text data-role="flow-label" x="44" y="202.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">• 无发热（n = 124）</text>
+  <text data-role="flow-label" x="44" y="228.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">• 转院（n = 91）</text>
+  <rect id="xb" data-role="flow-exclusion" data-node-id="xb" data-layer="exclusions-b" x="750" y="146" width="220" height="102" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.75"/>
+  <text data-role="flow-label" x="764" y="176.98" text-anchor="start" fill="#000000" font-size="18" font-weight="600">排除（n = 188）</text>
+  <text data-role="flow-label" x="764" y="202.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">• 无发热（n = 109）</text>
+  <text data-role="flow-label" x="764" y="228.98" text-anchor="start" fill="#000000" font-size="18" font-weight="400">• 转院（n = 79）</text>
+  <rect id="ia" data-role="flow-main" data-node-id="ia" data-layer="centre-a" x="300" y="288" width="180" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.75"/>
+  <text data-role="flow-label" x="390" y="318.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="400">405 人</text>
+  <text data-role="flow-label" x="390" y="344.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="400">至少 1 次发热</text>
+  <rect id="ib" data-role="flow-main" data-node-id="ib" data-layer="centre-b" x="520" y="288" width="180" height="76" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.75"/>
+  <text data-role="flow-label" x="610" y="318.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="400">352 人</text>
+  <text data-role="flow-label" x="610" y="344.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="400">至少 1 次发热</text>
+  <rect id="total" data-role="flow-terminal" data-node-id="total" data-layer="analysis" x="300" y="420" width="400" height="64" rx="0" fill="#FFFFFF" stroke="#000000" stroke-width="1.75"/>
+  <text data-role="flow-label" x="500" y="457.98" text-anchor="middle" fill="#000000" font-size="18" font-weight="600">合并分析 757 人</text>
+  <path data-role="connector" data-arrow="true" data-source="a" data-target="ia" data-relation="retained" d="M390 106 V288" fill="none" stroke="#000000" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="a" data-target="xa" data-relation="excluded" d="M390 197 H250" fill="none" stroke="#000000" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="ia" data-target="total" data-relation="pooled" d="M390 364 V392 H500 V420" fill="none" stroke="#000000" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="b" data-target="ib" data-relation="retained" d="M610 106 V288" fill="none" stroke="#000000" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="b" data-target="xb" data-relation="excluded" d="M610 197 H750" fill="none" stroke="#000000" stroke-width="1.75" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="ib" data-target="total" data-relation="pooled" d="M610 364 V392 H500 V420" fill="none" stroke="#000000" stroke-width="1.75" marker-end="url(#arrow)"/>
+</svg>

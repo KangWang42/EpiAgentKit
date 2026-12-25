@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 840"
+  font-family="Times New Roman, Source Han Serif SC, SimSun, serif">
+  <title>疏排原因式</title>
+  <desc>样式参考，内容与数字为虚构。</desc>
+  <defs>
+    <marker id="arrow" markerWidth="7" markerHeight="7" refX="7" refY="3.5" orient="auto" markerUnits="strokeWidth">
+      <path d="M0,0 L7,3.5 L0,7 Z" fill="#262626"/>
+    </marker>
+  </defs>
+  <rect data-role="canvas" x="0" y="0" width="860" height="840" fill="#FFFFFF"/>
+  <rect id="assessed" data-role="flow-main" data-node-id="assessed" data-layer="main" x="30" y="30" width="320" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.5"/>
+  <text data-role="flow-label" x="190" y="60.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">首次就诊评估</text>
+  <text data-role="flow-label" x="190" y="86.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n = 186</text>
+  <rect id="x-assessed" data-role="flow-exclusion" data-node-id="x-assessed" data-layer="exclusions" x="420" y="134" width="410" height="154" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.5"/>
+  <text data-role="flow-label" x="625" y="170.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">首次评估后未再就诊</text>
+  <text data-role="flow-label" x="625" y="196.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n = 13</text>
+  <text data-role="flow-label" x="625" y="236.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">存在治疗禁忌</text>
+  <text data-role="flow-label" x="625" y="262.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n = 9</text>
+  <rect id="treated" data-role="flow-main" data-node-id="treated" data-layer="main" x="30" y="316" width="320" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.5"/>
+  <text data-role="flow-label" x="190" y="346.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">开始治疗</text>
+  <text data-role="flow-label" x="190" y="372.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n = 164</text>
+  <rect id="x-treated" data-role="flow-exclusion" data-node-id="x-treated" data-layer="exclusions" x="420" y="420" width="410" height="286" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.5"/>
+  <text data-role="flow-label" x="625" y="456.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">自行中止治疗</text>
+  <text data-role="flow-label" x="625" y="482.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n = 24</text>
+  <text data-role="flow-label" x="625" y="522.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">治疗结束前死亡</text>
+  <text data-role="flow-label" x="625" y="548.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n = 6</text>
+  <text data-role="flow-label" x="625" y="588.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">肿瘤进展</text>
+  <text data-role="flow-label" x="625" y="614.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n = 5</text>
+  <text data-role="flow-label" x="625" y="654.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">治疗不足 20 次</text>
+  <text data-role="flow-label" x="625" y="680.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n = 4</text>
+  <rect id="completed" data-role="flow-main" data-node-id="completed" data-layer="main" x="30" y="734" width="320" height="76" rx="0" fill="#FFFFFF" stroke="#262626" stroke-width="1.5"/>
+  <text data-role="flow-label" x="190" y="764.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">完成治疗并纳入分析</text>
+  <text data-role="flow-label" x="190" y="790.98" text-anchor="middle" fill="#262626" font-size="18" font-weight="400">n = 125</text>
+  <path data-role="connector" data-arrow="true" data-source="assessed" data-target="x-assessed" data-relation="excluded" d="M190 211 H420" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="assessed" data-target="treated" data-relation="retained" d="M190 106 V316" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="treated" data-target="x-treated" data-relation="excluded" d="M190 563 H420" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path data-role="connector" data-arrow="true" data-source="treated" data-target="completed" data-relation="retained" d="M190 392 V734" fill="none" stroke="#262626" stroke-width="1.5" marker-end="url(#arrow)"/>
+</svg>
