@@ -28,7 +28,7 @@ description: 撰写、续写或重构中文分析报告、进展报告、操作�
 
 报告 Word 采用连续的黑白学术文档：正文、标题、题注、页眉页脚和表格文字均为黑色，页面和表格单元格保持白底，以字号、字重、间距、对齐和必要黑/灰细线建立层级。科学图件按其内容 skill 保留经核验的必要颜色，Word 正文继续使用黑白学术版式。采用默认版式时可复用 `references/build_report.py` 装配已完成正文；视觉要求与验收仍由 `docx` 负责。
 
-首次装配或严格黑白要求按 `docx` 技能的 `references/delivery-requirements.md` 把上述版式写入机器可读清单，由 `docx` 执行有效颜色、结构和适用页面检查，复用同一份验收证据。采用 `build_report.py` 时使用 `Report.save_candidate()` 与 `Report.promote_candidate()` 完成 `docx` 规定的候选文件验收及替换，不另建第二套报告文件检查。
+首次装配或严格黑白要求按 `docx` 技能的 `../docx/references/delivery-requirements.md` 把上述版式写入机器可读清单，由 `docx` 执行有效颜色、结构和适用页面检查，复用同一份验收证据。采用 `build_report.py` 时使用 `Report.save_candidate()` 与 `Report.promote_candidate()` 完成 `docx` 规定的候选文件验收及替换，不另建第二套报告文件检查。
 
 中文正式报告在写作与终审中执行 [共用中文语言编辑门控](../academic-humanizer/references/chinese-academic-style.md)，再用 `academic-humanizer` 审查事实保真、内容功能、论证结构、论断强度、术语、作者视角、学术书面语和真实披露边界。研究结果报告中的摘要、背景、方法、结果、解释、建议、局限和结论按各自功能控制语体；决策备忘、进展报告、操作指南和会议纪要仍围绕读者任务组织，不强行套论文结构。
 
@@ -38,3 +38,5 @@ description: 撰写、续写或重构中文分析报告、进展报告、操作�
 - 完整流行病学报告已按读者问题重写，实际采用的研究设计和统计方法要求有明确位置；内容功能、统计字段对账和目标文件显示分别通过。
 
 表图只选对读者有独立贡献的，优先复用，核对尺寸、题注与引用。咨询交付包转 `epi-project-audit` 写入分支。
+
+正式稿交付前运行 `python ../academic-humanizer/scripts/check_defensive_writing.py 文件 --json`，ERROR 清零或逐条说明豁免理由。

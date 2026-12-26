@@ -7,7 +7,7 @@ description: "创建、改版、修复或美化真实网页与 Web UI，完成�
 
 ## 按范围与页面类型读取
 
-- 先判断本轮是局部修复、既有页面改版、新页面还是跨页面系统重构。局部文案、间距或单组件修复只处理受影响角色，不重建整站设计系统。
+- 先区分局部修改、改版、新建和跨页面重构。局部文案、间距或单组件修复只处理受影响角色，不重建整站设计系统。
 - 新站、整页改版或跨页面系统重构必读 [site-archetypes.md](references/site-archetypes.md)，区分科研结果/操作、非科研任务界面与表达型页面；混合站逐页分流，不因作者从事科研或名称含“管理台”就继承科研工具风格。
 - 确定风格、排版、密度或去 AI 感时读 [design-playbook.md](references/design-playbook.md)；整体美化、主题重构或配色决定整页身份时同读 [color-systems.md](references/color-systems.md)。
 - 新建或重构复合组件、表格/筛选、导航、弹窗、标签页、轮播、拖拽或动效时读 [interaction-components.md](references/interaction-components.md)。

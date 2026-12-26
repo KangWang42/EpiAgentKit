@@ -1,6 +1,6 @@
 # Python 代码组织与可读性规范
 
-与 R 端 `r-biostats/references/code-style.md` 遵循同样的原则：代码先让研究者看见数据怎样变成分析集、模型和表图。函数提取、注释和测试按根规则判断实际用途，项目已有规范时沿用项目规范。以下写法已在 pandas 2.3、statsmodels 0.14 下实跑验证。
+与 R 端 `../../r-biostats/references/code-style.md` 遵循同样的原则：代码先让研究者看见数据怎样变成分析集、模型和表图。函数提取、注释和测试按根规则判断实际用途，项目已有规范时沿用项目规范。以下写法已在 pandas 2.3、statsmodels 0.14 下实跑验证。
 
 ## 1 脚本结构
 
@@ -54,7 +54,7 @@ data_neat = (
 - statsmodels 用 formula API（`smf.logit`、`smf.poisson`、`smf.ols`），分类变量用 `C(var, Treatment("参照水平"))` 写明参照组。
 - 需要稳健标准误时在 `.fit(cov_type="HC0")` 中指定；修正 Poisson 估计 RR 时必须使用稳健方差。
 - 系数和区间按名称从 `fit.params`、`fit.conf_int()` 取出，比值类用 `np.exp()` 转换；不按位置索引。
-- 关键结果用 `scripts/emit_summary.py` 按固定名称写入 `results/results.yaml`。
+- 关键结果用 `../scripts/emit_summary.py` 按固定名称写入 `results/results.yaml`。
 
 ## 7 反模式对照
 

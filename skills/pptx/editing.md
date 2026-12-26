@@ -94,7 +94,7 @@ python scripts/thumbnail.py input.pptx [output_prefix] [--cols N]
 
 Creates `thumbnails.jpg` with slide filenames as labels. Default 3 columns, max 12 per grid.
 
-**Use for template analysis only** (choosing layouts). For visual QA, render full-resolution individual slides with the renderer in SKILL.md section 3.
+**Use for template analysis only** (choosing layouts). For visual QA, render full-resolution individual slides with the renderer in the PowerPoint rendering instructions in SKILL.md.
 
 ---
 

@@ -14,7 +14,7 @@ const doc = new Document({ sections: [{ children: [/* content */] }] });
 Packer.toBuffer(doc).then(buffer => fs.writeFileSync("doc.docx", buffer));
 ```
 
-生成后运行 `python scripts/office/validate.py doc.docx`。结构失败时修正生成器或包内容，不把验证器改为可选。
+生成后运行 `python ../scripts/office/validate.py doc.docx`。结构失败时修正生成器或包内容，不把验证器改为可选。
 
 ## 页面和样式
 

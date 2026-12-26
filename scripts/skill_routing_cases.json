@@ -553,5 +553,76 @@
       "companions": [],
       "excluded": ["project-init"]
     }
+ ,
+    {
+      "id": "sysu_format_only",
+      "prompt": "只回答中大硕士论文格式问答，不改 Word。",
+      "primary": "academic-publishing",
+      "companions": [],
+      "excluded": [
+        "docx"
+      ],
+      "branch": "sysu-thesis"
+    },
+    {
+      "id": "plain_svg",
+      "prompt": "给社团画一个普通可编辑 SVG 图标。",
+      "primary": "research-visuals",
+      "companions": [],
+      "excluded": [
+        "publication-figures"
+      ],
+      "branch": "vector"
+    },
+    {
+      "id": "forest_svg",
+      "prompt": "把真实数据的森林图输出成 SVG。",
+      "primary": "publication-figures",
+      "companions": [],
+      "excluded": [
+        "research-visuals"
+      ]
+    },
+    {
+      "id": "partner_package",
+      "prompt": "把已验证分析打包给客户或合作方。",
+      "primary": "epi-project-audit",
+      "companions": [],
+      "excluded": [
+        "report-writing"
+      ],
+      "branch": "delivery"
+    },
+    {
+      "id": "standalone_package",
+      "prompt": "只把当前项目下自建的 skill 打包。",
+      "primary": "epiagentkit-maintenance",
+      "companions": [],
+      "excluded": [
+        "project-init"
+      ],
+      "branch": "authoring",
+      "excluded_branches": [
+        "maintenance"
+      ]
+    },
+    {
+      "id": "methods_only",
+      "prompt": "设计已定，只选择敏感性分析方法。",
+      "primary": "biostat-principles",
+      "companions": [],
+      "excluded": [
+        "epi-study-design"
+      ]
+    },
+    {
+      "id": "design_first",
+      "prompt": "定义研究终点并撰写 SAP。",
+      "primary": "epi-study-design",
+      "companions": [],
+      "excluded": [
+        "biostat-principles"
+      ]
+    }
   ]
 }

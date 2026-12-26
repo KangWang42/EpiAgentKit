@@ -112,7 +112,7 @@ from docx.enum.text import WD_COLOR_INDEX
 run = p.add_run(placeholder_text)
 run.font.highlight_color = WD_COLOR_INDEX.YELLOW
 ```
-装配后运行 `python scripts/scan_placeholders.py <论文.docx>`，把输出的文件、行和标记内容作为待作者补全项随交付报告给用户。
+装配后运行 `python ../scripts/scan_placeholders.py <论文.docx>`，把输出的文件、行和标记内容作为待作者补全项随交付报告给用户。
 
 ---
 

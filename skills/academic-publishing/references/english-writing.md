@@ -1,6 +1,6 @@
 # English IMRaD Writing reference
 
-> SKILL.md §二 的英文执行细节。各部件框架、写作流程与自检清单见本文件；使用 `english-phrasebank.md`
+> 英文稿的写作细则。各部件框架、写作流程与自检清单见本文件；使用 `english-phrasebank.md`
 > 审查时态、衔接、hedging、论断强度和模板痕迹，不从中复制套句。数字按固定结果名称从 `results/results.yaml` 读取；旧项目可读取旧版结果文件，没有项目结果数据文件时使用用户明确指定且来源可核验的正式结果。润色或改写同时执行 `academic-humanizer` 的事实保护与论断依据检查。
 
 ## Contents
@@ -181,14 +181,7 @@ short close. The venue and argument decide how many paragraphs or subheadings ar
 - Group findings that share evidence or an explanation; do not assign one subsection to every significant
   factor or repeat a fixed finding–comparison–mechanism–implication sequence.
 - Compare populations, measurements, analyses, and estimates rather than writing only "consistent with."
-- Offer a mechanism only when supported by data or literature; not every finding needs one. Express evidentiary
-  restraint through proportionate verbs and concise hedging (e.g., "may," "suggests," "is consistent with"),
-  never by appending defensive disclaimer sentences outside the dedicated Limitations paragraph/subsection
-  (e.g., "however, in the absence of X/Y/Z assays, this cannot be considered proven" or "caution is warranted
-  due to small sample size").
-- Keep all study shortcomings strictly inside the dedicated Limitations paragraph/subsection, stating only core
-  effects on bias, precision, or applicability without technical self-defensive nitpicking. Add mitigation only
-  when it actually occurred, and do not force a fixed number of limitations.
+- Ground mechanisms in data or literature. For hedging and limitations, follow [学术表达](../../academic-humanizer/references/chinese-academic-style.md).
 - Make implications proportionate to design and uncertainty.
 
 Self-check: returns to the Introduction's gap; explains each main finding; compares specifically with prior

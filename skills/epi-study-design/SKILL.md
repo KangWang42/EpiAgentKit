@@ -1,6 +1,6 @@
 ---
 name: epi-study-design
-description: "制定或审查流行病学研究设计、estimand、终点、纳排、偏倚控制、样本量/精度、PROTOCOL 和 SAP。不用于目录初始化、模型实跑或论文结果写作。"
+description: "设计或审查研究问题、estimand、终点、纳排、偏倚控制、样本量、PROTOCOL 和 SAP。排除既定设计下的方法咨询与模型实跑。"
 ---
 
 # 流行病学研究设计

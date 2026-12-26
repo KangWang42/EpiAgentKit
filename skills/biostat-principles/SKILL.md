@@ -1,6 +1,6 @@
 ---
 name: biostat-principles
-description: "选择统计方法、规划敏感性分析，处理统计咨询、数据就绪、结果结构、总运行脚本与 E0/E1/E2 隔离实验。单纯写作和既定分析不预加载。"
+description: "既定设计下选择统计方法、敏感性分析，检查数据就绪、结果结构、总脚本及 E0/E1/E2 实验。研究设计与 SAP 走 epi-study-design。"
 ---
 
 # 方法与分析准备
@@ -16,6 +16,8 @@ description: "选择统计方法、规划敏感性分析，处理统计咨询、
 首次清洗、改变清洗规则或正式估计前读[分析就绪要求](references/data-readiness.md)。明确权威输入和镜像，先用机器检查哈希、运行号及未决项，未就绪不得估计。依赖缺失读[环境与依赖](references/runtime-dependencies.md)。
 
 写结果按[结果结构](references/result-summary-schema.md)，每项固定英文名，记录数值、显示格式、`producer`、`source`、输入路径或哈希、分析集、`run_id`、`consumers`。解释和跨结果结论由作者确认，不进结果文件。
+
+只改表图格式、正文或检查脚本时，不重建数据、不重跑模型。
 
 项目只保留一个 `run_pipeline.R` 或 `run_pipeline.py`。从项目根按显式顺序启动独立进程，传递种子或划分标识，失败即停。自动记录命令、时间、状态、脚本、输入输出哈希、环境和完整日志，可从声明输入重建表图。不得改写历史记录。超时先核实进程是否结束，未确认不重启。
 

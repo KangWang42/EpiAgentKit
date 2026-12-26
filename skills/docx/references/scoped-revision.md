@@ -55,7 +55,7 @@ Choose checks from the authorized change and the document problem each check is 
    python scripts/office/validate.py output.docx --original document.docx --author Reviewer
    ```
 
-2. Compare the authorized scope and, when both files exist, clean/marked final-visible equivalence with `scripts/compare_docx.py`.
+2. Compare the authorized scope and, when both files exist, clean/marked final-visible equivalence with `../scripts/compare_docx.py`.
 3. Audit relationships, fields, bookmarks, tracked changes, comments, hidden text, identifying properties, image pixels, embedded format, display size, and effective dpi:
 
    ```bash

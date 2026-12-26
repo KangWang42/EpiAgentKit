@@ -1,6 +1,6 @@
 ---
 name: epiagentkit-maintenance
-description: "维护 EpiAgentKit 规则、hooks、脚本、安装同步与文档，创建、修复、优化或打包 skill。项目现场复盘写 workflow.txt，仅交接。普通研究执行不触发。"
+description: "维护 EpiAgentKit 本仓库。创建、修订或打包任意 skill，或在当前项目复盘写 workflow.txt，后两类不走源仓库流程。"
 ---
 
 # 维护与现场复盘

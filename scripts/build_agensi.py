@@ -162,7 +162,7 @@ class Builder:
             )
             return f"]({new_target}{anchor})"
 
-        text = MD_LINK_PATTERN.sub(replace_link, text)
+
 
         def replace_mention(match: re.Match[str]) -> str:
             dots, prefix, skill, rest = match.groups()
@@ -177,7 +177,16 @@ class Builder:
             mapped = self.package_path(pkg.name, skill, rest)
             return f"<skill-dir>/{mapped}" if prefix else mapped
 
-        text = self.cross_pattern.sub(replace_mention, text)
+        # A rewritten Markdown URL is relative to its document. Do not rewrite it
+        # a second time as a bare skill mention in a shared document.
+        parts = []
+        start = 0
+        for link in MD_LINK_PATTERN.finditer(text):
+            parts.append(self.cross_pattern.sub(replace_mention, text[start:link.start()]))
+            parts.append(replace_link(link))
+            start = link.end()
+        parts.append(self.cross_pattern.sub(replace_mention, text[start:]))
+        text = "".join(parts)
         if owner != pkg.name:
             # Unprefixed references/... paths inside a copied file are rooted at shared/<owner>/.
             for match in re.finditer(r"(?<![\w./-])((?:references|scripts|assets)/[\w./-]*[\w-])", text):

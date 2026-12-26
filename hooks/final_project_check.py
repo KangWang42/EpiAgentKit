@@ -151,6 +151,10 @@ def finding(
         evidence = f"{evidence} [{key}]".strip()
     category = check.split(".", 1)[0]
     guidance = {
+        "writing": (
+            "Formal prose may need revision or a documented exception.",
+            "Review the sentence with check_defensive_writing.py and verify each waiver.",
+        ),
         "contract": (
             "The project-specific validation contract cannot be applied reliably.",
             "Repair the contract before sign-off.",
@@ -942,6 +946,41 @@ def secret_check(
                         reported.add(marker)
 
 
+def writing_check(project: Path, roots: list[Path], contract: dict, findings: list) -> None:
+    """Inspect active manuscripts on explicit project checks only. Never log their text."""
+    script = (Path(__file__).resolve().parents[1] / "skills" / "academic-humanizer"
+              / "scripts" / "check_defensive_writing.py")
+    checker = None
+    for path, rel in active_files(project, roots, contract):
+        if rel.parts[0] not in {"paper", "07_paper", "05_reports", "reports"}:
+            continue
+        if path.suffix.lower() not in {".md", ".txt", ".docx"} or path.name.startswith(("~$", ".")):
+            continue
+        if path.stem.casefold() in {"readme", "claude", "agents", "references", "template"}:
+            continue
+        waiver = path.with_name(path.name + ".waivers.json")
+        if any(p.resolve() != p or inside(p, roots) for p in (path, waiver)):
+            finding(findings, "ERROR", "writing.unsafe_path", rel)
+            continue
+        if checker is None:
+            spec = importlib.util.spec_from_file_location("defensive_writing", script)
+            if not script.is_file() or not spec or not spec.loader:
+                finding(findings, "ERROR", "writing.unavailable", rel)
+                return
+            checker = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(checker)
+        try:
+            reasons = checker.read_waivers(waiver) if waiver.exists() else None
+            report = checker.check(path, reasons)
+        except (OSError, ValueError, KeyError, RuntimeError, checker.ET.ParseError, checker.BadZipFile) as exc:
+            finding(findings, "ERROR", "writing.invalid_input", rel, type(exc).__name__)
+            continue
+        for item in report["findings"]:
+            level = "INFO" if "waiver" in item else item["level"]
+            finding(findings, level, "writing." + item["type"], rel,
+                    f"{item['location']} {item['id']}")
+
+
 def run_checks(project: Path) -> list[dict[str, str]]:
     project = project.expanduser().resolve(strict=False)
     findings: list[dict[str, str]] = []
@@ -960,6 +999,7 @@ def run_checks(project: Path) -> list[dict[str, str]]:
     result_sync_check(project, contract, findings)
     log_check(project, protected, contract, findings)
     secret_check(project, protected, contract, findings)
+    writing_check(project, protected, contract, findings)
     submission_state_check(project, findings)
     return findings
 

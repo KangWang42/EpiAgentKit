@@ -1,6 +1,6 @@
 # 可视化规范
 
-所有真实数据图先执行 `publication-figures` 的图前说明、最终尺寸和验收规则。本文件只保留 R 实现片段，不另设配色、字体或导出规则；这些统一由 `publication-figures/scripts/fig_setup.R` 提供。新项目由 `project-init` 把它复制到 `02_code/vendored/fig_setup.R`。
+所有真实数据图先执行 `publication-figures` 的图前说明、最终尺寸和验收规则。本文件只保留 R 实现片段，不另设配色、字体或导出规则；这些统一由 `../../publication-figures/scripts/fig_setup.R` 提供。新项目由 `project-init` 把它复制到 `02_code/vendored/fig_setup.R`。
 
 ## 主题、字体、配色与导出
 

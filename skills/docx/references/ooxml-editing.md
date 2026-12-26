@@ -73,7 +73,7 @@ python scripts/office/pack.py isolated/unpacked/ output.docx --original document
 
 ## 3. 批注
 
-运行 `scripts/comment.py` 建立批注部件后，在 `document.xml` 加定位标记。`<w:commentRangeStart>` 与 `<w:commentRangeEnd>` 是 `<w:r>` 的同级元素，不能放在 run 内：
+运行 `../scripts/comment.py` 建立批注部件后，在 `document.xml` 加定位标记。`<w:commentRangeStart>` 与 `<w:commentRangeEnd>` 是 `<w:r>` 的同级元素，不能放在 run 内：
 
 ```xml
 <w:commentRangeStart w:id="0"/>

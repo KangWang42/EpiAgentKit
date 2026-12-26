@@ -126,6 +126,8 @@ def safe_remove(path: Path, parent: Path, dry_run: bool) -> None:
     root = parent.expanduser().resolve()
     if resolved.parent != root:
         raise RuntimeError(f"Refusing to remove path outside target root: {resolved}")
+    if path.name in RETIRED_SKILLS:
+        backup_retired(path, dry_run)
     print(f"REMOVE {resolved}")
     if not dry_run:
         remove_tree(resolved)
@@ -454,6 +456,24 @@ def retirement_digest(directory: Path) -> str:
         digest.update(item.relative_to(directory).as_posix().encode() + b"\0")
         digest.update(hashlib.sha256(data).digest())
     return digest.hexdigest()
+
+
+def backup_retired(path: Path, dry_run: bool) -> None:
+    """Preserve verified managed originals outside skill discovery before pruning."""
+    expected = RETIRED_SKILLS[path.name]
+    directory = path.parent.resolve().parent / ".epiagentkit-retired"
+    backup = directory / "5defbb0" / path.name
+    if any(linked(p) for p in (directory, backup.parent, backup)):
+        raise ValueError(f"Unsafe retirement backup path: {backup}")
+    if retirement_digest(path) != expected:
+        raise ValueError(f"Retired skill changed: {path}")
+    print(f"BACKUP {path} -> {backup}")
+    if not dry_run and not backup.exists():
+        shutil.copytree(path, backup)
+    if (not dry_run or backup.exists()) and (
+        not backup.is_dir() or retirement_digest(backup) != expected or not trees_equal(path, backup)
+    ):
+        raise ValueError(f"Retirement backup mismatch: {backup}")
 
 
 def migrate_codex_compatibility_skills(

@@ -306,48 +306,9 @@ Avoid: campaign poster, saturated marketing palette, dramatic spotlight, fake pa
 
 需要保留原图视觉身份并修改、重绘或修正上一版时，附带待修改原图。用户只要求提取图中内容并彻底重构时，把原图作为内容来源图：先转写全部事实与关系，再按全新创作不附图生成，避免继续模仿其布局和审美。待修改路线中，所有需要附带的图片都有本地路径时用 `referenced_image_paths`；只能从近期对话取得图片时，使用能够覆盖全部必要图片的最小 `num_last_images_to_include`；不得同时设置两者。一种附图方式不能同时包含待修改原图和可选参考图时，优先附带待修改原图；参考图对修正确有帮助时再请用户重新附图。没有适用参考图时不额外寻找。
 
-### 14.1 本次编辑需要确认的信息
+原图与参考图的作用、质量保护、重试次数、交付和 HTTP 524 处理统一按 [编辑与重试](edit-and-retry.md) 执行。以下只提供提示词模板。
 
-先从实际论文、PPT、报告或网页解析图片目标，不按导出文件名或媒体序号猜测图号。以下字段只为当前任务填写，不把项目事实回写到这个通用模板文件：
-
-```text
-Target identity: <用户指向、图题/正文交叉引用、页面或段落位置>
-Confirmed edit target: <经文档关系和渲染外观核对后的待修改原图>
-Supporting sources: <支持本轮修改的正文、表图、results.yaml 中的结果名称或其它权威来源>
-Instance-only facts: <本项目的精确标签、方法、阈值、比例、配色和修改范围>
-Representation identity lock: <真实/写实/示意类型 | 必须保持的时相图、概率图、热区图、矩阵或其它关键微型图元 | 裁切、材质和已认可质量>
-Carrier-managed text: <由 Word/PPT/网页/排版系统承担且不烧录进图片的图号、图题、标题或来源说明；无则 none>
-```
-
-### 14.2 图片角色
-
-```text
-Target image: the only image to edit; use it to verify all factual, scientific, structural, and identity content.
-Content-source image: use it outside the generation call to transcribe and verify facts and relationships; do not attach it to a full redesign, and do not inherit its rejected layout, styling, aspect ratio, or visual grammar.
-Optional reference image: use only when it has already been provided and materially helps the requested edit; borrow only its verified palette, spatial organization, reading direction, and line treatment.
-Do not copy the optional reference image's objects, labels, data, layout errors, branding, scientific claims, canvas aspect ratio, narrow node geometry, condensed typography, or compression artifacts.
-```
-
-不为凑足图片数量寻找或生成参考图。用户已提供或指定且它确实能改善配色、布局或结构表达时才使用；使用时必须在提示词中保留以上作用说明。
-
-### 14.3 不降质要求
-
-```text
-Use the attached target image to verify the edit.
-
-Priority order:
-1. factual and semantic fidelity
-2. exact text, numbers, formulas, and identity
-3. correct objects, nodes, arrows, and relationships
-4. representation identity, key micro-visuals, crop, material, and approved local quality
-5. readability at final display size
-6. visual refinement
-
-A more attractive image is not acceptable if any higher-priority item becomes worse.
-Keep the original unchanged unless the candidate passes every acceptance check.
-```
-
-### 14.4 必须保持、可以调整和不得改变的内容
+### 14.1 必须保持、可以调整和不得改变的内容
 
 每轮只处理一个主要问题，并填写：
 
@@ -376,7 +337,7 @@ Return one complete edited image, not a patch or explanation.
 
 同一轮不得同时要求“修复全部文字、重排全部节点、改变配色并更换画风”。用户说“重新画图”但只点名纯色、噪声、文字或单条连线时，仍按局部编辑处理，不扩大成全图重构。后续轮次重新写明当前唯一修改目标和仍须保持的不变量，不用“同上”代替；已经在 `CONTENT LOCK` 写过的内容不再复制到 `CONSTRAINTS`。局部纯色修正需逐区写明目标色块，并明确每块为均匀不透明纯色，排除渐变、白雾、中心高光、噪声、随机深浅、纹理和透明叠色；同时锁定其余图元的表示身份和既有质量。
 
-### 14.5 内容来源图重构模板
+### 14.2 内容来源图重构模板
 
 用户要求保留内容但明确重做布局或否定原图审美时使用：
 
@@ -394,9 +355,9 @@ Must not inherit: <被否定的原图栏数、卡片、比例、颜色、阴影�
 Acceptance: facts and topology match the transcribed source; composition independently succeeds; no visual anchoring to the rejected source
 ```
 
-### 14.6 密集科研图定向编辑模板
+### 14.3 密集科研图定向编辑模板
 
-下列清单先在调用外核对完整性；实际编辑提示词只抽取本轮唯一修改目标及其直接相关的不变量，按 14.4 的五段结构装配，不把整份审计表原样粘贴给 imagegen。
+下列清单先在调用外核对完整性；实际编辑提示词只抽取本轮唯一修改目标及其直接相关的不变量，按 14.1 的五段结构装配，不把整份审计表原样粘贴给 imagegen。
 
 ```text
 Use case: high-fidelity scientific-figure edit
@@ -425,19 +386,3 @@ Acceptance:
 - regular-width CJK glyphs and undistorted circles/squares; no non-uniform scaling
 - readable at page scale and thumbnail scale
 ```
-
-### 14.7 候选图与 HTTP 524
-
-成功返回修改结果后，与待修改原图逐项比较并按 Section 13 核对。任何非目标文字、结构、图元、表示类型、裁切、材质或已认可质量发生漂移，都判定本轮失败并保留修改前版本。最多连续修改两轮；第二轮以上一轮结果为本轮待修改图片，但仍重复原图作用、参考图作用和四类编辑要求，并与最初原图核对。用户已经提供且确有帮助的参考图可以在任一轮使用，不为使用参考图单独增加一轮。第二次修改后停止自动修改、整图重生和绘制方式切换，把该图保存为当前结果。交付时分开说明：(1) 内容硬伤，包括错误、缺失、重复或关系漂移；(2) 表现身份漂移，包括写实/示意类型、关键微型图元、裁切、材质或既有质量变化；(3) 审美问题，包括比例、密度、对齐、留白、配色或局部失真；(4) 各问题对理解和使用的影响；随后询问用户是否继续修改。不可替代的用户原图始终保留。
-
-HTTP 524 不计入候选图质量修正：
-
-```text
-First HTTP 524:
-retry once with the same edit target and a compressed prompt; keep the image roles, structure inventory, MUST PRESERVE/MAY ADJUST/MUST NOT CHANGE requirements, and acceptance checks.
-
-Second HTTP 524:
-stop retrying; preserve the original; do not interpret timeout as a design failure; do not silently downgrade the model or switch to SVG/API.
-```
-
-工具选择见主流程，修订与超时按 `edit-and-retry.md`。

@@ -59,9 +59,7 @@ present; corresponding author info complete.
 
 ## 2 Response to Reviewers / rebuttal
 
-Use the revision-state and response-matrix contract in
-`../../academic-humanizer/references/revision-workflow.md` and
-`../../academic-humanizer/references/writing-modes.md`. Do not maintain an independent response copy that can drift from the manuscript.
+For multi-round revisions, collaboration or paired clean and marked copies, follow the [revision workflow](../../academic-humanizer/references/revision-workflow.md). A single draft reply needs no state file. If an action cannot be completed, explain the constraint and its implications. Never claim an analysis, upload or edit that did not occur.
 
 Principles:
 - Open with a brief thank-you and a one-line summary of major changes.
@@ -70,7 +68,6 @@ Principles:
 - For each point: quote the comment → give the one-paragraph response → quote the concise before/after text that proves the change → cite its exact location (section and page/line verified against the final hidden-comments rendered print view). Show the change, do not just assert it.
 - Be courteous even when disagreeing; if declining a change, justify with evidence, not opinion.
 - Keep the manuscript and the response consistent — every claimed change must actually exist in the revision. When handing a working revision to coauthors/advisors with red text or Word comments for factual verification, keep those marks restricted to genuinely unverified facts, list every linked section/table/reply item that must be updated together once verified, and strip all internal prompts, red text, comments, working filename suffixes, and identifying author metadata before final journal upload.
-- Use the [revision workflow](../../academic-humanizer/references/revision-workflow.md) for issue tracking, closure evidence and clean/marked file comparison.
 - Use a visible convention: reviewer comments in one style, responses in another (e.g. **R1.1**, *Response:*).
 
 Layout:
@@ -91,20 +88,7 @@ Reviewer 2
 …
 ```
 
-Response functions:
-- Agreement: We thank the reviewer for this suggestion and have [revised/added/clarified] accordingly.
-- Clarification: We apologize for the lack of clarity. We have clarified that …
-- Added analysis: As suggested, we performed [analysis]; the results (new Table S2) show …
-- Respectful disagreement: We appreciate this point. However, [evidence-based reason]; we have nonetheless
-  added a sentence acknowledging this in the Limitations (p.X).
-- Out of scope: This is an important question but beyond the scope of the current study; we now note it as a
-  direction for future work (p.X).
-
-Self-check: every comment has an allowed workflow status; every closed response cites the verified action,
-evidence, before/after summary, and location; declines are justified; new analyses are present in the result source,
-tables/figures, manuscript, and response. Run `validate_revision_state.py --signoff`; any open point blocks submission sign-off. This closes reviewer points only. A formal resubmission must then use `submission-signoff.md` and run the manuscript contract with `--signoff` to confirm the current manuscript, disclosures, citations, tables/figures and files are synchronized; do not repeat the point-by-point matrix there.
-
----
+For formal resubmission, complete [submission sign-off](submission-signoff.md) after closing the reviewer points.
 
 ## 3 Highlights
 
@@ -136,7 +120,7 @@ consistent with the abstract's main result. Use the [visual workflow](../../rese
 
 ## 5 Title Page & Declarations
 
-Title page items: see `english-writing.md` §2. Standard declaration blocks (fill from project; missing →
+Check the title against the Title guidance in `english-writing.md` and verify author details against the journal form. Standard declaration blocks (fill from project; missing →
 `[NEED CONFIRMATION: item]`):
 - Ethics approval & consent: "The study was approved by [IRB/Ethics Committee], approval number [###].
   Informed consent was obtained from all participants."

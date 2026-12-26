@@ -42,6 +42,11 @@ class AgensiBuilderTests(unittest.TestCase):
                 resolved = posixpath.normpath(posixpath.join(posixpath.dirname(location), target))
                 self.assertIn(resolved, package.files, f"{location} -> {target}")
 
+    def test_transitive_shared_links_resolve(self):
+        for name in ("academic-ppt", "report-writing"):
+            package = self.builder.build(name)
+            self.assertFalse(package.warnings, package.warnings)
+
     def test_publication_figures_excludes_third_party_recipes(self):
         package = self.builder.build("publication-figures")
         self.assertFalse(any("recipes_" in path for path in package.files))

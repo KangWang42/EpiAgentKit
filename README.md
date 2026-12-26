@@ -416,6 +416,20 @@ doctor 对 hooks 检查文件、注册与启动器，不证明当前会话已激
 
 先选择完成任务所需的内容工作流，再添加必要的图件或文件操作，最后进行相应检查。研究设计使用 `epi-study-design`；统计分析默认转 `r-biostats`，仅在用户明确选择或既有 Python 项目中转 `python-biostats`，实际出统计图时再加 `publication-figures`；网页创建、改版、美化与真实浏览器验收使用 `build-web-ui`，独立图片再按需调用 imagegen；用户启用当前会话的 GPT 网页协作后，`chatgpt-web-collaboration` 复用已登录的 Edge 或 Chrome，但文献、文字和结果仍由原内容 skill 核验；研究生学位论文开题报告使用 `graduate-opening-report`，研究设计、证据核验、终审和 Word 文件分别加 `epi-study-design`、`evidence-research`、`academic-humanizer` 和 `docx`；论文从零生成使用 `academic-publishing → academic-humanizer`，需要 Word 时再加 `docx`；组会、开题和答辩使用 `academic-ppt → pptx`；非统计视觉统一使用 `research-visuals → imagegen`。最多定向修改两轮，第二次修改后披露当前图的内容硬伤和审美问题，由用户决定是否继续；只有 imagegen 实际不可用、用户明确要求 SVG/矢量源、编辑现有 SVG 或目标格式强制矢量时才进入矢量分支。
 
+### 源码版升级与恢复
+
+| 旧技能 | 新入口 |
+| --- | --- |
+| `skill-creator` | `epiagentkit-maintenance` 的技能制作与 `scripts/` |
+| `workflow-retrospective` | `epiagentkit-maintenance/references/retrospective.md` |
+| `svg-diagrams` | `research-visuals/references/vector.md` |
+| `sysu-ppt` | `academic-ppt/references/sysu.md` |
+| `sysu-master-thesis` | `academic-publishing/references/sysu-thesis.md` |
+| `consulting-delivery` | `epi-project-audit/references/delivery.md` |
+| `git-commit-helper` | 根规则的 Git 段落 |
+
+从 `5defbb0` 的三端完整安装升级，通常清理 20 个旧目录，实际以各端受管清单和目录指纹为准。安装器在各端 `skills/` 的同级目录 `.epiagentkit-retired/5defbb0/<旧名>/` 保存原件，逐文件核对后才移除旧目录。已有备份不同或备份路径含链接时停止清理。先用 `--dry-run` 查看计划。恢复时先停用对应的新入口，确认 `skills/<旧名>/` 不存在，再将备份中该目录完整复制回去，核对 `SKILL.md` 和脚本。手工恢复的目录不自动归入受管清单。需要同时恢复规则与依赖时从原提交在独立环境安装。
+
 ## 为什么不只是一个提示词仓库
 
 - **原始数据只读**：`01_data/rawdata/` 与项目声明的其它原始根不得被 Agent 修改。

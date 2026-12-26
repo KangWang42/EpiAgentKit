@@ -470,9 +470,6 @@ class ManuscriptWorkflowContractTests(unittest.TestCase):
     def test_review_and_background_parts_exclude_author_unpublished_methods(self) -> None:
         # 回归：叙述性综述第5章曾把作者未发表的方法写成“改进方向”，而数字、引文和样式检查全部通过。
         editorial = (
-            ROOT / "skills/academic-humanizer/references/patterns-and-preservation.md"
-        ).read_text(encoding="utf-8")
-        style = (
             ROOT / "skills/academic-humanizer/references/chinese-academic-style.md"
         ).read_text(encoding="utf-8")
         callers = {
@@ -480,7 +477,6 @@ class ManuscriptWorkflowContractTests(unittest.TestCase):
             for path in (
                 "skills/academic-publishing/SKILL.md",
                 "skills/academic-humanizer/SKILL.md",
-                "skills/academic-humanizer/references/chinese-academic-style.md",
             )
         }
         meeting = (
@@ -489,14 +485,14 @@ class ManuscriptWorkflowContractTests(unittest.TestCase):
         global_rules = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
 
         self.assertNotIn("支持研究思路", editorial)
-        self.assertIn("### 内容来源与材料取舍", editorial)
+        self.assertIn("内容来源与材料取舍", editorial)
         self.assertIn("作者本人未发表的方法设计、参数、流程、结果和拟采用方案", editorial)
         self.assertIn("开题报告的研究内容、技术路线、可行性与预期结果", editorial)
-        self.assertIn("写到“现有研究尚未……”这一问题层面", editorial)
+        self.assertRegex(editorial, r"未发表.*不得移入研究现状、综述")
         for path, text in callers.items():
             self.assertNotIn("材料取舍与作者反馈", text, path)
-            self.assertIn("patterns-and-preservation.md", text, path)
-        self.assertIn("各段依据是否属于该部件允许的内容来源", style)
+            self.assertIn("chinese-academic-style.md", text, path)
+        self.assertIn("各段依据是否属于该部件允许的内容来源", editorial)
         self.assertIn("与本研究的关系放在明确标为本研究的页面或答问中", meeting)
 
     def test_structure_follows_template_then_same_type_exemplars(self) -> None:
@@ -520,14 +516,14 @@ class ManuscriptWorkflowContractTests(unittest.TestCase):
         humanizer = (ROOT / "skills/academic-humanizer/SKILL.md").read_text(encoding="utf-8")
 
         self.assertIn("各章篇幅比例和代表研究的写法", style)
-        self.assertIn("压缩后各章篇幅和研究描述是否仍不低于结构基线", style)
-        self.assertIn("删除表图时，其承载的必要结果是否已转入正文", style)
+        self.assertRegex(style, r"压缩后.*各章篇幅.*研究描述.*没有低于结构基线")
+        self.assertRegex(style, r"删表图前.*必要|删表图前.*不可缺的结果转入正文")
         self.assertRegex(humanizer, r"纠正结构、内容来源或篇幅.*报告全部偏离")
 
     def test_outlook_is_grounded_and_not_a_restated_plan(self) -> None:
         # 回归：展望写成与问题一一对应的清单，三条恰为作者方法的组成部分，关键词扫描未发现。
         editorial = (
-            ROOT / "skills/academic-humanizer/references/patterns-and-preservation.md"
+            ROOT / "skills/academic-humanizer/references/chinese-academic-style.md"
         ).read_text(encoding="utf-8")
         style = (
             ROOT / "skills/academic-humanizer/references/chinese-academic-style.md"
@@ -536,7 +532,7 @@ class ManuscriptWorkflowContractTests(unittest.TestCase):
         self.assertIn("展望随对应问题写出已有文献提供的方法基础和尚存缺口", editorial)
         self.assertIn("不另列与问题一一对应、只换说法的方向清单", editorial)
         self.assertIn("作者方案换了措辞仍属同一内容，不以关键词扫描代替", editorial)
-        self.assertIn("不规范写法不随结构照搬", style)
+        self.assertIn("不规范写法不随结构照搬", editorial)
 
     def test_full_manuscripts_are_written_from_journal_exemplars(self) -> None:
         # 回归：目标期刊须知超时后按通用规范成稿，回归表、单因素检验、附表和 STROBE 声明均不合该刊惯例；
@@ -553,19 +549,20 @@ class ManuscriptWorkflowContractTests(unittest.TestCase):
         ).read_text(encoding="utf-8")
         evidence = (ROOT / "skills/evidence-research/SKILL.md").read_text(encoding="utf-8")
 
-        self.assertIn("完整论文和论文级结构性重写必须以同类已发表论文为参考写作", contract)
-        self.assertIn("从期刊官网或数据库自行取得全文；取不到时把题名、期刊、年卷期和 DOI 列给用户", contract)
-        self.assertIn("取得全文之前，只做不依赖范文的准备工作", contract)
-        self.assertIn("官方投稿须知取不到时同样执行", contract)
+        self.assertRegex(contract, r"期刊未定时直接检索.*中性完整稿")
+        self.assertNotIn("先请用户确定目标期刊", contract)
+        self.assertRegex(contract, r"官网或数据库自行取得全文.*取不到.*题名.*年卷期.*DOI.*请用户提供")
+        self.assertIn("取得范文全文前不起草正文", contract)
+        self.assertRegex(contract, r"期刊已定时核实官方作者指南")
         self.assertIn("结果正文报告哪些统计量而哪些只放表中", contract)
         self.assertIn("正文详略以同类论文为准，写到读者需要的程度即可", contract)
         self.assertIn("不得为迎合惯例写成“以单因素分析有统计学意义的变量为自变量”", contract)
         self.assertIn("正文是否写“参照某规范报告”、是否附核对表", contract)
-        self.assertIn("取得同类已发表论文全文再起草", publishing)
+        self.assertIn("[稿件约定](references/manuscript-contract.md)", publishing)
         self.assertIn("分析请求产生的全部输出不等于论文的报告范围", playbook)
         self.assertIn("未确认前不写入稿件", playbook)
         self.assertIn("详略以同类论文为准，够用即可", playbook)
-        self.assertIn("第6节由执行者取得同类文章", style)
+        self.assertIn("(../../academic-publishing/references/manuscript-contract.md)", style)
         self.assertIn("需要全文时先自行从期刊官网、数据库或开放获取来源取得", evidence)
         self.assertIn("以摘要核验即可，不要求全文", evidence)
 

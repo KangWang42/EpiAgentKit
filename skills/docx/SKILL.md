@@ -16,9 +16,11 @@ license: Proprietary. LICENSE.txt has complete terms
 
 ## 编辑
 
-学术文本按[修订流程](../academic-humanizer/references/revision-workflow.md)锁定授权。正文或单元格精确替换、净稿和标注稿、批注或修订读[局部修订](references/scoped-revision.md)。普通段落先用 `scripts/revise_docx.py`，优先 `w14:paraId`。目标缺失、重复、跨不兼容文本段或位于域和图形内，停下报告候选位置，禁止模糊全文替换。净稿与标注稿从同一精确记录生成，用 `scripts/compare_docx.py` 核对修改范围与可见等价，插段显式 `--allow-insert-after`。格式和内容分开验证。书签、域、既有修订、复杂混排或图形等脚本不支持的情形读[OOXML](references/ooxml-editing.md)。作者按授权指定，否则用 Reviewer 并说明。
+多轮、多人或净稿与标注稿并行时按[修订流程](../academic-humanizer/references/revision-workflow.md)锁定授权。正文或单元格精确替换、净稿和标注稿、批注或修订读[局部修订](references/scoped-revision.md)。普通段落先用 `scripts/revise_docx.py`，优先 `w14:paraId`。目标缺失、重复、跨不兼容文本段或位于域和图形内，停下报告候选位置，禁止模糊全文替换。净稿与标注稿从同一精确记录生成，用 `scripts/compare_docx.py` 核对修改范围与可见等价，插段显式 `--allow-insert-after`。格式和内容分开验证。书签、域、既有修订、复杂混排或图形等脚本不支持的情形读[OOXML](references/ooxml-editing.md)。作者按授权指定，否则用 Reviewer 并说明。
 
 ## 验收和替换
+
+需要转 PDF 时按[交付要求](references/delivery-requirements.md)调用 LibreOffice 包装脚本。
 
 在隔离 workbench 生成候选，运行 `scripts/office/validate.py` 并核对实际内容。涉及关系、域、批注、修订、隐藏或身份信息、图像、题注、样式或格式清单再用 `scripts/audit_docx.py`。普通精确替换已有结构与范围检查时不重复全面审计。重开并核对受影响部件。
 

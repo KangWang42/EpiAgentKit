@@ -96,7 +96,7 @@ G <- list(
   skill_roots <- path.expand(c(
     Sys.getenv("EPIAGENTKIT_SKILLS"),
     Sys.getenv("EPICLAUDE_SKILLS"),
-    "~/.claude/skills", "~/.agents/skills", "~/.codex/skills"
+    "~/.claude/skills", "~/.agents/skills", "~/.codex/skills", "~/.gemini/config/skills"
   ))
   cand <- c(if (!is.na(.SYSU_SKILL_DIR)) file.path(.SYSU_SKILL_DIR, "assets") else NA_character_,
             "assets", "../assets",

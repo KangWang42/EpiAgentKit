@@ -149,7 +149,7 @@ def distribution_bytes(skill: str, source: Path) -> bytes:
     if skill not in {"academic-ppt", "academic-publishing"} or source.name != "SKILL.md":
         return data
     text = data.decode("utf-8")
-    text = text.replace("，含中山大学（中大）官方模板", "").replace("含中山大学硕士学位论文格式、送审、装订及指定校规的报告。", "")
+    text = text.replace("，含中山大学（中大）官方模板", "").replace("含中山大学（中大）硕士论文格式问答、送审、装订和校规报告。", "")
     return "".join(line for line in text.splitlines(keepends=True)
                    if "(references/sysu" not in line).encode("utf-8")
 

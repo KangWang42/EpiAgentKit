@@ -56,7 +56,7 @@
 - 方法深度由复现难度决定。常规方法可简述；新方法、关键算法、变量构建和决定解释的参数应详写。公式、伪代码和示意图只在确实提高复现或理解时使用。
 - 讨论深度来自证据比较、方法差异、机制依据、适用边界和反例，不来自为每个因素重复同一段式。
 
-写作前按 `section-content-playbook.md` 建立论文主轴，并用 `../academic-humanizer/references/patterns-and-preservation.md` 做内容和结构终审。
+写作前按 `section-content-playbook.md` 建立论文主轴，并用 `../../academic-humanizer/references/chinese-academic-style.md` 做内容和结构终审。
 
 ## 4 前置部件
 
@@ -111,7 +111,7 @@
 
 ## 6 综述与后置部件
 
-- 独立综述是否设置、放置位置、主题范围和字数按学校规范。综述需有明确问题和证据综合方式，不把引言扩写成文献清单；内容来源按 [内容来源与材料取舍](../../academic-humanizer/references/patterns-and-preservation.md) 执行，现有研究的问题与展望写在总结一章内，只写尚未解决的问题。
+- 独立综述是否设置、放置位置、主题范围和字数按学校规范。综述需有明确问题和证据综合方式，不把引言扩写成文献清单；内容来源按 [内容来源与材料取舍](../../academic-humanizer/references/chinese-academic-style.md) 执行，现有研究的问题与展望写在总结一章内，只写尚未解决的问题。
 - 参考文献采用学校指定格式，所有条目核验来源身份；未核实的引用保留占位，不编造。
 - 致谢只使用作者提供的真实对象和贡献，语气平实。
 - 在读成果、专利、课题和基金信息必须可核；无信息时用待补标记，不自行写“无”。
@@ -136,4 +136,4 @@
 - [ ] 结果未逐表复述，讨论未逐因素套同一段式，结论未强制纯正面收口。
 - [ ] 中英文摘要内容一致，缩写、术语、引文、表图和公式编号全文一致。
 - [ ] 所有待补和待确认项已集中列出；不存在编造的作者、伦理、基金、成果或引文。
-- [ ] 全文通过 `../../academic-humanizer/references/chinese-academic-style.md`、`chinese-style-audit.md`、`review-killers.md` 和 `academic-humanizer` 终审。
+- [ ] 全文通过 `../../academic-humanizer/references/chinese-academic-style.md`、`review-killers.md` 和 `academic-humanizer` 终审。

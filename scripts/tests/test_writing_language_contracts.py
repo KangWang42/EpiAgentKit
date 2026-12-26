@@ -26,32 +26,17 @@ class WritingLanguageContractTests(unittest.TestCase):
         )
 
     def test_fact_and_statistical_meaning_are_locked(self) -> None:
-        for fragment in (
-            "样本量、百分比、β 值、OR、RR、HR、置信区间、P 值",
-            "不得：",
-            "改变统计显著性、效应方向、比较对象、参照组、分析层级",
-            "此处可能存在内容或统计逻辑问题",
-            "以下仅进行语言层面的修改",
-            "不在润色中偷偷纠正",
-        ):
-            self.assertIn(fragment, self.language_gate)
-
+        for field in ("样本量", "置信区间", "参照组", "P 值", "分析层级", "效应方向", "统计显著性"):
+            self.assertIn(field, self.language_gate)
+        self.assertRegex(self.language_gate, r"不得改变统计显著性.*效应方向.*参照组.*分析层级")
+        self.assertRegex(self.language_gate, r"疑似有误.*作者核实.*不.*自行改值")
 
     def test_section_style_and_causal_boundaries_are_explicit(self) -> None:
-        for fragment in (
-            "摘要与执行摘要",
-            "引言与报告背景",
-            "方法",
-            "结果",
-            "讨论、解释与建议",
-            "局限与结论",
-            "横断面设计，无法推断因果关系",
-            "随机试验",
-            "具有明确因果 estimand 和充分识别条件的研究",
-            "不写“1000 次 Bootstrap 分析显示 β=……”",
-        ):
-            self.assertIn(fragment, self.language_gate)
-
+        self.assertRegex(self.language_gate, r"观察性研究.*关联.*不写因果")
+        self.assertRegex(self.language_gate, r"随机试验.*估计目标.*不确定性")
+        self.assertRegex(self.language_gate, r"未见显著差异不能写成等效")
+        self.assertRegex(self.language_gate, r"必须保留阴性结果.*方法偏离.*伦理.*强制披露")
+        self.assertRegex(self.language_gate, r"原模型估计量.*重抽样.*区间")
 
     def test_paper_and_report_use_one_language_gate(self) -> None:
         reference = "../academic-humanizer/references/chinese-academic-style.md"

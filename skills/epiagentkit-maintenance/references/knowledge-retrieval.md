@@ -18,7 +18,7 @@ python scripts/epiagentkit.py lookup peek r-biostats/references/regression.md --
 python scripts/epiagentkit.py lookup build --verify
 ```
 
-安装后的入口是实际 `epiagentkit-maintenance` 技能目录中的 `scripts/knowledge_index.py`。用同样的参数直接执行该文件；默认检索脚本所属的 skills 目录。需要检查另一份安装时显式传入 `--root <skills目录>`，参数放在 `search`、`peek` 或 `build` 前。不猜运行时技能目录，也不合并其它插件或另一客户端的库。
+安装后的入口是相对本文的 `../scripts/knowledge_index.py`。用同样的参数直接执行该文件；默认检索脚本所属的 skills 目录。需要检查另一份安装时显式传入 `--root <skills目录>`，参数放在 `search`、`peek` 或 `build` 前。不猜运行时技能目录，也不合并其它插件或另一客户端的库。
 
 ## 数据来源与更新
 

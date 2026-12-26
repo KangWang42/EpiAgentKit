@@ -16,7 +16,7 @@
 | 信息角色 | 正文内容图、真实截图、氛围插图、统计图、原始证据或无需图片 |
 | 独立贡献 | 相比现有正文和其它图新增什么理解 |
 | 图类与使用位置 | 图类、PPT/论文/标书/报告/网页及实际占位 |
-| 绘制方式 | `publication-figures`、保留原始证据、`research-visuals`；仅在 imagegen 不可用或有明确矢量要求时使用 SVG |
+| 绘制方式 | `publication-figures`、保留原始证据、[生成工具或矢量分支](../SKILL.md) |
 | 文字与模板 | 图内必须逐字呈现的标签；模板必须保留与允许调整的部分 |
 | 采用理由 | 为什么图比文字、表格或现有图更清楚 |
 | 拒绝理由 | 无独立贡献、证据不足、最终尺寸不可读或其它原因 |
@@ -202,7 +202,7 @@ Avoid: <本任务的反例与生成痕迹>
 
 | 项目快照 | 许可证 | 吸收 | 保留现有做法或拒绝 |
 | --- | --- | --- | --- |
-| [TingxiYu/academic-figure-skill](https://github.com/TingxiYu/academic-figure-skill) `1df9940` | Apache-2.0 | 问题驱动、图前说明、各子图具有独立作用、查看参考图原图、多轮质量检查、统计图可复现说明 | 统计图继续由 `publication-figures` 实跑；不采用固定数据阈值、固定期刊配色、直接移植原项目脚本、固定用户确认、未核验的“代表性论文”来源。该快照的 `scripts/run_ab_tests.py` 存在语法错误，因此不导入其实现 |
+| [TingxiYu/academic-figure-skill](https://github.com/TingxiYu/academic-figure-skill) `1df9940` | Apache-2.0 | 问题驱动、图前说明、各子图具有独立作用、查看参考图原图、多轮质量检查、统计图可复现说明 | 统计图继续由 `publication-figures` 实跑；不采用固定数据阈值、固定期刊配色、直接移植原项目脚本、固定用户确认、未核验的“代表性论文”来源。该快照的 外部测试脚本 run_ab_tests.py 存在语法错误，因此不导入其实现 |
 | [LigphiDonk/academic-figure-generator](https://github.com/LigphiDonk/academic-figure-generator) `0a2bec6` | MIT | 文档分节、资料来源与章节的对应关系、图类/比例/理由结构化保存、总览加局部、局部图形表达真实操作、以编辑目标为条件的单点修正 | 保留内置 imagegen 的调用方式；不采用每个章节自动配图、固定 500 至 1200 词提示词、强制配色确认、让风格参考覆盖本地内容要求、未核验第三方 API、无文字模板后叠字、生成式解剖或似真数据图 |
 
 外部项目的示例只用于辨认可迁移方法和失败模式。真实期刊规范继续由目标期刊官方来源核验，科研证据均回到 EpiAgentKit 中可核验的数据与证据来源。

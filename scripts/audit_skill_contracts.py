@@ -145,9 +145,46 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     return parser.parse_args(argv)
 
 
+def check_reference_paths(root: Path) -> list[str]:
+    """Check local paths in code spans that Markdown link validation misses."""
+    problems = []
+    section = re.compile(
+        r"(?:`[a-z][\w-]+`(?:\s*SKILL)?|[\w-]+\.md`?\)?|通用流程|主文件硬性规范)\s*"
+        r"(?:第\s*[\d一二三四五六七八九十–— -]+\s*节|§\s*\w+|section\s+\d+|(?<=规范 )\d+)", re.I
+    )
+    local = re.compile(r"(?:python3? )?((?:\.\.?/)*(?:[\w-]+/)?(?:references|assets|scripts)/[\w./-]+)(?: .*|$)")
+    for folder in sorted((root / 'skills').iterdir()):
+        if not folder.is_dir() or folder.name == 'python-ecg-analysis':
+            continue
+        for page in sorted(folder.rglob('*.md')):
+            if folder.name == 'publication-figures' and page.name != 'SKILL.md':
+                continue
+            fenced = False
+            for number, line in enumerate(page.read_text(encoding='utf-8').splitlines(), 1):
+                if line.lstrip().startswith(('```', '~~~')):
+                    fenced = not fenced
+                if fenced:
+                    continue
+                location = f'{page.relative_to(root).as_posix()}:{number}'
+                if section.search(line):
+                    problems.append(f'{location}: use a heading instead of a cross-file section number')
+                for span in re.findall(r'`([^`]+)`', line):
+                    hit = local.fullmatch(span)
+                    if not hit:
+                        continue
+                    path = hit[1]
+                    if not Path(path).suffix and not span.startswith('python'):
+                        continue
+                    if folder.name == 'epiagentkit-maintenance' and path.startswith('scripts/') and (root / path).is_file():
+                        continue  # Repository commands run from its root.
+                    if not (page.parent / path).is_file():
+                        problems.append(f'{location}: unresolved {path}')
+    return problems
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
-    problems: list[str] = []
+    problems = check_reference_paths(ROOT)
     public = set(public_skills(ROOT))
     all_skill_dirs = {
         item.name

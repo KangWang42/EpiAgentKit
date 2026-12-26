@@ -74,10 +74,10 @@ class CodeStyleTests(unittest.TestCase):
     def test_code_style_teaches_current_tidyverse_idioms(self) -> None:
         style = read("skills/r-biostats/references/code-style.md")
         for fragment in (
-            "新脚本使用原生管道 `|>`",
+            "`|>`",
             ".by = ",
             "list_rbind()",
-            "possibly(",
+            "保留组别和失败原因",
             "pmap()",
             "nest(.by = ",
             "broom::tidy()",
@@ -90,7 +90,7 @@ class CodeStyleTests(unittest.TestCase):
 
     def test_left_join_unmatched_semantics_are_stated_correctly(self) -> None:
         style = read("skills/r-biostats/references/code-style.md")
-        self.assertIn("`left_join()` 的 `unmatched = \"error\"` 检查的是查找表中未被使用的键", style)
+        self.assertRegex(style, r'left_join.*报告左表未匹配数.*unmatched = "error".*检查的是右表未使用的键')
 
     def test_code_examples_do_not_use_superseded_functions(self) -> None:
         code = r_code(read("skills/r-biostats/references/code-style.md"))
