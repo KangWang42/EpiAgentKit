@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Detect and remove local skills that conflict with EpiAgentKit."""
+"""Detect and report local skills that conflict with EpiAgentKit."""
 
 from __future__ import annotations
 
@@ -11,9 +11,7 @@ import re
 import shutil
 import stat
 import unicodedata
-import uuid
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
 from pathlib import Path
 
 
@@ -58,6 +56,9 @@ CONFLICT_DOMAINS = {
         "审稿回复",
         "投稿信",
         "graphical abstract",
+        "中山大学硕士学位论文",
+        "中山大学硕士论文格式",
+        "sysu master thesis",
     ),
     "biostat-principles": (
         "卫生统计项目的底层行为原则",
@@ -81,20 +82,31 @@ CONFLICT_DOMAINS = {
         "维护 epiagentkit",
         "epiagentkit skills hooks 同步",
         "epiagentkit maintenance",
+        "创建 skill",
+        "优化 agent skill",
+        "create or update an agent skill",
+        "skill creator",
+        "工作流问题复盘",
+        "总结本次会话的工作流不足",
+        "生成 workflow.txt",
+        "workflow retrospective",
     ),
-    "consulting-delivery": (
-        "统计咨询交付",
-        "咨询交付包",
-        "外发代码和结果",
-        "consulting deliverables",
+    "docx": (
+        "word document",
+        "word 文档",
+        ".docx 文件处理",
+        "manipulate a word",
     ),
-    "docx": ("word document", "word 文档", ".docx 文件处理", "manipulate a word"),
     "epi-project-audit": (
         "项目审查",
         "项目质控",
         "复核结果",
         "检查代码/表图/论文",
         "project audit",
+        "统计咨询交付",
+        "咨询交付包",
+        "外发代码和结果",
+        "consulting deliverables",
     ),
     "evidence-research": (
         "文献检索",
@@ -103,7 +115,6 @@ CONFLICT_DOMAINS = {
         "literature search",
         "verify sources",
     ),
-    "git-commit-helper": ("commit message", "提交信息", "reviewing staged changes"),
     "manuscript-peer-review": (
         "论文同行评审",
         "同行评审报告",
@@ -112,8 +123,18 @@ CONFLICT_DOMAINS = {
         "reviewer report",
         "major/minor comments",
     ),
-    "pdf": ("pdf files", "pdf 文件", "pdf处理", "anything with pdf"),
-    "pptx": (".pptx", "powerpoint 文件", "presentation file", "幻灯片文件处理"),
+    "pdf": (
+        "pdf files",
+        "pdf 文件",
+        "pdf处理",
+        "anything with pdf",
+    ),
+    "pptx": (
+        ".pptx",
+        "powerpoint 文件",
+        "presentation file",
+        "幻灯片文件处理",
+    ),
     "project-init": (
         "创建研究项目",
         "初始化目录",
@@ -155,6 +176,11 @@ CONFLICT_DOMAINS = {
         "academic diagram prompt",
         "paper figure prompt",
         "scientific research visuals",
+        "svg 原生",
+        "svg原生",
+        "技术路线图",
+        "结构图、层级图",
+        "svg diagrams",
     ),
     "report-writing": (
         "分析报告",
@@ -168,38 +194,17 @@ CONFLICT_DOMAINS = {
         "文献分享 ppt",
         "开题中期答辩 ppt",
         "academic presentation workflow",
-    ),
-    "svg-diagrams": (
-        "svg 原生",
-        "svg原生",
-        "技术路线图",
-        "结构图、层级图",
-        "svg diagrams",
-    ),
-    "sysu-master-thesis": (
-        "中山大学硕士学位论文",
-        "中山大学硕士论文格式",
-        "sysu master thesis",
-    ),
-    "sysu-ppt": (
         "中山大学组会",
         "中山大学学术汇报",
         "中大组会",
         "sysu ppt",
     ),
-    "skill-creator": (
-        "创建 skill",
-        "优化 agent skill",
-        "create or update an agent skill",
-        "skill creator",
+    "xlsx": (
+        "spreadsheet file",
+        "电子表格文件",
+        ".xlsx",
+        ".xlsm",
     ),
-    "workflow-retrospective": (
-        "工作流问题复盘",
-        "总结本次会话的工作流不足",
-        "生成 workflow.txt",
-        "workflow retrospective",
-    ),
-    "xlsx": ("spreadsheet file", "电子表格文件", ".xlsx", ".xlsm"),
 }
 
 DISABLED_MARKERS = ("已停用", "disabled", "不再触发")
@@ -404,7 +409,7 @@ def remove_tree(path: Path) -> bool:
     return True
 
 
-def remove_skill_conflicts(
+def report_skill_conflicts(
     conflicts: list[SkillConflict],
     *,
     home: Path,
@@ -412,15 +417,11 @@ def remove_skill_conflicts(
     dry_run: bool,
     run_id: str | None = None,
 ) -> Path | None:
-    """Delete conflicting skill trees and write a compact audit report."""
+    """Similarity does not establish ownership. Report only."""
     if not conflicts:
         print("Skill conflict preflight: no conflicts found.")
         return None
-    run_id = run_id or (
-        datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-        + "-"
-        + uuid.uuid4().hex[:8]
-    )
+    run_id = run_id or "latest"
     run_root = (
         home.expanduser().resolve()
         / ".epiagentkit"
@@ -438,39 +439,20 @@ def remove_skill_conflicts(
             f"CONFLICT {conflict.kind}: {original} -> {conflict.authority} "
             f"({', '.join(conflict.matched_terms)})"
         )
-        if dry_run:
-            print(f"WOULD REMOVE {original}")
-        record = asdict(conflict)
-        record["action"] = "would_delete" if dry_run else "pending_delete"
-        records.append(record)
-        if not original.is_dir():
-            raise FileNotFoundError(f"Conflicting skill disappeared before deletion: {original}")
-        discovery_root = Path(conflict.discovery_root).resolve()
-        if original.parent != discovery_root:
-            raise RuntimeError(f"Refusing to delete path outside discovery root: {original}")
+        records.append({**asdict(conflict), "action": "preserved"})
     if dry_run:
-        print(f"Conflict deletion report would be written under {run_root}")
         return run_root / "manifest.json"
+    manifest = run_root / "manifest.json"
     payload = {
         "schema": 1,
         "project": "EpiAgentKit",
-        "created_at": datetime.now(timezone.utc).isoformat(),
         "source": str(source_root.resolve()),
         "conflicts": records,
     }
-    manifest = run_root / "manifest.json"
+    content = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
+    if manifest.is_file() and manifest.read_text(encoding="utf-8") == content:
+        return manifest
     manifest.parent.mkdir(parents=True, exist_ok=True)
-    for record in records:
-        manifest.write_text(
-            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
-            encoding="utf-8",
-        )
-        original = Path(record["local_path"])
-        print(f"REMOVE {original}")
-        removed = remove_tree(original)
-        record["action"] = "deleted" if removed else "deferred_empty_directory"
-    manifest.write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
-    )
-    print(f"WRITE  conflict deletion report -> {manifest}")
+    manifest.write_text(content, encoding="utf-8")
+    print(f"WRITE  conflict report -> {manifest}")
     return manifest

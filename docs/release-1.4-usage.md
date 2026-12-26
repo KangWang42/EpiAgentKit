@@ -1,6 +1,6 @@
 # EpiAgentKit release 1.4 使用说明
 
-本压缩包提供 22 个可安装到 Claude Code、Codex 或 Antigravity (agy) 的流行病学与生物统计 skills，以及三端共用的 `CLAUDE.md`。它不包含运行时、统计软件、用户配置、凭据、研究数据或机构模板。
+本压缩包提供 17 个可安装到 Claude Code、Codex 或 Antigravity (agy) 的流行病学与生物统计 skills，以及三端共用的 `CLAUDE.md`。它不包含运行时、统计软件、用户配置、凭据、研究数据或机构模板。
 
 本版新增对 Google Antigravity (`agy` CLI、App 2.0 与 IDE) 的完整支持，并整合了论文与报告写作工作流改进（按目标期刊与研究设计选取范文结构、避免过度防备性表述、按部件核对依据来源与改后复查），同时补充了敏感性分析筛选与登录态数据页面增量保存规范。独立技能检索工具 `tools/knowledge_index.py` 继续随包提供。
 
@@ -133,7 +133,7 @@ foreach ($skill in $skills) {
 
 更新时把新 release 解压到新的版本目录，再按上面的安装流程备份并替换清单内的 skills。不要覆盖旧的解压目录；旧 release 与安装前备份共同用于回退。
 
-回退时先关闭 Claude Code、Codex 和 Antigravity 会话，确认要恢复的备份批次，再删除该批次所对应的 22 个当前 skill 目录，并把备份目录中的同名文件和 skill 复制回原位置。若备份中不存在某个 skill，表示安装前没有该目录，回退时不应凭空补建。
+回退时先关闭 Claude Code、Codex 和 Antigravity 会话，确认要恢复的备份批次，再删除该批次所对应的 17 个当前 skill 目录，并把备份目录中的同名文件和 skill 复制回原位置。若备份中不存在某个 skill，表示安装前没有该目录，回退时不应凭空补建。
 
 ## 四、按任务查询技能细则
 
@@ -154,7 +154,7 @@ python tools/knowledge_index.py peek r-biostats/references/regression.md --lines
 
 - `docx`、`pdf`、`pptx`、`xlsx` 未随包分发。实际操作 Word、PDF、PowerPoint 或 Excel 时，使用平台已经提供且使用者有权使用的文件处理能力。
 - `academic-ppt` 已随包分发，但不携带机构模板。使用者可提供有权使用的学校、机构或会议模板，也可明确选择无模板中性设计。
-- `sysu-ppt` 未随包分发，中山大学模板亦不在本 release 中。
+- `academic-ppt` 和 `academic-publishing` 的中大专属分支 未随包分发，中山大学模板亦不在本 release 中。
 - `research-visuals` 可以调用平台提供的 `imagegen`，本包不复制系统 imagegen skill，也不包含图像生成服务。
 - 本包不安装 R、Python、Node、Java、LibreOffice、TeX、Git 或统计分析包。运行环境和项目依赖仍按项目隔离规则处理。
 

@@ -5,7 +5,7 @@ description: "在当前 Claude Code、Codex 或 Antigravity 会话中启用、�
 
 # ChatGPT 网页协作
 
-安静地把 ChatGPT 网页用于最适合它的子任务；网页回复始终是候选内容，不是正式证据或结果。
+网页回复始终是候选内容，不是正式证据或结果。
 
 ## 会话开关
 

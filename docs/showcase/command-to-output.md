@@ -25,11 +25,11 @@
 | `python-biostats` | 明确指定 Python 后执行同一研究口径 | [Python 执行边界](../../skills/python-biostats/SKILL.md)；本仓库不把 R 结果冒充 Python 示例 |
 | `academic-humanizer` | 修订已有论文、报告或投稿文本 | [局部修订实例图](illustrations/academic-humanizer.png) · [中文稿 Word](../demo/output/academic-publishing/manuscript-preview-zh.docx) |
 | `report-writing` | 把已核验结果整理成报告正文 | [分析报告 DOCX](../demo/output/document-skills/report-writing/fixed-cohort-survival-report.docx) · [复现核查备忘录 DOCX](../demo/output/document-skills/report-writing/fixed-cohort-reproducibility-memo.docx) |
-| `consulting-delivery` | 把已完成分析整理为外发交付包 | [具体交付图](illustrations/consulting-delivery.png) · [咨询项目结构示例](project-init/consulting.md) |
+| `epi-project-audit` 咨询打包 | 把已完成分析整理为外发交付包 | [具体交付图](illustrations/consulting-delivery.png) · [咨询项目结构示例](project-init/consulting.md) |
 | `manuscript-peer-review` | 以同行评审人身份生成可定位审稿报告 | [DOCX](../demo/output/document-skills/manuscript-peer-review/cohort-manuscript-review-report.docx) · [PDF](../demo/output/document-skills/manuscript-peer-review/cohort-manuscript-review-report.pdf) |
 | `epi-project-audit` | `python <skill>/scripts/run_check_project.py <项目根> --json` | [审查清单](../../skills/epi-project-audit/references/audit-checklist.md) · [论断校准](../../skills/epi-project-audit/references/claim-calibration.md) |
 | `docx` / `pdf` | 打开、渲染、验证或转换实际文件 | [Word](../demo/output/academic-publishing/manuscript-preview-zh.docx) · [PDF](../demo/output/academic-publishing/manuscript-preview-zh.pdf) |
 | `xlsx` | 读取、清洗、创建或核验工作簿 | [工作簿操作规范](../../skills/xlsx/SKILL.md)；需绑定用户数据后生成，不放虚构表格 |
-| `workflow-retrospective` | 根据会话纠正生成 `workflow.txt` | [workflow.txt](../demo/output/document-skills/workflow-retrospective/workflow.txt) · [展示 DOCX](../demo/output/document-skills/workflow-retrospective/workflow-retrospective-display.docx) |
-| `epiagentkit-maintenance` / `skill-creator` | 修改 skill、规则或同步规范 | [具体维护图](illustrations/epiagentkit-maintenance.png) · [维护约定](../../AGENTS.md#skill-maintenance) |
-| `git-commit-helper` | 审查完整差异并创建 Conventional Commit | [提交历史](https://github.com/KangWang42/EpiAgentKit/commits/main) |
+| `epiagentkit-maintenance` 现场复盘 | 根据会话纠正生成 `workflow.txt` | [workflow.txt](../demo/output/document-skills/workflow-retrospective/workflow.txt) · [展示 DOCX](../demo/output/document-skills/workflow-retrospective/workflow-retrospective-display.docx) |
+| `epiagentkit-maintenance` | 修改 skill、规则或同步规范 | [具体维护图](illustrations/epiagentkit-maintenance.png) · [维护约定](../../AGENTS.md#skill-maintenance) |
+| `CLAUDE.md` Git 规则 | 审查完整差异并创建 Conventional Commit | [提交历史](https://github.com/KangWang42/EpiAgentKit/commits/main) |

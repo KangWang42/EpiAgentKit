@@ -25,11 +25,9 @@ INCLUDED_SKILLS = (
     "biostat-principles",
     "build-web-ui",
     "chatgpt-web-collaboration",
-    "consulting-delivery",
     "epi-project-audit",
     "epi-study-design",
     "evidence-research",
-    "git-commit-helper",
     "graduate-opening-report",
     "manuscript-peer-review",
     "project-init",
@@ -38,9 +36,6 @@ INCLUDED_SKILLS = (
     "r-biostats",
     "report-writing",
     "research-visuals",
-    "skill-creator",
-    "svg-diagrams",
-    "workflow-retrospective",
 )
 PUBLICATION_FIGURE_FILES = (
     "SKILL.md",
@@ -138,6 +133,27 @@ def is_ignored(path: Path) -> bool:
     )
 
 
+def distributable(skill: str, relative: str) -> bool:
+    """Keep university documents, templates and their helpers source-only."""
+    if skill == "academic-ppt":
+        return relative in {"SKILL.md", "references/meeting-and-journal-club.md",
+                            "references/proposal-and-defense.md"}
+    if skill == "academic-publishing":
+        return relative not in {"references/sysu-thesis.md", "references/requirements.md",
+                                "references/results-and-reports.md"} and not relative.lower().endswith((".pdf", ".docx"))
+    return True
+
+
+def distribution_bytes(skill: str, source: Path) -> bytes:
+    data = source.read_bytes()
+    if skill not in {"academic-ppt", "academic-publishing"} or source.name != "SKILL.md":
+        return data
+    text = data.decode("utf-8")
+    text = text.replace("，含中山大学（中大）官方模板", "").replace("含中山大学硕士学位论文格式、送审、装订及指定校规的报告。", "")
+    return "".join(line for line in text.splitlines(keepends=True)
+                   if "(references/sysu" not in line).encode("utf-8")
+
+
 def collect_skill_files(repo_root: Path, skill_name: str) -> list[tuple[str, Path]]:
     skill_root = repo_root / "skills" / skill_name
     if not skill_root.is_dir() or not (skill_root / "SKILL.md").is_file():
@@ -157,7 +173,7 @@ def collect_skill_files(repo_root: Path, skill_name: str) -> list[tuple[str, Pat
     collected: list[tuple[str, Path]] = []
     for source in candidates:
         relative_source = source.relative_to(repo_root)
-        if is_ignored(relative_source):
+        if is_ignored(relative_source) or not distributable(skill_name, source.relative_to(skill_root).as_posix()):
             continue
         if source.is_symlink():
             raise ReleaseError(f"Symbolic links are not allowed: {relative_source}")
@@ -180,14 +196,9 @@ def collect_payload(repo_root: Path, source_commit: str) -> dict[str, bytes]:
             raise ReleaseError(f"Required release source is missing: {source}")
         payload[destination] = source.read_bytes()
 
-    # Keep the optional lookup entry executable in the standalone package.
-    payload["CLAUDE.md"] = payload["CLAUDE.md"].replace(
-        b"epiagentkit-maintenance/scripts/knowledge_index.py", b"tools/knowledge_index.py"
-    )
-
     for skill_name in INCLUDED_SKILLS:
         for destination, source in collect_skill_files(repo_root, skill_name):
-            payload[destination] = source.read_bytes()
+            payload[destination] = distribution_bytes(skill_name, source)
 
     payload["VERSION"] = f"{VERSION}\n".encode()
     payload["SOURCE_COMMIT"] = f"{source_commit}\n".encode()

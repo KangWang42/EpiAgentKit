@@ -46,7 +46,7 @@ Natural canvas: <按正常标签、图元、内边距和连接估算的最小宽
 Region shape map: <各区域适合横向/近方形/纵向的自然形状 | 哪些可以同排 | 出现高窄列或压缩图元时怎样改为双行、编辑分区或分区组合图>
 Template requirements: <必须保留的比例/品牌/字体/色彩/安全区 | 允许按内容调整的结构/密度/图文比例>
 Regions: <区域 ID | 比例位置 | 独立任务 | 内容>
-Micro-visuals: <模块 ID | 与真实操作对应的微型图元；无则 none>
+Micro-visuals: <copy the approved entry from figure-planning.md>
 Representation identity: <必须保持的真实/写实/示意类型、关键微型图元、连续概率或热区含义、裁切、材质和已认可局部质量>
 Flat-fill contract: <需要纯色的区域与有限色板 | 整块纯色底和网格描边 | 无渐变、白雾、中心高光、噪声、随机深浅、纹理或透明叠色；不适用写 none>
 Icon strategy: <正式研究流程/研究设计/技术路线/病例流转/方法架构固定为 none；图形摘要、机制示意或科普/教学插图只有在大型图形对象承担真实内容编码时才记录例外>
@@ -440,4 +440,4 @@ Second HTTP 524:
 stop retrying; preserve the original; do not interpret timeout as a design failure; do not silently downgrade the model or switch to SVG/API.
 ```
 
-imagegen 已成功返回但内容或美学仍不合格，不得据此改用 SVG。只有 imagegen 实际不可用、用户明确要求 SVG/矢量源、编辑现有 SVG 或交付格式强制矢量时才进入 `svg-diagrams`。不得用 Python、PPT/Word 文本框或 SVG 覆盖层补字，也不得以重新生成的图片冒充对原图修改成功。
+工具选择见主流程，修订与超时按 `edit-and-retry.md`。

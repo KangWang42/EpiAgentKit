@@ -70,7 +70,7 @@ class SysuPptTemplateGeometryTests(unittest.TestCase):
         )
 
     def test_registered_header_anchors_match_template_artwork(self) -> None:
-        assets = ROOT / "skills" / "sysu-ppt" / "assets"
+        assets = ROOT / "skills" / "academic-ppt" / "assets"
         default_layout = layout_root(assets / "template.pptx", "3_空白")
         public_health_layout = layout_root(
             assets / "template-公卫学院.pptx", "Title and Content"
@@ -84,7 +84,7 @@ class SysuPptTemplateGeometryTests(unittest.TestCase):
         )
 
         toolkit = (
-            ROOT / "skills" / "sysu-ppt" / "scripts" / "sysu_toolkit.R"
+            ROOT / "skills" / "academic-ppt" / "scripts" / "sysu_toolkit.R"
         ).read_text(encoding="utf-8")
         for fragment in (
             "anchor_bottom = 0.8101",

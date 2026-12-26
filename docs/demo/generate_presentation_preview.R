@@ -14,11 +14,11 @@ output_dir <- file.path(demo_dir, "output", "pptx")
 publication_dir <- file.path(demo_dir, "output", "publication-figures")
 dir.create(output_dir, recursive = TRUE, showWarnings = FALSE)
 
-toolkit_path <- file.path(repo_root, "skills", "sysu-ppt", "scripts", "sysu_toolkit.R")
+toolkit_path <- file.path(repo_root, "skills", "academic-ppt", "scripts", "sysu_toolkit.R")
 template_path <- file.path(
   repo_root,
   "skills",
-  "sysu-ppt",
+  "academic-ppt",
   "assets",
   "template-公卫学院.pptx"
 )

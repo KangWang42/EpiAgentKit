@@ -17,7 +17,7 @@ assert SPEC.loader is not None
 sys.modules[SPEC.name] = build_agensi
 SPEC.loader.exec_module(build_agensi)
 LISTINGS = json.loads((ROOT / "scripts" / "agensi_listings.json").read_text(encoding="utf-8"))
-EXCLUDED = {"docx", "pdf", "pptx", "xlsx", "skill-creator", "sysu-ppt", "epiagentkit-maintenance"}
+EXCLUDED = {"docx", "pdf", "pptx", "xlsx", "skill-creator", "sysu-ppt", "epiagentkit-maintenance", "sysu-master-thesis", "git-commit-helper", "consulting-delivery", "svg-diagrams"}
 
 
 class AgensiBuilderTests(unittest.TestCase):
@@ -47,19 +47,19 @@ class AgensiBuilderTests(unittest.TestCase):
         self.assertFalse(any("recipes_" in path for path in package.files))
 
     def test_zip_has_single_top_folder_and_bilingual_frontmatter(self):
-        package = self.builder.build("git-commit-helper")
+        package = self.builder.build("epi-project-audit")
         with tempfile.TemporaryDirectory() as temporary:
-            archive = Path(temporary) / "git-commit-helper.zip"
+            archive = Path(temporary) / "epi-project-audit.zip"
             build_agensi.write_zip(archive, package)
             with zipfile.ZipFile(archive) as opened:
                 names = opened.namelist()
-                skill = opened.read("git-commit-helper/SKILL.md").decode("utf-8")
-        self.assertEqual({name.split("/")[0] for name in names}, {"git-commit-helper"})
-        self.assertIn("git-commit-helper/README.md", names)
-        self.assertIn("git-commit-helper/references/core-rules.md", names)
+                skill = opened.read("epi-project-audit/SKILL.md").decode("utf-8")
+        self.assertEqual({name.split("/")[0] for name in names}, {"epi-project-audit"})
+        self.assertIn("epi-project-audit/README.md", names)
+        self.assertIn("epi-project-audit/references/core-rules.md", names)
         frontmatter, _ = build_agensi.split_frontmatter(skill)
         description = json.loads(frontmatter.split("description: ", 1)[1])
-        self.assertTrue(description.startswith(LISTINGS["skills"]["git-commit-helper"]["description_en"]))
+        self.assertTrue(description.startswith(LISTINGS["skills"]["epi-project-audit"]["description_en"]))
 
     def test_core_rules_drop_repository_only_and_shell_specific_bullets(self):
         rules = self.builder.core_rules()

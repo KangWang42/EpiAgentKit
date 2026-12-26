@@ -20,7 +20,7 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
-from build_release import FIXED_ZIP_TIME, IGNORED_NAMES, IGNORED_PARTS, IGNORED_SUFFIXES
+from build_release import distributable, distribution_bytes, FIXED_ZIP_TIME, IGNORED_NAMES, IGNORED_PARTS, IGNORED_SUFFIXES
 
 # publication-figures ships only its vetted files; the recipe folders are
 # third-party material without redistribution rights.
@@ -40,7 +40,7 @@ TEXT_SUFFIXES = {
 TEXT_NAMES = {"LICENSE"}
 EXECUTABLE_SUFFIXES = {".py", ".r", ".sh"}
 # CLAUDE.md bullets tied to the author's own repositories or Windows shell setup.
-CORE_RULE_EXCLUDED_PREFIXES = ("- Git ", "- 已有仓库", "- Windows PowerShell 处理")
+CORE_RULE_EXCLUDED_PREFIXES = ("Git 可用", "Windows 先核验")
 SECRET_PATTERN = re.compile(
     r"(?i)(?:api[_-]?key|access[_-]?token|secret|password)\s*[:=]\s*['\"][A-Za-z0-9_\-]{12,}['\"]"
     r"|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{30,}|AKIA[0-9A-Z]{16}"
@@ -80,7 +80,7 @@ def skill_files(skills_root: Path, skill: str) -> dict[str, Path]:
         if not path.is_file():
             continue
         relative = PurePosixPath(path.relative_to(base).as_posix())
-        if is_ignored(relative) or (allow is not None and relative.as_posix() not in allow):
+        if not distributable(skill, relative.as_posix()) or is_ignored(relative) or (allow is not None and relative.as_posix() not in allow):
             continue
         if path.is_symlink():
             raise BuildError(f"Symbolic link is not allowed: {skill}/{relative}")
@@ -192,7 +192,7 @@ class Builder:
         location = self.package_path(pkg.name, owner, relative)
         if location in pkg.files:
             return
-        data = self.sources[owner][relative].read_bytes()
+        data = distribution_bytes(owner, self.sources[owner][relative])
         if relative.endswith(".md"):
             text = data.decode("utf-8-sig")
             pkg.files[location] = b""  # reserve before recursion
@@ -207,7 +207,7 @@ class Builder:
         return (
             "# 核心工作规则 | Core working rules\n\n"
             "> 本文件是作者在流行病学与生物统计工作中使用的全局规则，供正文中“全局规则”“根规则”或 `CLAUDE.md` 的引用使用。"
-            "用户当轮指示和项目自身的 `CLAUDE.md` 优先于本文件；表格中列出的其它 skill 未安装时，按 "
+            "用户当轮指示和项目自身的 `CLAUDE.md` 优先于本文件；提及的其它 skill 未安装时，按 "
             "[companion-skills.md](companion-skills.md) 处理。\n>\n"
             "> These are the author's global working rules referenced by this skill. The user's instructions and the "
             "project's own rules take precedence.\n"

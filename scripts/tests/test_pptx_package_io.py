@@ -117,7 +117,7 @@ class PptxPackageIoTests(unittest.TestCase):
         self.assertEqual(len(children), 1)
 
     def test_original_chart_error_is_allowed_but_added_copy_is_rejected(self) -> None:
-        original = ROOT / "skills" / "sysu-ppt" / "assets" / "template.pptx"
+        original = ROOT / "skills" / "academic-ppt" / "assets" / "template.pptx"
         with tempfile.TemporaryDirectory() as directory:
             unpacked = Path(directory) / "unpacked"
             self.package_io.safe_extract_pptx(original, unpacked)

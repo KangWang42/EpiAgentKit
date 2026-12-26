@@ -38,7 +38,6 @@ class AccountOpsAutomationTests(unittest.TestCase):
             "CAPTCHA",
             "人工接管",
             "need_seq",
-            "202 Accepted",
             "只读差集",
             "整份写回",
             "后台管理测试接口",

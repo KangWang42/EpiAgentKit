@@ -392,7 +392,7 @@ class Report:
             embed = source.with_suffix(".png")
             if not embed.is_file():
                 raise FileNotFoundError(
-                    f"SVG 图解缺少可供当前文档嵌入的同名 PNG：{embed}。先按 research-visuals/svg-diagrams 生成预览图。"
+                    f"SVG 图解缺少可供当前文档嵌入的同名 PNG：{embed}。先按 research-visuals 矢量分支 生成预览图。"
                 )
         p = self.doc.add_paragraph()
         p.alignment = WD_ALIGN_PARAGRAPH.CENTER

@@ -287,7 +287,7 @@ init_project <- function(name,
       results = c(if (language == "r") "r-biostats" else "python-biostats", "derived results and run records", "run_pipeline", "files that use project results"),
       `09_backup` = c("project-init", "formal archive and isolated workbench", "scoped workflows", "recovery and validation"),
       paper = c("academic-publishing", "manuscript materials", "publishing workflow", "submission"),
-      `05_reports` = c("consulting-delivery", "delivery packages", "delivery workflow", "external reader")
+      `05_reports` = c("epi-project-audit", "delivery packages", "delivery workflow", "external reader")
     )
     category_lines <- vapply(category_roots, function(path) {
       role <- roles[[path]]
@@ -305,7 +305,7 @@ init_project <- function(name,
       '    {"class": "statistical_figure", "pattern": "04_figures/*", "producer": "registered figure script", "consumers": ["paper", "reports", "delivery"]}'
     )
     if (profile == "paper") artifact_lines <- c(artifact_lines, ',    {"class": "manuscript", "pattern": "paper/*", "producer": "academic-publishing", "consumers": ["submission"]}')
-    if (profile == "consulting") artifact_lines <- c(artifact_lines, ',    {"class": "delivery_package", "pattern": "05_reports/*", "producer": "consulting-delivery", "consumers": ["authorized recipient"]}')
+    if (profile == "consulting") artifact_lines <- c(artifact_lines, ',    {"class": "delivery_package", "pattern": "05_reports/*", "producer": "epi-project-audit", "consumers": ["authorized recipient"]}')
     write_utf8(
       c(
         "{", '  "schema_version": 2,', '  "policy": "directory-and-artifact-types",',

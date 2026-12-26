@@ -1,7 +1,7 @@
 # ============================================================
 # 数据型配图函数库（适配 PPT 嵌入）
 # 非统计流程图、结构图、技术路线、包含关系、机制示意和场景配图统一使用
-# research-visuals 优先调用 imagegen；只有 imagegen 实际不可用或存在明确矢量要求时才使用 svg-diagrams，不因生成结果仍不准确而切换。
+# research-visuals 优先调用 imagegen；只有 imagegen 实际不可用或存在明确矢量要求时才使用 research-visuals，不因生成结果仍不准确而切换。
 # 不在本文件继续维护 ggplot 矩形/箭头流程图基元。
 # ============================================================
 suppressPackageStartupMessages({

@@ -94,7 +94,7 @@ Shared research workflow kit for Claude Code, Codex, and Antigravity (agy), buil
 
 [生存曲线 PDF](docs/demo/output/publication-figures/adjusted-survival.pdf) · [森林图 PDF](docs/demo/output/publication-figures/cox-forest.pdf)
 
-`biostat-principles → r-biostats → publication-figures` 负责模型口径、估计方向、参照水平、最终物理尺寸和数值一致性。[查看分析与出图脚本](docs/demo/generate_survival_demo.R) · [查看固定模拟数据](docs/demo/survival-demo-data.csv) · [查看主要结果](docs/demo/output/publication-figures/survival-demo-results.csv) · [查看森林图结果](docs/demo/output/publication-figures/cox-forest-results.csv)
+`r-biostats → publication-figures` 负责模型口径、估计方向、参照水平、最终物理尺寸和数值一致性。[查看分析与出图脚本](docs/demo/generate_survival_demo.R) · [查看固定模拟数据](docs/demo/survival-demo-data.csv) · [查看主要结果](docs/demo/output/publication-figures/survival-demo-results.csv) · [查看森林图结果](docs/demo/output/publication-figures/cox-forest-results.csv)
 
 </details>
 
@@ -110,7 +110,7 @@ Shared research workflow kit for Claude Code, Codex, and Antigravity (agy), buil
 </details>
 
 <details>
-<summary><strong>evidence-research / consulting-delivery / epiagentkit-maintenance / academic-humanizer · 具体任务内容图</strong></summary>
+<summary><strong>evidence-research / 咨询打包 / epiagentkit-maintenance / academic-humanizer · 具体任务内容图</strong></summary>
 
 <a href="docs/showcase/composites/content-skill-illustrations.png"><img src="docs/showcase/composites/content-skill-illustrations.png" alt="四格展示方法依据核验、咨询交付包、Skill 维护回归和学术文本局部修订的具体工作内容" width="100%"></a>
 
@@ -136,7 +136,7 @@ README 仅并排展示两份文档的第一页，Word 与 PDF 包含连续单栏
 </details>
 
 <details>
-<summary><strong>epi-study-design / report-writing / manuscript-peer-review / workflow-retrospective · 实际文档</strong></summary>
+<summary><strong>epi-study-design / report-writing / manuscript-peer-review / 现场复盘 · 实际文档</strong></summary>
 
 <a href="docs/showcase/composites/document-skills.png"><img src="docs/showcase/composites/document-skills.png" alt="四格展示研究方案与 SAP、固定模拟队列分析报告、观察性队列稿件同行评审报告和工作流问题交接报告的真实文档页" width="100%"></a>
 
@@ -145,7 +145,7 @@ README 仅并排展示两份文档的第一页，Word 与 PDF 包含连续单栏
 | `epi-study-design` | [DOCX](docs/demo/output/document-skills/epi-study-design/home-bp-monitoring-protocol-sap.docx) · [PDF](docs/demo/output/document-skills/epi-study-design/home-bp-monitoring-protocol-sap.pdf) · [代表页](docs/demo/output/document-skills/epi-study-design/home-bp-monitoring-protocol-sap.png) |
 | `report-writing` | [分析报告 DOCX](docs/demo/output/document-skills/report-writing/fixed-cohort-survival-report.docx) · [复现核查备忘录 DOCX](docs/demo/output/document-skills/report-writing/fixed-cohort-reproducibility-memo.docx) · [代表页](docs/demo/output/document-skills/report-writing/fixed-cohort-survival-report.png) |
 | `manuscript-peer-review` | [DOCX](docs/demo/output/document-skills/manuscript-peer-review/cohort-manuscript-review-report.docx) · [PDF](docs/demo/output/document-skills/manuscript-peer-review/cohort-manuscript-review-report.pdf) · [代表页](docs/demo/output/document-skills/manuscript-peer-review/cohort-manuscript-review-report.png) |
-| `workflow-retrospective` | [workflow.txt](docs/demo/output/document-skills/workflow-retrospective/workflow.txt) · [展示 DOCX](docs/demo/output/document-skills/workflow-retrospective/workflow-retrospective-display.docx) · [PDF](docs/demo/output/document-skills/workflow-retrospective/workflow-retrospective-display.pdf) · [代表页](docs/demo/output/document-skills/workflow-retrospective/workflow-retrospective-display.png) |
+| `epiagentkit-maintenance` 现场复盘 | [workflow.txt](docs/demo/output/document-skills/workflow-retrospective/workflow.txt) · [展示 DOCX](docs/demo/output/document-skills/workflow-retrospective/workflow-retrospective-display.docx) · [PDF](docs/demo/output/document-skills/workflow-retrospective/workflow-retrospective-display.pdf) · [代表页](docs/demo/output/document-skills/workflow-retrospective/workflow-retrospective-display.png) |
 
 研究设计稿把未知的精度假设保留为待确认；分析报告只读取固定模拟结果；同行评审报告区分报告缺项、稿内不一致与解释越界，并明确未取得原始数据；工作流复盘仍以 `workflow.txt` 为正式交接内容，DOCX 是便于 README 展示和下载的排版副本。四份文件的英文使用 Times New Roman，数据表为白底三线表。[查看生成与渲染脚本](docs/demo/generate_document_skill_showcase.py)
 
@@ -164,12 +164,12 @@ README 仅并排展示两份文档的第一页，Word 与 PDF 包含连续单栏
 </details>
 
 <details>
-<summary><strong>svg-diagrams · 可编辑 SVG 图解</strong></summary>
+<summary><strong>research-visuals · 可编辑 SVG 图解</strong></summary>
 
-<a href="skills/svg-diagrams/assets/journal-flow-screening.svg"><img src="skills/svg-diagrams/assets/journal-flow-screening.svg" alt="可编辑的文献筛选流程 SVG" width="48%"></a>
-<a href="skills/svg-diagrams/assets/journal-flow-branching.svg"><img src="skills/svg-diagrams/assets/journal-flow-branching.svg" alt="可编辑的分支流程 SVG" width="48%"></a>
+<a href="skills/research-visuals/assets/journal-flow-screening.svg"><img src="skills/research-visuals/assets/journal-flow-screening.svg" alt="可编辑的文献筛选流程 SVG" width="48%"></a>
+<a href="skills/research-visuals/assets/journal-flow-branching.svg"><img src="skills/research-visuals/assets/journal-flow-branching.svg" alt="可编辑的分支流程 SVG" width="48%"></a>
 
-[筛选流程 SVG](skills/svg-diagrams/assets/journal-flow-screening.svg) · [分支流程 SVG](skills/svg-diagrams/assets/journal-flow-branching.svg) · [SVG 验证脚本](skills/svg-diagrams/scripts/validate_svg.py)
+[筛选流程 SVG](skills/research-visuals/assets/journal-flow-screening.svg) · [分支流程 SVG](skills/research-visuals/assets/journal-flow-branching.svg) · [SVG 验证脚本](skills/research-visuals/scripts/validate_svg.py)
 
 </details>
 
@@ -201,15 +201,15 @@ README 仅并排展示两份文档的第一页，Word 与 PDF 包含连续单栏
 | `python-biostats` | 明确指定 Python 后执行同一研究口径 | [Python 执行边界](skills/python-biostats/SKILL.md)；仓库不把 R 结果冒充 Python 示例 |
 | `academic-humanizer` | 修订已有论文、报告或投稿文本 | [局部修订实例图](docs/showcase/illustrations/academic-humanizer.png) · [中文稿 Word](docs/demo/output/academic-publishing/manuscript-preview-zh.docx) |
 | `report-writing` | 把已核验结果整理成报告正文 | [分析报告 DOCX](docs/demo/output/document-skills/report-writing/fixed-cohort-survival-report.docx) · [复现核查备忘录 DOCX](docs/demo/output/document-skills/report-writing/fixed-cohort-reproducibility-memo.docx) |
-| `consulting-delivery` | 把已完成分析整理为外发交付包 | [具体交付图](docs/showcase/illustrations/consulting-delivery.png) · [咨询项目结构示例](docs/showcase/project-init/consulting.md) |
+| `epi-project-audit` 咨询打包 | 把已完成分析整理为外发交付包 | [具体交付图](docs/showcase/illustrations/consulting-delivery.png) · [咨询项目结构示例](docs/showcase/project-init/consulting.md) |
 | `manuscript-peer-review` | 以同行评审人身份生成可定位审稿报告 | [同行评审 DOCX](docs/demo/output/document-skills/manuscript-peer-review/cohort-manuscript-review-report.docx) · [审稿标准](skills/manuscript-peer-review/references/review-criteria.md) |
 | `epi-project-audit` | `python <skill>/scripts/run_check_project.py <项目根> --json` | [审查清单](skills/epi-project-audit/references/audit-checklist.md) · [论断校准](skills/epi-project-audit/references/claim-calibration.md) |
 | `build-web-ui` | 按网页类型、主题配色与组件行为创建、美化或验收真实网页与 Web UI | [桌面示例](docs/showcase/build-web-ui/desktop.png) · [手机示例](docs/showcase/build-web-ui/mobile.png) · [实际 HTML](docs/showcase/build-web-ui/index.html) · [视觉设计手册](skills/build-web-ui/references/design-playbook.md) · [配色系统](skills/build-web-ui/references/color-systems.md) · [开源组件采用](skills/build-web-ui/references/external-design-research.md) · [浏览器验收规范](skills/build-web-ui/references/quality-gates.md) |
 | `docx` / `pdf` | 打开、渲染、验证或转换实际文件 | [Word](docs/demo/output/academic-publishing/manuscript-preview-zh.docx) · [PDF](docs/demo/output/academic-publishing/manuscript-preview-zh.pdf) |
 | `xlsx` | 读取、清洗、创建或核验工作簿 | [工作簿操作规范](skills/xlsx/SKILL.md)；需绑定用户数据后生成，不放虚构表格 |
-| `workflow-retrospective` | 根据会话纠正生成 `workflow.txt` | [交接报告 TXT](docs/demo/output/document-skills/workflow-retrospective/workflow.txt) · [展示 DOCX](docs/demo/output/document-skills/workflow-retrospective/workflow-retrospective-display.docx) |
-| `epiagentkit-maintenance` / `skill-creator` | 修改 skill、规则或同步规范 | [具体维护图](docs/showcase/illustrations/epiagentkit-maintenance.png) · [维护约定](AGENTS.md#skill-maintenance) |
-| `git-commit-helper` | 审查完整差异并创建 Conventional Commit | [当前提交历史](https://github.com/KangWang42/EpiAgentKit/commits/main) |
+| `epiagentkit-maintenance` 现场复盘 | 根据会话纠正生成 `workflow.txt` | [交接报告 TXT](docs/demo/output/document-skills/workflow-retrospective/workflow.txt) · [展示 DOCX](docs/demo/output/document-skills/workflow-retrospective/workflow-retrospective-display.docx) |
+| `epiagentkit-maintenance` | 修改 skill、规则或同步规范 | [具体维护图](docs/showcase/illustrations/epiagentkit-maintenance.png) · [维护约定](AGENTS.md#skill-maintenance) |
+| `CLAUDE.md` Git 规则 | 审查完整差异并创建 Conventional Commit | [当前提交历史](https://github.com/KangWang42/EpiAgentKit/commits/main) |
 
 </details>
 
@@ -275,7 +275,7 @@ EpiAgentKit 把 Agent 的行为分成四层，仓库是 Claude Code、Codex 与 
 | 全局规则     | [`CLAUDE.md`](CLAUDE.md)                           | 每个会话必须遵守的安全要求、任务分流、唯一来源说明与完成条件             |
 | 领域技能     | [`skills/`](skills/)                               | 按需加载分析、证据、写作、视觉、交付与审查流程，避免把所有规范塞进上下文 |
 | 确定性 hooks | [`hooks/`](hooks/)                                 | 保护原始数据，检查 R 语法、文本痕迹、图件与结果文件                      |
-| 配置管理器   | [`scripts/epiagentkit.py`](scripts/epiagentkit.py) | 安装、同步、冲突清理、三端一致性验收与项目终检                           |
+| 配置管理器   | [`scripts/epiagentkit.py`](scripts/epiagentkit.py) | 安装、同步、冲突报告、三端一致性验收与项目终检                           |
 
 #### 三平台目录与机制对照
 
@@ -405,14 +405,16 @@ doctor 对 hooks 检查文件、注册与启动器，不证明当前会话已激
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | 原则、证据与设计 | `biostat-principles` · `evidence-research` · `epi-study-design`                                                                                |
 | 项目与分析       | `project-init` · `r-biostats` · `python-biostats` · `publication-figures`                                                                   |
-| 科研视觉         | `research-visuals` · `svg-diagrams`                                                                                                               |
+| 科研视觉         | `research-visuals`（含 SVG）                                                                                                               |
 | 网页与协作        | `build-web-ui` · `chatgpt-web-collaboration`                                                                                                     |
 | 论文与报告       | `academic-publishing` · `graduate-opening-report` · `academic-humanizer` · `report-writing`                                                     |
-| 汇报与交付       | `academic-ppt` · `consulting-delivery`                                                                                                            |
+| 汇报与交付       | `academic-ppt` · `epi-project-audit` 咨询打包                                                                                                            |
 | 项目审查         | `epi-project-audit`                                                                                                                                  |
-| 文件与维护       | `docx` · `pdf` · `pptx` · `xlsx` · `workflow-retrospective` · `epiagentkit-maintenance` · `skill-creator` · `git-commit-helper` |
+| 文件与维护 | `docx` · `pdf` · `pptx` · `xlsx` · `epiagentkit-maintenance`（含技能制作与现场复盘） |
 
-先选择完成任务所需的内容工作流，再添加必要的图件或文件操作，最后进行相应检查。研究设计使用 `biostat-principles → epi-study-design`；统计分析默认转 `r-biostats`，仅在用户明确选择或既有 Python 项目中转 `python-biostats`，实际出统计图时再加 `publication-figures`；网页创建、改版、美化与真实浏览器验收使用 `build-web-ui`，独立图片再按需调用 imagegen；用户启用当前会话的 GPT 网页协作后，`chatgpt-web-collaboration` 复用已登录的 Edge 或 Chrome，但文献、文字和结果仍由原内容 skill 核验；研究生学位论文开题报告使用 `biostat-principles → graduate-opening-report`，研究设计、证据核验、终审和 Word 文件分别加 `epi-study-design`、`evidence-research`、`academic-humanizer` 和 `docx`；论文从零生成使用 `academic-publishing → academic-humanizer`，需要 Word 时再加 `docx`；组会、开题和答辩使用 `academic-ppt → pptx`；非统计视觉统一使用 `research-visuals → imagegen`。最多定向修改两轮，第二次修改后披露当前图的内容硬伤和审美问题，由用户决定是否继续；只有 imagegen 实际不可用、用户明确要求 SVG/矢量源、编辑现有 SVG 或目标格式强制矢量时才使用 `svg-diagrams`。
+源仓库提供 23 个公开技能。完整安装按受管清单及 5defbb0 的目录指纹移除原版退役技能。修改过或来源不明的旧副本保留，描述相近只报告，未受管同名目录有差异时停止覆盖。机构模板、校规和原件仅在源仓库提供。
+
+先选择完成任务所需的内容工作流，再添加必要的图件或文件操作，最后进行相应检查。研究设计使用 `epi-study-design`；统计分析默认转 `r-biostats`，仅在用户明确选择或既有 Python 项目中转 `python-biostats`，实际出统计图时再加 `publication-figures`；网页创建、改版、美化与真实浏览器验收使用 `build-web-ui`，独立图片再按需调用 imagegen；用户启用当前会话的 GPT 网页协作后，`chatgpt-web-collaboration` 复用已登录的 Edge 或 Chrome，但文献、文字和结果仍由原内容 skill 核验；研究生学位论文开题报告使用 `graduate-opening-report`，研究设计、证据核验、终审和 Word 文件分别加 `epi-study-design`、`evidence-research`、`academic-humanizer` 和 `docx`；论文从零生成使用 `academic-publishing → academic-humanizer`，需要 Word 时再加 `docx`；组会、开题和答辩使用 `academic-ppt → pptx`；非统计视觉统一使用 `research-visuals → imagegen`。最多定向修改两轮，第二次修改后披露当前图的内容硬伤和审美问题，由用户决定是否继续；只有 imagegen 实际不可用、用户明确要求 SVG/矢量源、编辑现有 SVG 或目标格式强制矢量时才进入矢量分支。
 
 ## 为什么不只是一个提示词仓库
 
@@ -447,28 +449,28 @@ doctor 对 hooks 检查文件、注册与启动器，不证明当前会话已激
 
 ### 从其它项目交接工作流问题
 
-在普通研究项目中发现 Agent 没有遵循规范时，可以先让 `workflow-retrospective` 根据当前会话、用户纠正和可定位产物生成 `workflow.txt`。该文件会区分事实、推断、候选调整和未知信息，重点说明现有流程为什么没有在制作或验收阶段阻止问题；它不会在信息不完整的项目中直接改写 EpiAgentKit。可直接发送：
+在普通研究项目中发现 Agent 没有遵循规范时，可以先让 `epiagentkit-maintenance` 的现场复盘分支根据当前会话、用户纠正和可定位产物生成 `workflow.txt`。该文件会区分事实、推断、候选调整和未知信息，重点说明现有流程为什么没有在制作或验收阶段阻止问题；它不会在信息不完整的项目中直接改写 EpiAgentKit。可直接发送：
 
 ```text
-$workflow-retrospective
+$epiagentkit-maintenance
 根据当前会话中我已经指出的问题和能够定位的项目产物，在当前工作目录生成或更新 workflow.txt。逐项说明正确结果、实际表现、最早失效环节、现有流程没有阻止的原因、影响和证据限制。把事实、推断和候选调整分开，并写清适用工作项、触发条件、执行动作、完成证据、不适用范围和合法例外，保证脱离当前会话仍能理解。不修改正式研究产物，也不要假定你已经看到 EpiAgentKit 的完整工作流。
 ```
 
 之后在 EpiAgentKit 根目录引用该文件。维护流程会重新核对完整规则和合法例外，并根据最早失效环节决定是否修改根规则、skill、reference、脚本、hook、同步器、测试或文档，而不是照抄报告建议：
 
 ```text
-只修改当前 EpiAgentKit 仓库。读取 <workflow.txt 的路径>，使用 epiagentkit-maintenance 和 skill-creator 核对完整工作流。把报告作为现场证据而不是最终方案，合并同源问题，保留旧行为和合法例外，并完成能够实现要求的最小有效调整。
+只修改当前 EpiAgentKit 仓库。读取 <workflow.txt 的路径>，使用 epiagentkit-maintenance 核对完整工作流。把报告作为现场证据而不是最终方案，合并同源问题，保留旧行为和合法例外，并完成能够实现要求的最小有效调整。
 ```
 
 ### 参与共建与完善 skills
 
 如果你有新的研究场景、补充方法或希望加入的 skill，欢迎一起参与共建。请尽量同时提供实际输入、期望结果、需要保留的旧行为和可靠参考。新建 skill 在提交前应附至少两份内容与验收重点不同的真实成果；修改既有 skill 默认以代表性实跑和回归测试验收，只有你明确要求时才另外生成审阅成果。
 
-从本仓库根目录启动 Claude Code、Codex 或 Antigravity (`agy`)，把实际失败、正确示例、必须保留的旧行为和希望改变的结果一起给出。Codex 官方支持用 `$skill-creator` 显式选择 skill 创建与更新流程；长期仓库规范放在 `AGENTS.md`，任务流程放在各 skill 的 `SKILL.md`、`references/` 和 `scripts/` 中。可直接发送：
+从本仓库根目录启动 Claude Code、Codex 或 Antigravity (`agy`)，把实际失败、正确示例、必须保留的旧行为和希望改变的结果一起给出。可用 `$epiagentkit-maintenance` 显式选择 skill 创建与更新流程；长期仓库规范放在 `AGENTS.md`，任务流程放在各 skill 的 `SKILL.md`、`references/` 和 `scripts/` 中。可直接发送：
 
 ```text
-$skill-creator
-只修改当前 EpiAgentKit 仓库。先完整读取 AGENTS.md、CLAUDE.md，并使用 epiagentkit-maintenance 与 skill-creator。
+$epiagentkit-maintenance
+只修改当前 EpiAgentKit 仓库。先完整读取 AGENTS.md、CLAUDE.md，并使用 epiagentkit-maintenance。
 
 实际问题：<粘贴失败现象、文件位置或错误输出>
 正确结果：<说明希望得到什么，最好附一个可靠示例>
@@ -501,6 +503,6 @@ Skill 分流与维护规范参考了 GitHub [awesome-copilot skills 固定提交
 
 `research-visuals` 借鉴并重新实现了 [TingxiYu/academic-figure-skill](https://github.com/TingxiYu/academic-figure-skill) 与 [LigphiDonk/academic-figure-generator](https://github.com/LigphiDonk/academic-figure-generator) 中围绕研究问题进行图前说明、逐项核对资料来源和多轮检查图件质量的方法。仓库只归档选定的开源参考文档与提示词，没有引入其正式运行脚本、示例图片或第三方 API 配置。完整来源、固定快照、许可证与 SHA-256 见 [`external/SOURCE.md`](skills/research-visuals/references/external/SOURCE.md)。
 
-`docx`、`pdf`、`pptx`、`xlsx` 与 `skill-creator` 来自 [anthropics/skills](https://github.com/anthropics/skills)，各目录保留原始 LICENSE。
+`docx`、`pdf`、`pptx`、`xlsx` 与并入维护技能的 `skill-creator` 脚本 来自 [anthropics/skills](https://github.com/anthropics/skills)，各目录保留原始 LICENSE。
 
 </details>

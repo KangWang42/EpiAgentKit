@@ -35,7 +35,6 @@ PRESETS = {
         "research-visuals",
         "publication-figures",
         "academic-ppt",
-        "sysu-ppt",
         "pptx",
     },
     "writing": {
@@ -65,8 +64,7 @@ PRESETS = {
 # Installation-time bundle closure only. This does not require the listed
 # skills to co-trigger at runtime; runtime routing is defined by descriptions.
 DEPENDENCIES = {
-    "epiagentkit-maintenance": {"skill-creator"},
-    "academic-ppt": {"research-visuals", "publication-figures", "pptx"},
+    "academic-ppt": {"academic-humanizer", "research-visuals", "publication-figures", "pptx"},
     "academic-publishing": {
         "biostat-principles",
         "evidence-research",
@@ -74,22 +72,17 @@ DEPENDENCIES = {
         "research-visuals",
         "publication-figures",
     },
-    "consulting-delivery": {
-        "biostat-principles",
-        "r-biostats",
-        "python-biostats",
-        "academic-humanizer",
-        "epi-project-audit",
-    },
     "epi-study-design": {"biostat-principles", "evidence-research"},
     "graduate-opening-report": {
+        "docx",
         "biostat-principles",
         "epi-study-design",
         "evidence-research",
         "academic-humanizer",
     },
-    "epi-project-audit": {"biostat-principles"},
+    "epi-project-audit": {"biostat-principles", "r-biostats", "python-biostats", "academic-humanizer"},
     "manuscript-peer-review": {
+        "academic-publishing",
         "biostat-principles",
         "evidence-research",
         "academic-humanizer",
@@ -99,20 +92,18 @@ DEPENDENCIES = {
         "epi-study-design",
         "r-biostats",
         "python-biostats",
-        "consulting-delivery",
         "epi-project-audit",
     },
-    "research-visuals": {"svg-diagrams"},
     "publication-figures": {"biostat-principles"},
     "r-biostats": {"biostat-principles", "publication-figures"},
     "python-biostats": {"biostat-principles", "publication-figures"},
     "report-writing": {
+        "academic-publishing",
         "academic-humanizer",
         "research-visuals",
         "publication-figures",
         "docx",
     },
-    "sysu-ppt": {"academic-ppt", "research-visuals", "publication-figures", "pptx"},
 }
 
 CODEX_COMPATIBILITY_WARNING = (

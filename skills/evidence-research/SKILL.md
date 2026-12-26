@@ -18,17 +18,13 @@ description: "核验科研事实、引文、DOI/PMID，检索最新证据、指�
 3. 需要引用具体结论时打开摘要或全文核对原句语境，并核对论断所指的对象、人群、测量和比较与引用处一致（如“自评健康”指照护者还是被照护者）；摘要已明确写出所引论断且对象、人群、测量和比较可以确认时，以摘要核验即可，不要求全文；摘要无法确定时以全文为准；
 4. 输出简短结论、来源标识、核验层级和未核验项。
 
-Rapid 模式不强制预先登记检索方案或建立完整证据汇总表。题名、作者、期刊等信息正确，不等于正文中的具体论断已经核验。
-
 ### Formal evidence review
 
 用于结局指标、量表、异常值规则、新方法、多个候选方案或跨领域应用。执行完整流程：明确问题 → 预先登记检索方案 → 分层检索 → 核验来源 → 汇总证据 → 判断证据能否直接回答当前问题及能否用于当前人群或场景 → 记录方法选择及依据。
 
-定义不清的分组、终点、纳排或主分析方法先问用户，文献不能替用户决定研究口径。
-
 ## 2. 核验来源身份
 
-读取 [references/source-routing.md](references/source-routing.md)。可用确定性脚本核验 DOI、PMID 或标题：
+按 [来源选择](references/source-routing.md) 操作。可用确定性脚本核验 DOI、PMID 或标题：
 
 ```bash
 python scripts/verify_sources.py "10.xxxx/xxxx"
@@ -82,5 +78,3 @@ Formal 模式按 [references/evidence-matrix.md](references/evidence-matrix.md) 
 Rapid 输出：核验对象、来源身份、元数据状态、全文/论断状态、更正或撤稿关系及简短结论。
 
 Formal 输出：检索方案、来源清单、证据汇总表、候选方案比较、证据与当前问题的直接相关程度和适用性、与证据相符的论断强度、建议采用的方案及所引用的 `evidence_id`。
-
-进入分析时把方法假设和验证要求交给 `biostat-principles`，再按项目主语言交给 `r-biostats` 或 `python-biostats`；进入写作时把已核验引文和证据边界交给 `academic-publishing`。本 skill 不代跑模型，也不代写论文正文。

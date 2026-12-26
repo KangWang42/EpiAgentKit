@@ -81,7 +81,7 @@ class AgyRuleRenderingTests(unittest.TestCase):
     def test_real_claude_md_splits_losslessly_within_24kb_limit(self) -> None:
         source = (ROOT / "CLAUDE.md").read_text(encoding="utf-8-sig")
         rendered = render_agy_rule_files(source)
-        self.assertGreaterEqual(len(rendered), 2)
+        self.assertEqual(len(rendered), 1)
         for name, content in rendered.items():
             self.assertTrue(name.startswith("epiagentkit-rules-"))
             self.assertIn("trigger: always_on\n", content)
@@ -105,7 +105,11 @@ class AgyRuleRenderingTests(unittest.TestCase):
             personal = rules_dir / "personal.md"
             personal.write_text("---\ntrigger: always_on\n---\n\nkeep\n", encoding="utf-8")
 
-            source.write_text((ROOT / "CLAUDE.md").read_text(encoding="utf-8"), encoding="utf-8")
+            long_rules = (ROOT / "CLAUDE.md").read_text(encoding="utf-8") * 5
+            source.write_text(long_rules, encoding="utf-8")
+            parts = render_agy_rule_files(long_rules)
+            self.assertEqual("".join(map(strip_frontmatter, parts.values())), long_rules)
+            self.assertTrue(all(len(v.encode()) <= AGY_RULE_MAX_BYTES for v in parts.values()))
             sync_agy_rules(source, rules_dir, dry_run=False)
             first_manifest = json.loads((rules_dir / RULE_MANIFEST).read_text(encoding="utf-8"))
             self.assertGreaterEqual(len(first_manifest["managed"]), 2)

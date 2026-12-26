@@ -64,7 +64,7 @@ class PlatformCompatibilityTests(unittest.TestCase):
 class StandardMetadataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        path = ROOT / 'skills/skill-creator/scripts/quick_validate.py'
+        path = ROOT / 'skills/epiagentkit-maintenance/scripts/quick_validate.py'
         spec = importlib.util.spec_from_file_location('standard_metadata_validator', path)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)

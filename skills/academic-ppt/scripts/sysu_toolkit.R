@@ -100,7 +100,7 @@ G <- list(
   ))
   cand <- c(if (!is.na(.SYSU_SKILL_DIR)) file.path(.SYSU_SKILL_DIR, "assets") else NA_character_,
             "assets", "../assets",
-            file.path(skill_roots[nzchar(skill_roots)], "sysu-ppt", "assets"))
+            file.path(skill_roots[nzchar(skill_roots)], "academic-ppt", "assets"))
   cand <- cand[!is.na(cand)]
   hit <- cand[dir.exists(cand)]
   if (length(hit)) hit[1] else NA_character_

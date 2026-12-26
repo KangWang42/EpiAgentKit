@@ -75,7 +75,7 @@ class ReleaseBuilderTests(unittest.TestCase):
                 first.sha256,
                 hashlib.sha256(first.archive.read_bytes()).hexdigest(),
             )
-            self.assertEqual(first.skill_count, 22)
+            self.assertEqual(first.skill_count, 17)
 
             with self.assertRaisesRegex(
                 build_release.ReleaseError,
@@ -144,6 +144,7 @@ class ReleaseBuilderTests(unittest.TestCase):
                 "/pptx/",
                 "/xlsx/",
                 "/sysu-ppt/",
+                "sysu_toolkit", "template.pptx", "模板", "研院〔", "中山大学",
                 "/python-ecg-analysis/",
                 "/epiagentkit-maintenance/",
                 "recipes_common_50",
@@ -188,7 +189,7 @@ class ReleaseBuilderTests(unittest.TestCase):
             (ROOT / "skills/epiagentkit-maintenance/scripts/knowledge_index.py").read_bytes(),
         )
         rules = (package_root / "CLAUDE.md").read_text(encoding="utf-8")
-        self.assertIn("tools/knowledge_index.py search", rules)
+        self.assertIn("tools/knowledge_index.py", (package_root / "README_中文.md").read_text(encoding="utf-8"))
         self.assertNotIn("epiagentkit-maintenance/scripts/knowledge_index.py", rules)
         completed = subprocess.run(
             [sys.executable, str(package_root / "tools/knowledge_index.py"),
@@ -201,7 +202,7 @@ class ReleaseBuilderTests(unittest.TestCase):
         self.assertEqual(output["root"], str((package_root / "skills").resolve()))
         self.assertIn("r-biostats/references/regression.md", [item["path"] for item in output["candidates"]])
         self._check_relative_markdown_links(package_root)
-        validator = ROOT / "skills" / "skill-creator" / "scripts" / "quick_validate.py"
+        validator = ROOT / "skills" / "epiagentkit-maintenance" / "scripts" / "quick_validate.py"
         for skill_name in build_release.INCLUDED_SKILLS:
             completed = subprocess.run(
                 ["python", str(validator), str(package_root / "skills" / skill_name)],

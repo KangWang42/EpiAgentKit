@@ -123,7 +123,8 @@ class ChatGPTWebCollaborationTests(unittest.TestCase):
         self.assertIn("chatgpt-web-collaboration", web_ui["excluded"])
 
     def test_skill_is_discoverable_without_duplication(self) -> None:
-        self.assertIn("当前会话中的 ChatGPT 网页协作", self.rules)
+        self.assertIn("ChatGPT 网页协作", self.skill.split("---")[1])
+        self.assertNotIn("chatgpt-web-collaboration", self.rules)
         self.assertIn("`chatgpt-web-collaboration`", self.readme)
 
     def test_conflict_detection_is_specific_to_chatgpt_collaboration(self) -> None:

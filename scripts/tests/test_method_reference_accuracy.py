@@ -199,7 +199,7 @@ class FileSkillEntryTests(unittest.TestCase):
 
     def test_orphan_resources_have_workflow_entries(self) -> None:
         self.assertIn("thesis-formatting.md", read("skills/academic-publishing/SKILL.md"))
-        self.assertIn("references/templates.md", read("skills/consulting-delivery/SKILL.md"))
+        self.assertIn("(templates.md)", read("skills/epi-project-audit/references/delivery.md"))
         self.assertIn("archive_deliverables.py", read("skills/project-init/references/project-hygiene.md"))
         self.assertIn("scripts/fig_setup.R", read("skills/publication-figures/SKILL.md"))
 

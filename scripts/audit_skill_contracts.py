@@ -26,7 +26,7 @@ LISTING_BUDGET_WARN_CHARS = 7000
 
 
 def load_validator():
-    path = ROOT / "skills" / "skill-creator" / "scripts" / "quick_validate.py"
+    path = ROOT / "skills" / "epiagentkit-maintenance" / "scripts" / "quick_validate.py"
     spec = importlib.util.spec_from_file_location("epiagentkit_quick_validate", path)
     if spec is None or spec.loader is None:
         raise RuntimeError(f"Cannot load validator: {path}")
@@ -203,7 +203,12 @@ def main(argv: list[str] | None = None) -> int:
         if not isinstance(companions, list) or not isinstance(excluded, list):
             problems.append(f"{case_id}: companions and excluded must be lists")
             continue
-        references = [primary, *companions, *excluded]
+        if primary == "CLAUDE.md" and (companions or case.get("expected_action") != "commit_without_push"):
+            problems.append(f"{case_id}: invalid global Git route")
+        branch = case.get("branch")
+        if branch and branch in case.get("excluded_branches", []):
+            problems.append(f"{case_id}: contradictory branch selection")
+        references = [*companions, *excluded] + ([] if primary == "CLAUDE.md" else [primary])
         unknown = sorted(set(references) - all_skill_dirs)
         if unknown:
             problems.append(f"{case_id}: unknown skill(s): {', '.join(unknown)}")

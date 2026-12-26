@@ -12,7 +12,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[2]
-VALIDATOR = ROOT / "skills" / "svg-diagrams" / "scripts" / "validate_svg.py"
+VALIDATOR = ROOT / "skills" / "research-visuals" / "scripts" / "validate_svg.py"
 
 
 def png_chunk(name: bytes, data: bytes) -> bytes:
@@ -125,7 +125,7 @@ class SvgDiagramValidatorTests(unittest.TestCase):
     def test_shipped_templates_pass_strict_semantic_validation(self) -> None:
         for name in ("journal-flow-screening.svg", "journal-flow-branching.svg"):
             result = self.run_validator(
-                ROOT / "skills" / "svg-diagrams" / "assets" / name,
+                ROOT / "skills" / "research-visuals" / "assets" / name,
                 "--profile", "journal-flow", "--purpose", "paper",
                 "--max-circles", "0", "--require-semantic-graph",
             )
@@ -133,7 +133,7 @@ class SvgDiagramValidatorTests(unittest.TestCase):
             self.assertIn("semantic_edges=6", result.stdout)
 
     def test_branch_trunk_must_be_arrowless_and_leave_a_real_node(self) -> None:
-        template = (ROOT / "skills" / "svg-diagrams" / "assets" / "journal-flow-branching.svg").read_text(
+        template = (ROOT / "skills" / "research-visuals" / "assets" / "journal-flow-branching.svg").read_text(
             encoding="utf-8"
         )
         trunk = 'data-arrow="false" data-source="followup" data-relation="branch-trunk" d="M650 485 V590"'

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import filecmp
+import hashlib
 import json
 import os
 import re
@@ -43,11 +44,21 @@ from config_core import (
     resolve_codex_skill_dirs,
 )
 from hook_conflicts import reconcile_hook_conflicts
-from skill_conflicts import remove_skill_conflicts, remove_tree, scan_skill_conflicts
+from skill_conflicts import report_skill_conflicts, remove_tree, scan_skill_conflicts
 
-CODEX_EXCLUDES = {"skill-creator"}
+CODEX_EXCLUDES: set[str] = set()
 AGY_EXCLUDES: set[str] = set()
 LEGACY_SKILL_ALIASES = {"image-diagrams": "research-visuals"}
+# Unmodified, manifest-owned trees from 5defbb0. Unknown revisions stay local.
+RETIRED_SKILLS = {
+    "consulting-delivery": "66ed99f0608be6c533c4fed424fdf64172f716b83cc1ad208674155cf63657a6",
+    "git-commit-helper": "4371ff8333a6ca447b8319cd3a30fccb2fa0fadba86e445e64946134b5a156ad",
+    "skill-creator": "5ff0cf7a030b538f03004af63342612d4f75ba264f702474907190e483e08502",
+    "svg-diagrams": "ae82991bc81e2161ac146343c24aa8edaeee9e9ff9e876ecf4ce5781b5542cba",
+    "sysu-master-thesis": "7c7066fa11d8cffb61a7640f5c26caa05db106019c23e49f69cfd242fd1b801d",
+    "sysu-ppt": "1969151eccba0f1800023e60200a561345e82bdd399863503383bb6be325d463",
+    "workflow-retrospective": "4a15ccffd7e4129d169fd62288bd71ed9d04ff682cc14fd232b0e7835d5c7c53"
+}
 COPY_IGNORES = {"__pycache__", ".DS_Store"}
 VALID_COMPONENTS = {"rules", "skills", "hooks", "runtime"}
 CODEX_LOGIN_SHELL_KEY = "allow_login_shell"
@@ -423,6 +434,28 @@ def trees_equal(source: Path, target: Path) -> bool:
     )
 
 
+def linked(path: Path) -> bool:
+    return path.is_symlink() or getattr(path, "is_junction", lambda: False)()
+
+
+def retirement_digest(directory: Path) -> str:
+    """Hash every relative path and file, tolerating checkout EOL conversion only."""
+    if linked(directory):
+        return ""
+    digest = hashlib.sha256()
+    for item in sorted(directory.rglob("*"), key=lambda p: p.relative_to(directory).as_posix()):
+        if linked(item):
+            return ""
+        if item.is_dir():
+            continue
+        data = item.read_bytes()
+        if item.suffix.lower() in {".md", ".py", ".r", ".txt", ".yaml", ".svg"}:
+            data = data.replace(b"\r\n", b"\n")
+        digest.update(item.relative_to(directory).as_posix().encode() + b"\0")
+        digest.update(hashlib.sha256(data).digest())
+    return digest.hexdigest()
+
+
 def migrate_codex_compatibility_skills(
     root: Path, compatibility: Path, dry_run: bool
 ) -> None:
@@ -444,7 +477,11 @@ def migrate_codex_compatibility_skills(
         if not duplicate.exists():
             remaining.discard(name)
             continue
-        if not source.is_dir() or not trees_equal(source, duplicate):
+        if name in RETIRED_SKILLS:
+            if retirement_digest(duplicate) != RETIRED_SKILLS[name]:
+                print(f"KEEP   {duplicate} (unverified retired skill)")
+                continue
+        elif linked(duplicate) or not source.is_dir() or not trees_equal(source, duplicate):
             print(f"KEEP   {duplicate} (not identical to repository source)")
             continue
         safe_remove(duplicate, compatibility, dry_run)
@@ -504,16 +541,25 @@ def sync_skills(
     manifest = target / SKILL_MANIFEST
     legacy_manifest = target / LEGACY_SKILL_MANIFEST
     previous = read_manifest(manifest, legacy_manifest)
-    if prune_stale:
-        for legacy, replacement in LEGACY_SKILL_ALIASES.items():
-            legacy_path = target / legacy
-            if replacement in skills and legacy_path.is_dir():
-                safe_remove(legacy_path, target, dry_run)
+    for name, origin in skills.items():
+        destination = target / name
+        if linked(destination) or (destination.exists() and name not in previous
+                                   and not trees_equal(origin, destination)):
+            raise ValueError(f"Refusing to overwrite unmanaged skill: {destination}")
     if prune_stale:
         for stale in sorted(previous - set(skills)):
             stale_path = target / stale
-            if stale_path.is_dir() and stale_path.name not in LEGACY_SKILL_ALIASES:
-                safe_remove(stale_path, target, dry_run)
+            if not stale_path.is_dir():
+                continue
+            if linked(stale_path) or stale_path.resolve().parent != target.resolve():
+                raise ValueError(f"Unsafe managed skill path: {stale_path}")
+            if stale in RETIRED_SKILLS and retirement_digest(stale_path) != RETIRED_SKILLS[stale]:
+                print(f"KEEP   {stale_path} (unverified retired skill, relinquishing ownership)")
+                continue
+            if stale not in RETIRED_SKILLS and not (source / stale).is_dir():
+                print(f"KEEP   {stale_path} (unknown origin)")
+                continue
+            safe_remove(stale_path, target, dry_run)
 
     for name, skill in skills.items():
         destination = target / name
@@ -525,7 +571,7 @@ def sync_skills(
         for name in sorted(exclude):
             duplicate = target / name
             bundled = codex_home / "skills" / ".system" / name / "SKILL.md"
-            if duplicate.is_dir() and bundled.is_file():
+            if name in previous and name not in RETIRED_SKILLS and duplicate.is_dir() and bundled.is_file():
                 safe_remove(duplicate, target, dry_run)
 
     managed = set(skills) if prune_stale else previous | set(skills)
@@ -931,8 +977,20 @@ def main(argv: list[str] | None = None, prog: str | None = None) -> None:
                     target_roots=[agy_home / "skills"],
                 )
             )
-        remove_skill_conflicts(
-            conflicts,
+        # A normal update or a verified retirement is not a user-skill conflict.
+        local_conflicts = []
+        for conflict in conflicts:
+            path = Path(conflict.local_path)
+            managed = read_manifest(path.parent / SKILL_MANIFEST, path.parent / LEGACY_SKILL_MANIFEST)
+            if conflict.target_root and path.name in managed:
+                if conflict.kind == "exact_name":
+                    continue
+                if (prune_stale and path.name in RETIRED_SKILLS
+                        and retirement_digest(path) == RETIRED_SKILLS[path.name]):
+                    continue
+            local_conflicts.append(conflict)
+        report_skill_conflicts(
+            local_conflicts,
             home=home,
             source_root=root,
             dry_run=args.dry_run,

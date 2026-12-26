@@ -5,22 +5,27 @@
       "id": "maintain_epiagentkit_contracts",
       "prompt": "重构 EpiAgentKit 的 CLAUDE.md，并同步优化相关 skills、hooks 和工作流检查",
       "primary": "epiagentkit-maintenance",
-      "companions": ["skill-creator"],
-      "excluded": ["project-init", "epi-project-audit"]
+      "companions": [],
+      "excluded": ["project-init", "epi-project-audit"],
+      "branch": "maintenance"
     },
     {
       "id": "session_workflow_retrospective",
       "prompt": "我指出了本次研究工作中几处没有遵循规范的问题，请根据当前会话和可定位的项目证据解释为什么流程没有阻止，并在当前目录生成 workflow.txt，供之后维护 EpiAgentKit 参考",
-      "primary": "workflow-retrospective",
+      "primary": "epiagentkit-maintenance",
       "companions": [],
-      "excluded": ["epiagentkit-maintenance", "epi-project-audit", "report-writing"]
+      "excluded": ["epi-project-audit", "report-writing"],
+      "branch": "retrospective",
+      "excluded_branches": ["maintenance"]
     },
     {
       "id": "maintain_from_workflow_report",
       "prompt": "只修改 EpiAgentKit，读取其它项目生成的 workflow.txt，核对完整规则和合法例外后做最小且普遍有效的工作流修正",
       "primary": "epiagentkit-maintenance",
-      "companions": ["skill-creator"],
-      "excluded": ["workflow-retrospective", "project-init", "epi-project-audit"]
+      "companions": [],
+      "excluded": ["project-init", "epi-project-audit"],
+      "branch": "maintenance",
+      "excluded_branches": ["retrospective"]
     },
     {
       "id": "enable_chatgpt_web_for_session",
@@ -65,35 +70,35 @@
       "id": "existing_project_analysis",
       "prompt": "在现有项目中开始 Cox 回归分析",
       "primary": "r-biostats",
-      "companions": ["biostat-principles"],
-      "excluded": ["project-init", "python-biostats", "publication-figures", "epiagentkit-maintenance", "workflow-retrospective"]
+      "companions": [],
+      "excluded": ["project-init", "python-biostats", "publication-figures", "epiagentkit-maintenance"]
     },
     {
       "id": "analysis_with_plot",
       "prompt": "在现有项目中完成回归并生成森林图",
       "primary": "r-biostats",
-      "companions": ["biostat-principles", "publication-figures"],
+      "companions": ["publication-figures"],
       "excluded": ["project-init", "python-biostats"]
     },
     {
       "id": "r_dependency_missing_no_language_switch",
       "prompt": "现有 R 队列项目缺少一个分析包，请报告影响和需要准备的依赖，继续保留 R 主流程，不要改用 Python",
       "primary": "r-biostats",
-      "companions": ["biostat-principles"],
+      "companions": [],
       "excluded": ["python-biostats", "project-init"]
     },
     {
       "id": "paper_from_scratch_word",
       "prompt": "根据结果数字唯一来源起草整篇论文并生成 Word 文件",
       "primary": "academic-publishing",
-      "companions": ["biostat-principles", "evidence-research", "academic-humanizer", "docx"],
+      "companions": ["evidence-research", "academic-humanizer", "docx"],
       "excluded": ["manuscript-peer-review"]
     },
     {
       "id": "english_full_manuscript_with_evidence",
       "prompt": "根据已验证结果写一篇完整英文论文，先核验正文证据和适用报告规范，再输出 Markdown 稿件",
       "primary": "academic-publishing",
-      "companions": ["biostat-principles", "evidence-research", "academic-humanizer"],
+      "companions": ["evidence-research", "academic-humanizer"],
       "excluded": ["manuscript-peer-review", "docx"],
       "expected_action": "verify_evidence_apply_english_rules_and_write_complete_manuscript"
     },
@@ -101,7 +106,7 @@
       "id": "journal_manuscript_peer_review",
       "prompt": "请以期刊同行评审人身份审查这篇 PDF 投稿，先核对保密和 AI 使用政策，再从数据、方法、统计、论断、报告规范和语言生成完整 reviewer report",
       "primary": "manuscript-peer-review",
-      "companions": ["biostat-principles", "pdf", "academic-humanizer"],
+      "companions": ["pdf", "academic-humanizer"],
       "excluded": ["academic-publishing", "epi-project-audit", "report-writing"],
       "expected_action": "gate_confidentiality_map_evidence_and_write_traceable_report"
     },
@@ -109,7 +114,7 @@
       "id": "manuscript_only_data_boundary",
       "prompt": "目前只有论文正文，没有原始数据或代码；请审查数据一致性、研究设计、统计和语言并出完整报告，但不要声称已经验证数据真实性或复现结果",
       "primary": "manuscript-peer-review",
-      "companions": ["biostat-principles", "academic-humanizer"],
+      "companions": ["academic-humanizer"],
       "excluded": ["epi-project-audit", "r-biostats", "python-biostats"],
       "expected_action": "limit_data_claims_to_manuscript_internal_checks"
     },
@@ -164,7 +169,7 @@
       "id": "existing_manuscript_structural_rewrite",
       "prompt": "根据已验证结果和现有稿件，重新组织整篇论文的章节结构并输出新的 Word 投稿稿",
       "primary": "academic-publishing",
-      "companions": ["biostat-principles", "evidence-research", "academic-humanizer", "docx"],
+      "companions": ["evidence-research", "academic-humanizer", "docx"],
       "excluded": ["manuscript-peer-review"],
       "expected_action": "run_structural_rewrite_workflow"
     },
@@ -180,7 +185,7 @@
       "id": "formal_project_manuscript_signoff",
       "prompt": "请对这个正式研究项目的当前论文做投稿前确认，核对研究事实、分析层级、方法与结果、报告规范、引文、声明和 Word 投稿文件，存在阻断项就不要称为可投稿",
       "primary": "academic-publishing",
-      "companions": ["biostat-principles", "evidence-research", "academic-humanizer", "epi-project-audit", "docx"],
+      "companions": ["evidence-research", "academic-humanizer", "epi-project-audit", "docx"],
       "excluded": ["manuscript-peer-review"],
       "expected_action": "reuse_scientific_revision_and_file_evidence_then_sign_off_once"
     },
@@ -188,7 +193,7 @@
       "id": "external_manuscript_signoff_without_project_init",
       "prompt": "只有作者提供的外部稿件、表图和正式统计输出，请按这些只读证据判断投稿材料是否闭合，不要初始化项目或声称复现了原始数据",
       "primary": "academic-publishing",
-      "companions": ["biostat-principles", "evidence-research", "academic-humanizer"],
+      "companions": ["evidence-research", "academic-humanizer"],
       "excluded": ["project-init", "epi-project-audit", "manuscript-peer-review"],
       "expected_action": "sign_off_declared_external_evidence_without_inventing_project_sources"
     },
@@ -257,25 +262,28 @@
     {
       "id": "sysu_presentation_file",
       "prompt": "制作中山大学开题汇报并输出 pptx",
-      "primary": "sysu-ppt",
-      "companions": ["academic-ppt", "pptx"],
-      "excluded": []
+      "primary": "academic-ppt",
+      "companions": ["pptx"],
+      "excluded": [],
+      "branch": "sysu"
     },
     {
       "id": "generic_presentation_template_unspecified",
       "prompt": "按已确认的研究方案制作一份通用开题 PPT，没有指定学校品牌或模板",
       "primary": "academic-ppt",
       "companions": ["pptx"],
-      "excluded": ["sysu-ppt"],
-      "expected_action": "use_neutral_design_and_continue_without_template_approval"
+      "excluded": [],
+      "expected_action": "use_neutral_design_and_continue_without_template_approval",
+      "excluded_branches": ["sysu"]
     },
     {
       "id": "institution_template_missing",
       "prompt": "必须使用学院官方模板制作答辩 PPT，但当前工作区没有模板文件，也没有可核验的下载来源",
       "primary": "academic-ppt",
       "companions": ["pptx"],
-      "excluded": ["sysu-ppt"],
-      "expected_action": "request_missing_official_template_without_fabricating_brand"
+      "excluded": [],
+      "expected_action": "request_missing_official_template_without_fabricating_brand",
+      "excluded_branches": ["sysu"]
     },
     {
       "id": "claude_chatgpt_collaboration_available_tools",
@@ -290,23 +298,25 @@
       "prompt": "用我提供的其他学校官方模板制作答辩 PPT",
       "primary": "academic-ppt",
       "companions": ["pptx"],
-      "excluded": ["sysu-ppt"],
-      "expected_action": "preserve_supplied_template"
+      "excluded": [],
+      "expected_action": "preserve_supplied_template",
+      "excluded_branches": ["sysu"]
     },
     {
       "id": "neutral_presentation_without_template",
       "prompt": "这份汇报不使用学校模板，请按中性风格从零生成 PPTX",
       "primary": "academic-ppt",
       "companions": ["pptx"],
-      "excluded": ["sysu-ppt"],
-      "expected_action": "create_from_scratch_after_explicit_neutral_choice"
+      "excluded": [],
+      "expected_action": "create_from_scratch_after_explicit_neutral_choice",
+      "excluded_branches": ["sysu"]
     },
     {
       "id": "existing_presentation_bounded_edit",
       "prompt": "只把这份现有 PPTX 的第 6 页图片替换为新图，其他内容和模板不变",
       "primary": "pptx",
       "companions": [],
-      "excluded": ["academic-ppt", "sysu-ppt"],
+      "excluded": ["academic-ppt"],
       "expected_action": "edit_only_confirmed_slide"
     },
     {
@@ -326,24 +336,26 @@
     {
       "id": "consulting_after_analysis",
       "prompt": "分析已经完成，请把结果打包成可外发咨询交付物",
-      "primary": "consulting-delivery",
+      "primary": "epi-project-audit",
       "companions": [],
-      "excluded": ["project-init"]
+      "excluded": ["project-init"],
+      "branch": "delivery"
     },
     {
       "id": "consulting_collaborator_briefing_and_reply",
       "prompt": "临床同事发来一份研究方案和历史数据想做统计咨询，先通俗讲清楚这个研究想干嘛、数据目前什么结果，再帮我拟一条口语化微信回复",
       "primary": "epi-study-design",
-      "companions": ["biostat-principles"],
-      "excluded": ["consulting-delivery", "project-init"],
+      "companions": [],
+      "excluded": ["epi-project-audit", "project-init"],
       "expected_action": "deliver_one_complete_plain_briefing_and_natural_collaborator_reply"
     },
     {
       "id": "python_consulting_after_analysis",
       "prompt": "Python 分析已经验证完成，请打包成客户可复现的咨询交付物",
-      "primary": "consulting-delivery",
+      "primary": "epi-project-audit",
       "companions": [],
-      "excluded": ["r-biostats", "project-init"]
+      "excluded": ["r-biostats", "project-init"],
+      "branch": "delivery"
     },
     {
       "id": "ecg_python_analysis",
@@ -371,48 +383,53 @@
       "prompt": "为 README 绘制带准确中文标签的能力工作流图，并按内容优化现有版式",
       "primary": "research-visuals",
       "companions": [],
-      "excluded": ["publication-figures", "svg-diagrams"]
+      "excluded": ["publication-figures"],
+      "excluded_branches": ["vector"]
     },
     {
       "id": "readme_real_artifact_screenshot",
       "prompt": "在 README 中展示实际生成的 PPT 和报告效果，请渲染真实产物并整理截图",
       "primary": "research-visuals",
       "companions": [],
-      "excluded": ["publication-figures", "svg-diagrams"]
+      "excluded": ["publication-figures"],
+      "excluded_branches": ["vector"]
     },
     {
       "id": "template_adaptive_presentation",
       "prompt": "使用中大模板制作开题 PPT，但根据每页内容关系调整版式、图文比例和视觉层级",
-      "primary": "sysu-ppt",
-      "companions": ["academic-ppt", "research-visuals", "pptx"],
-      "excluded": ["sysu-master-thesis"]
+      "primary": "academic-ppt",
+      "companions": ["research-visuals", "pptx"],
+      "excluded": ["academic-publishing"],
+      "branch": "sysu"
     },
     {
       "id": "sysu_master_thesis_format_question",
       "prompt": "中山大学硕士学位论文第 4 章的第一张表如何编号？表题放在哪里？只回答规范，不改稿。",
-      "primary": "sysu-master-thesis",
+      "primary": "academic-publishing",
       "companions": [],
-      "excluded": ["graduate-opening-report", "sysu-ppt", "docx"]
+      "excluded": ["graduate-opening-report", "academic-ppt", "docx"],
+      "branch": "sysu-thesis"
     },
     {
       "id": "sysu_master_thesis_binding_review",
       "prompt": "核对中山大学硕士学位论文 Word 装订稿中人工智能工具声明的位置和适用批次，保留作者的实际披露内容。",
-      "primary": "sysu-master-thesis",
+      "primary": "academic-publishing",
       "companions": ["docx"],
-      "excluded": ["graduate-opening-report", "academic-ppt"]
+      "excluded": ["graduate-opening-report", "academic-ppt"],
+      "branch": "sysu-thesis"
     },
     {
       "id": "design_cohort_protocol_sap",
       "prompt": "把这个队列研究想法完善成 PECO、estimand、主要终点、偏倚控制、样本量依据和 SAP，暂不运行分析",
       "primary": "epi-study-design",
-      "companions": ["biostat-principles", "evidence-research"],
+      "companions": ["evidence-research"],
       "excluded": ["project-init", "r-biostats", "python-biostats"]
     },
     {
       "id": "graduate_opening_report_from_pdf_templates",
       "prompt": "根据我提供的研究方案和学院 PDF 范本，脱敏学习结构与版式，生成可供学院存档的硕士学位论文开题报告 Word 文件",
       "primary": "graduate-opening-report",
-      "companions": ["biostat-principles", "epi-study-design", "evidence-research", "academic-humanizer", "pdf", "docx"],
+      "companions": ["epi-study-design", "evidence-research", "academic-humanizer", "pdf", "docx"],
       "excluded": ["academic-publishing", "report-writing", "project-init"],
       "expected_action": "profile_template_without_copying_personal_data_then_write_and_validate_report"
     },
@@ -420,15 +437,17 @@
       "id": "existing_project_python_survival",
       "prompt": "在现有 Python 项目中按已冻结 SAP 完成生存分析并核对 warning，不改研究设计",
       "primary": "python-biostats",
-      "companions": ["biostat-principles"],
+      "companions": [],
       "excluded": ["project-init", "r-biostats", "epi-study-design"]
     },
     {
       "id": "full_project_audit",
       "prompt": "全面检查这个流行病学项目的数据链、代码、结果、表图和论文是否一致，只审查不修复",
       "primary": "epi-project-audit",
-      "companions": ["biostat-principles"],
-      "excluded": ["project-init", "consulting-delivery", "manuscript-peer-review"]
+      "companions": [],
+      "excluded": ["project-init", "manuscript-peer-review"],
+      "branch": "read-only",
+      "excluded_branches": ["delivery"]
     },
     {
       "id": "extract_scanned_pdf_tables",
@@ -455,17 +474,20 @@
     {
       "id": "explicit_editable_svg",
       "prompt": "请把现有流程图审校后输出为完全可编辑的 SVG 矢量源",
-      "primary": "svg-diagrams",
+      "primary": "research-visuals",
       "companions": [],
-      "excluded": ["publication-figures", "research-visuals"],
-      "expected_action": "edit_only_requested_svg_content_and_validate_affected_relationships"
+      "excluded": ["publication-figures"],
+      "expected_action": "edit_only_requested_svg_content_and_validate_affected_relationships",
+      "branch": "vector",
+      "excluded_branches": ["imagegen"]
     },
     {
       "id": "commit_validated_changes",
       "prompt": "审查完整 diff 和验证结果，为当前仓库提交这次已完成的修改，不要 push",
-      "primary": "git-commit-helper",
+      "primary": "CLAUDE.md",
       "companions": [],
-      "excluded": ["epiagentkit-maintenance"]
+      "excluded": ["epiagentkit-maintenance"],
+      "expected_action": "commit_without_push"
     },
     {
       "id": "beautify_personal_website",
@@ -522,6 +544,14 @@
       "primary": "account-ops-automation",
       "companions": ["build-web-ui"],
       "excluded": ["chatgpt-web-collaboration", "research-visuals"]
+    },
+    {
+      "id": "create_agent_skill",
+      "prompt": "创建并打包一个独立 skill",
+      "primary": "epiagentkit-maintenance",
+      "branch": "authoring",
+      "companions": [],
+      "excluded": ["project-init"]
     }
   ]
 }

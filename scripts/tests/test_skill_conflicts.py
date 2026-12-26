@@ -12,7 +12,7 @@ SCRIPTS = Path(__file__).resolve().parents[1]
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 
-from skill_conflicts import remove_skill_conflicts, scan_skill_conflicts
+from skill_conflicts import remove_tree, report_skill_conflicts, scan_skill_conflicts
 
 
 def write_skill(root: Path, name: str, description: str, body: str = "Instructions\n") -> Path:
@@ -144,7 +144,7 @@ class SkillConflictTests(unittest.TestCase):
             local = root / "home/.agents/skills"
             write_skill(
                 repo / "skills",
-                "workflow-retrospective",
+                "epiagentkit-maintenance",
                 "authoritative workflow review",
             )
             write_skill(
@@ -156,13 +156,13 @@ class SkillConflictTests(unittest.TestCase):
             conflicts = scan_skill_conflicts(
                 platform="codex",
                 source_root=repo,
-                incoming={"workflow-retrospective"},
+                incoming={"epiagentkit-maintenance"},
                 discovery_roots=[local],
                 target_roots=[local],
             )
 
             self.assertEqual(len(conflicts), 1)
-            self.assertEqual(conflicts[0].authority, "workflow-retrospective")
+            self.assertEqual(conflicts[0].authority, "epiagentkit-maintenance")
 
     def test_modified_same_name_is_conflict_but_identical_target_is_not(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -214,7 +214,7 @@ class SkillConflictTests(unittest.TestCase):
             self.assertEqual(conflicts[0].kind, "duplicate_root")
             self.assertFalse(conflicts[0].target_root)
 
-    def test_removal_deletes_skill_and_writes_report(self) -> None:
+    def test_semantic_conflict_preserves_personal_notes(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             repo = root / "repo"
@@ -231,7 +231,7 @@ class SkillConflictTests(unittest.TestCase):
                 target_roots=[local],
             )
 
-            manifest = remove_skill_conflicts(
+            manifest = report_skill_conflicts(
                 conflicts,
                 home=home,
                 source_root=repo,
@@ -240,10 +240,10 @@ class SkillConflictTests(unittest.TestCase):
             )
 
             self.assertIsNotNone(manifest)
-            self.assertFalse(old.exists())
+            self.assertEqual((old / "notes.txt").read_text(encoding="utf-8"), "keep me\n")
             payload = json.loads(manifest.read_text(encoding="utf-8"))
             self.assertNotIn("backup_path", payload["conflicts"][0])
-            self.assertEqual(payload["conflicts"][0]["action"], "deleted")
+            self.assertEqual(payload["conflicts"][0]["action"], "preserved")
 
     def test_removal_defers_empty_windows_directory_locked_by_client(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -270,20 +270,9 @@ class SkillConflictTests(unittest.TestCase):
                 patch("skill_conflicts.os.name", "nt"),
                 patch("skill_conflicts.shutil.rmtree", side_effect=locked_empty_tree),
             ):
-                manifest = remove_skill_conflicts(
-                    conflicts,
-                    home=home,
-                    source_root=repo,
-                    dry_run=False,
-                    run_id="locked-run",
-                )
-
+                self.assertFalse(remove_tree(old))
             self.assertTrue(old.is_dir())
             self.assertEqual(list(old.iterdir()), [])
-            payload = json.loads(manifest.read_text(encoding="utf-8"))
-            self.assertEqual(
-                payload["conflicts"][0]["action"], "deferred_empty_directory"
-            )
 
     def test_dry_run_changes_nothing(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -301,7 +290,7 @@ class SkillConflictTests(unittest.TestCase):
                 target_roots=[local],
             )
 
-            manifest = remove_skill_conflicts(
+            manifest = report_skill_conflicts(
                 conflicts,
                 home=home,
                 source_root=repo,

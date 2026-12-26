@@ -52,7 +52,7 @@ PNG 目标：宽度 __ mm；__ ppi；最低宽度 __ px
 
 ```text
 根据以上节点表和关系表生成原生 SVG。采用克制、专业、留白充分的期刊插图风格。
-先判断图类及应使用 journal-flow 还是 editorial，严格使用 svg-diagrams/references/design-system.md
+先判断图类及应使用 journal-flow 还是 editorial，严格使用 research-visuals/references/design-system.md
 对应配置的配色、字号、内容框、正交连线和页面规则，
 并使用 layout-recipes.md 中与内容匹配的版式。不要为形成固定两行结构而虚构副标题，
 不要添加英文眉题、图标、徽章、装饰圆点、渐变、深色顶条、厚重阴影或大圆角彩色卡片墙。

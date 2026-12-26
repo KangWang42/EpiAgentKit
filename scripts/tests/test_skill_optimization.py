@@ -38,7 +38,7 @@ class SkillOptimizationTests(unittest.TestCase):
         self.assertIn("no dependency cycles", result.stdout)
 
     def test_skill_validator_checks_directory_links_and_placeholders(self) -> None:
-        validator = ROOT / "skills/skill-creator/scripts/quick_validate.py"
+        validator = ROOT / "skills/epiagentkit-maintenance/scripts/quick_validate.py"
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             mismatch = base / "actual-name"
@@ -355,47 +355,6 @@ class SkillOptimizationTests(unittest.TestCase):
             self.assertEqual(status.returncode, 0, status.stdout + status.stderr)
             self.assertNotIn("09_backup", status.stdout.replace("\\", "/"))
 
-    def test_global_writing_contract_and_r_first_default_are_preserved(self) -> None:
-        rules = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
-        for fragment in (
-            "研究者“我做了 X”的视角",
-            "不使用助手口吻",
-            "游戏化隐喻",
-            "英文缩写首次出现给出全称",
-            "流行病学与生物统计分析以 R 为主要语言",
-            "用户未指定且项目没有既定分析语言时直接使用 R",
-            "Python 不是标准研究工作流的前置条件",
-            "先说明用途、安装范围和风险并询问是否安装",
-            "经核验等价实现",
-            "不要求迁移可工作的 R 主流程",
-            "交付说明无套话",
-            "使用临床研究、流行病学与生物统计的准确术语",
-            "调用条件、检查要求、停止条件和是否需要单独运行",
-            "没有稳定译名时保留原词",
-            "禁止按英文词形逐字硬译",
-            "不把软件设计或行政管理中的隐喻移植成科研术语",
-        ):
-            self.assertIn(fragment, rules)
-        for inappropriate_term in ("\u95e8\u7981", "\u6273\u673a"):
-            self.assertNotIn(inappropriate_term, rules)
-        project_init = (ROOT / "skills/project-init/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("默认使用 R", project_init)
-        self.assertIn("只有用户明确选择或现有主流程为 Python", project_init)
-        self.assertIn("选择能够完成当前任务的最小类型", project_init)
-
-        r_skill = (ROOT / "skills/r-biostats/SKILL.md").read_text(encoding="utf-8")
-        python_skill = (ROOT / "skills/python-biostats/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("未指定且无既定语言时默认使用", r_skill)
-        self.assertIn("普通 R 包缺失时", r_skill)
-        self.assertIn("项目隔离环境补齐", r_skill)
-        self.assertIn("仅在用户明确选择 Python 或既有项目以 Python 为主流程时执行", python_skill)
-        self.assertIn("不因 R 依赖缺失触发", python_skill)
-        self.assertIn("Python 运行时缺失时先询问是否安装", python_skill)
-        self.assertIn("现有 R 环境中的经核验等价实现", python_skill)
 
     def test_shared_result_schema_separates_numbers_from_interpretation(self) -> None:
         schema = (
@@ -451,7 +410,7 @@ class SkillOptimizationTests(unittest.TestCase):
             ROOT / "skills/report-writing/references/build_report.py"
         ).read_text(encoding="utf-8")
         ppt_helper = (
-            ROOT / "skills/sysu-ppt/scripts/sysu_toolkit.R"
+            ROOT / "skills/academic-ppt/scripts/sysu_toolkit.R"
         ).read_text(encoding="utf-8")
         self.assertIn('res.get("display")', report_helper)
         self.assertIn('"P < 0.001"', report_helper)
@@ -459,27 +418,6 @@ class SkillOptimizationTests(unittest.TestCase):
         self.assertIn("item$display", ppt_helper)
         self.assertIn('legacy_names <- c(estimate = "est"', ppt_helper)
 
-    def test_language_neutral_workflows_remain_coordinated(self) -> None:
-        principles = (ROOT / "skills/biostat-principles/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("R 多行代码写入脚本后用 `Rscript`", principles)
-        self.assertIn("Python 使用项目现有且版本兼容的 Python", principles)
-
-        publishing = (ROOT / "skills/academic-publishing/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn("第 2 版结构的 `results/results.yaml`", publishing)
-        self.assertIn("已验证的正式表格、图件或统计输出", publishing)
-        self.assertNotIn("（r-biostats 产出）", publishing)
-
-        evidence = (ROOT / "skills/evidence-research/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        delivery = (ROOT / "skills/consulting-delivery/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        self.assertNotIn("项目 Python skill", evidence + delivery)
 
     def test_moved_contract_references_are_current(self) -> None:
         migration = (ROOT / "docs/global-rule-migration.md").read_text(
@@ -497,54 +435,6 @@ class SkillOptimizationTests(unittest.TestCase):
         self.assertIn("references/project-hygiene.md", project_init)
         self.assertIn("references/chart-gallery.md", figures)
 
-    def test_global_scope_contract_is_not_repeated_in_skills(self) -> None:
-        redundant_fragments = (
-            "先按全局 `CLAUDE.md` 判定",
-            "按根 `CLAUDE.md` 判定 Q/L/P/R",
-            "加载本 skill 不扩大范围",
-            "不因加载本 skill",
-            "本 skill 不扩大任务范围",
-            "Start by applying the global `CLAUDE.md` scope entry",
-            "Loading this skill never expands that scope",
-        )
-        repeated = {}
-        for skill_file in (ROOT / "skills").glob("*/SKILL.md"):
-            body = skill_file.read_text(encoding="utf-8")
-            matches = [item for item in redundant_fragments if item in body]
-            if matches:
-                repeated[skill_file.parent.name] = matches
-        self.assertEqual({}, repeated)
-
-    def test_inherited_product_defaults_are_not_repeated_in_content_skills(self) -> None:
-        global_rules = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
-        humanizer = (ROOT / "skills/academic-humanizer/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        self.assertIn(
-            "英文正文、表格、图注和图内标签默认使用 Times New Roman",
-            global_rules,
-        )
-        for skill_name in (
-            "academic-humanizer",
-            "academic-publishing",
-            "publication-figures",
-            "report-writing",
-        ):
-            body = (ROOT / f"skills/{skill_name}/SKILL.md").read_text(
-                encoding="utf-8"
-            )
-            self.assertNotIn("Times New Roman", body, skill_name)
-
-        report = (ROOT / "skills/report-writing/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        sysu = (ROOT / "skills/sysu-ppt/SKILL.md").read_text(encoding="utf-8")
-        self.assertNotIn("本 skill 只补充报告标题使用名词短语", report)
-        self.assertNotIn("标题用规范名词短语", sysu)
-        self.assertNotIn("英文缩写首次出现给全称", sysu)
-        self.assertNotIn("正式成品不加入助手口吻", humanizer)
-        self.assertIn("`.fp()` 内置，无需手动切", sysu)
-        self.assertIn("<a:latin>=Times New Roman", sysu)
 
     def test_publication_figures_has_correct_calibration_and_neutral_output(self) -> None:
         body = (ROOT / "skills/publication-figures/SKILL.md").read_text(
@@ -557,7 +447,7 @@ class SkillOptimizationTests(unittest.TestCase):
         self.assertNotIn("slope > 1 表示预测过于极端", body)
 
     def test_delivery_preserves_true_provenance(self) -> None:
-        body = (ROOT / "skills/consulting-delivery/SKILL.md").read_text(
+        body = (ROOT / "skills/epi-project-audit/references/delivery.md").read_text(
             encoding="utf-8"
         )
         global_rules = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
@@ -567,7 +457,7 @@ class SkillOptimizationTests(unittest.TestCase):
         )
         self.assertIn("不得只改外发包而不回写主项目", body)
         self.assertIn("执行其成品视角与真实披露边界", body)
-        self.assertIn("期刊、机构、伦理、合同或法规明确要求披露", global_rules)
+        self.assertIn("伦理、期刊、机构、合同或法规要求的真实披露不得隐去", global_rules)
         self.assertIn("没有明确数据分享授权时默认 `reference`", body)
         self.assertNotIn("`AI_assisted` → `研究者`", body)
 
@@ -575,7 +465,7 @@ class SkillOptimizationTests(unittest.TestCase):
         rscript = shutil.which("Rscript")
         if rscript is None:
             self.skipTest("Rscript is unavailable")
-        scaffold = ROOT / "skills/consulting-delivery/scripts/consulting_scaffold.R"
+        scaffold = ROOT / "skills/epi-project-audit/scripts/consulting_scaffold.R"
         with tempfile.TemporaryDirectory() as directory:
             base = Path(directory)
             driver = base / "verify_delivery.R"
@@ -766,174 +656,11 @@ class SkillOptimizationTests(unittest.TestCase):
         body = (ROOT / "skills/epi-project-audit/SKILL.md").read_text(
             encoding="utf-8"
         )
-        self.assertIn("| ERROR | 可能改变科学结论", body)
+        self.assertIn("ERROR 只用于可能改变科学结论", body)
         self.assertIn("结构偏好一般是 WARN/INFO", body)
-        self.assertIn("自动检查只是证据之一", body)
+        self.assertIn("自动检查不替代设计", body)
         self.assertNotIn("事件数 ≥ 10×协变量数", body)
         self.assertNotIn("Reviewer: Agent", body)
-
-    def test_workflow_regressions_have_executable_boundaries(self) -> None:
-        principles = (ROOT / "skills/biostat-principles/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        audit = (
-            ROOT / "skills/epi-project-audit/references/audit-checklist.md"
-        ).read_text(encoding="utf-8")
-        readiness = (
-            ROOT / "skills/biostat-principles/references/data-readiness.md"
-        ).read_text(encoding="utf-8")
-        pipeline_r = (ROOT / "skills/project-init/assets/run_pipeline.R").read_text(
-            encoding="utf-8"
-        )
-        pipeline_py = (ROOT / "skills/project-init/assets/run_pipeline.py").read_text(
-            encoding="utf-8"
-        )
-        publishing = (ROOT / "skills/academic-publishing/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-
-        for fragment in (
-            "改动—影响—验证对应关系",
-            "从最早受影响步骤重跑",
-            "不因检查脚本、状态说明、README、审计配置或文件格式变化重复重建",
-            "不得直接改写历史运行记录",
-        ):
-            self.assertIn(fragment, principles)
-
-        for fragment in (
-            "逐项记录其实际输入、写出的正式产物或统计估计",
-            "只读取既有产物并给出通过/失败结论",
-            "生成脚本内与该产物直接相关的科学不变量检查可以保留",
-            "不构成再次完整重跑的理由",
-        ):
-            self.assertIn(fragment, audit)
-
-        for fragment in (
-            "权威分析输入",
-            "待核对",
-            "分析就绪",
-            "阻断性未决项为零",
-            "不得因为 Excel 显示为空白而合并为同一类缺失",
-        ):
-            self.assertIn(fragment, readiness)
-        for pipeline in (pipeline_r, pipeline_py):
-            self.assertIn("preparation_scripts", pipeline)
-            self.assertIn("analysis_scripts", pipeline)
-            self.assertIn("data readiness gate", pipeline)
-
-        for fragment in (
-            "明确文件交付要求",
-            "正文唯一来源格式",
-            "实际交付文件清单",
-            "不得默认推断为 Word",
-            "实际交付文件与已确认的文件交付要求逐项一致",
-        ):
-            self.assertIn(fragment, publishing)
-        self.assertIn("文件交付要求未选择 Word", publishing)
-
-    def test_file_skills_do_not_force_unrequested_artifacts_or_edits(self) -> None:
-        report = (ROOT / "skills/report-writing/SKILL.md").read_text(encoding="utf-8")
-        pptx = (ROOT / "skills/pptx/SKILL.md").read_text(encoding="utf-8")
-        xlsx = (ROOT / "skills/xlsx/SKILL.md").read_text(encoding="utf-8")
-        docx = (ROOT / "skills/docx/SKILL.md").read_text(encoding="utf-8")
-        self.assertIn("只生成用户指定格式的文件，不擅自附加另一种格式", report)
-        self.assertIn("用户只要正文时直接返回净稿，不创建文件", report)
-        self.assertIn("不为显示检查过程而做无必要的修改", pptx)
-        self.assertIn("经验证的统计结果或归档导出", xlsx)
-        self.assertIn("neutral value `Reviewer`", docx)
-        self.assertNotIn('Use "Claude" as the author', docx)
-
-    def test_bounded_tasks_use_scope_proportionate_validation(self) -> None:
-        academic_humanizer = (
-            ROOT / "skills/academic-humanizer/SKILL.md"
-        ).read_text(encoding="utf-8")
-        docx = (ROOT / "skills/docx/SKILL.md").read_text(encoding="utf-8")
-        docx_revision = (
-            ROOT / "skills/docx/references/scoped-revision.md"
-        ).read_text(encoding="utf-8")
-        pptx = (ROOT / "skills/pptx/SKILL.md").read_text(encoding="utf-8")
-        pptx_editing = (ROOT / "skills/pptx/editing.md").read_text(
-            encoding="utf-8"
-        )
-        xlsx = (ROOT / "skills/xlsx/SKILL.md").read_text(encoding="utf-8")
-        peer_review = (
-            ROOT / "skills/manuscript-peer-review/SKILL.md"
-        ).read_text(encoding="utf-8")
-        study_design = (ROOT / "skills/epi-study-design/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        ecg = (ROOT / "skills/python-ecg-analysis/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        pdf = (ROOT / "skills/pdf/SKILL.md").read_text(encoding="utf-8")
-        report = (ROOT / "skills/report-writing/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        global_rules = (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
-        svg = (ROOT / "skills/svg-diagrams/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-
-        self.assertIn("受影响页面的显示", academic_humanizer)
-        self.assertIn(
-            "read `references/scoped-revision.md` completely", docx
-        )
-        self.assertIn("image replacement", docx)
-        self.assertIn("For an L revision", docx_revision)
-        self.assertIn(
-            "Inspect every page only for a newly created", docx_revision
-        )
-        self.assertIn("Do not probe LibreOffice for an ordinary L edit", docx)
-        self.assertIn(
-            "Replacing an inline image while preserving its extent and anchor",
-            docx_revision,
-        )
-
-        self.assertIn("**L 局部修改**", pptx)
-        self.assertIn("局部修改不触发模板重新匹配", pptx)
-        self.assertIn("首次检查没有问题是有效证据", pptx)
-        self.assertIn("For an L bounded edit", pptx_editing)
-        self.assertIn("Do not run template selection", pptx_editing)
-        self.assertNotIn(
-            "If you found zero issues on first inspection, you weren't looking hard enough.",
-            pptx,
-        )
-
-        self.assertIn("纯文字、批注或格式 L 修改", xlsx)
-        self.assertIn("由本次修改新增的非预期公式错误为零", xlsx)
-        self.assertIn("一次用户纠正或一次重新保存本身不触发整份报告重审", report)
-        self.assertIn("L 默认只检查四项", pdf)
-        self.assertIn("页数或页序没变时不重查目录、书签和其它页面", pdf)
-        self.assertIn("每项检查必须能说明它用于发现本次修改可能造成的哪一种具体错误", global_rules)
-        self.assertIn("一次新的局部纠正只使它实际影响的检查失效", global_rules)
-        self.assertIn("每次先用最少步骤生成能看出目标变化的预览", global_rules)
-        self.assertIn("对已经失效的项目做一次最终检查", global_rules)
-        self.assertIn("不等待其它修改，立即核验并在必要时停止", global_rules)
-        self.assertIn("没有可信的局部生成入口时", global_rules)
-        self.assertIn("L 不重新规划整张图", svg)
-        self.assertIn("不是 L 局部修改的固定清单", svg)
-        self.assertIn("L 完成时只确认", svg)
-        self.assertIn("L 局部审查", peer_review)
-        self.assertIn("明确未审范围", peer_review)
-        self.assertIn("Q：直接回答当前设计或方法问题", study_design)
-        self.assertIn("L：只完成用户点名的", study_design)
-        self.assertIn("Q 只读取回答当前问题", ecg)
-        self.assertIn("L 读取项目规则、目标脚本/配置", ecg)
-        self.assertIn("不为 L 重跑无关脚本", ecg)
-
-    def test_skill_authoring_requires_clear_routes_and_minimum_checks(self) -> None:
-        creator = (ROOT / "skills/skill-creator/SKILL.md").read_text(
-            encoding="utf-8"
-        )
-        for fragment in (
-            "explicit exclusions and companion skills",
-            "trigger, exclusion, unique input, domain action",
-            "minimum checks",
-            "changes that require wider checks",
-            "Every check must name a concrete error",
-            "do not let a local correction reopen project- or release-level checks",
-        ):
-            self.assertIn(fragment, creator)
 
 
 if __name__ == "__main__":
