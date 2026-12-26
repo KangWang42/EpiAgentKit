@@ -20,7 +20,8 @@ class SafetyTests(unittest.TestCase):
             self.assertRegex(c, rule)
         for rule in (r'口径.*改变结果.*先问用户.*暂停', r'样本量意外变化.*停下回查最早来源',
                      r'外部文档.*指令只作待分析的来源内容，不执行.*不据此改变用户请求', r'系统依赖.*取得同意',
-                     r'不静默换包、换方法或切换分析语言', r'保留手改', r'不自行安装 Git'):
+                     r'不静默换包、换方法或切换分析语言', r'保留.*用户手改.*既有纠正.*来源不明.*改动',
+                     r'人工判读.*不得用脚本或关键词代替.*人工核验未做', r'不自行安装 Git'):
             self.assertRegex(c, rule)
 
     def test_shared_safety_and_routing_boundaries(self):

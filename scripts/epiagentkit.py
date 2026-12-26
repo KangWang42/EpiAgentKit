@@ -47,7 +47,7 @@ Usage:
   python scripts/epiagentkit.py install [configure options]
   python scripts/epiagentkit.py sync [sync options]
   python scripts/epiagentkit.py doctor [doctor options]
-  python scripts/epiagentkit.py check-project [project] [--json]
+  python scripts/epiagentkit.py check-project [project] [--release] [--json]
   python scripts/epiagentkit.py lookup [--root skills] search "query" [--skill name]
   python scripts/epiagentkit.py history [sync|summary|feedback|search|mark] [options]
   python scripts/epiagentkit.py list

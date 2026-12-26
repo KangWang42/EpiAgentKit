@@ -1007,6 +1007,7 @@ def run_checks(project: Path) -> list[dict[str, str]]:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", nargs="?", type=Path, default=Path.cwd())
+    parser.add_argument("--release", action="store_true", help="Require decisions for every writing candidate")
     parser.add_argument("--json", action="store_true", dest="as_json")
     return parser.parse_args(argv)
 
@@ -1015,11 +1016,16 @@ def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     project = args.project.expanduser().resolve(strict=False)
     findings = run_checks(project)
+    pending = [item for item in findings if item["check"].startswith("writing.") and item["level"] != "INFO"]
+    if not args.release:
+        for item in pending:
+            item["level"] = "WARN"
     errors = [item for item in findings if item["level"] == "ERROR"]
+    ok = not errors and not (args.release and pending)
     if args.as_json:
         print(
             json.dumps(
-                {"ok": not errors, "project": str(project), "findings": findings},
+                {"ok": ok, "project": str(project), "findings": findings, "writing_pending": len(pending)},
                 ensure_ascii=False,
                 indent=2,
             )
@@ -1033,11 +1039,11 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  Impact: {item['impact']}")
             print(f"  Action: {item['action']}")
         print(
-            f"Final project check {'passed' if not errors else 'failed'}: "
+            f"Final project check {'passed' if ok else 'failed'}: "
             f"{len(errors)} error(s), "
-            f"{sum(item['level'] == 'WARN' for item in findings)} warning(s)"
+            f"{sum(item['level'] == 'WARN' for item in findings)} warning(s), {len(pending)} writing item(s) pending"
         )
-    return 1 if errors else 0
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

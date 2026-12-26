@@ -10,7 +10,7 @@ license: Proprietary. LICENSE.txt has complete terms
 
 ## 读取和生成
 
-旧 `.doc` 先转换。用 `pandoc --track-changes=all` 提取文字，结构用 `scripts/office/unpack.py`。接受修订用 `python scripts/accept_changes.py input.docx output.docx --work-dir 09_backup/workbench/<batch>/runtime`，需已有 LibreOffice，禁止覆盖输入，残留修订、超时或输出已存在均失败。
+旧 `.doc` 先用 `python scripts/office/soffice.py --headless --convert-to docx --outdir 输出目录 input.doc` 转换。用 `pandoc --track-changes=all` 提取文字，结构用 `scripts/office/unpack.py`。接受修订用 `python scripts/accept_changes.py input.docx output.docx --work-dir 09_backup/workbench/<batch>/runtime`，需已有 LibreOffice，禁止覆盖输入，残留修订、超时或输出已存在均失败。
 
 新建、重建、严格格式或完整正式文件首次装配读[交付要求](references/delivery-requirements.md)。优先用已验证的项目生成器。选 JavaScript docx 时读[生成参考](references/docx-js-generation.md)。无母版按内容约定或白底黑字、白底表格、克制边框。连续黑白稿在要求中设 `allowed_text_colors: ["000000"]`，用 `scripts/audit_docx.py --requirements` 核对正文、超链接、题注、表格和页眉页脚的有效颜色。
 
@@ -20,7 +20,7 @@ license: Proprietary. LICENSE.txt has complete terms
 
 ## 验收和替换
 
-需要转 PDF 时按[交付要求](references/delivery-requirements.md)调用 LibreOffice 包装脚本。
+转 PDF 用 `python scripts/office/soffice.py --headless --convert-to pdf --outdir 输出目录 input.docx`。两种转换都用空的隔离输出目录，保留原件。
 
 在隔离 workbench 生成候选，运行 `scripts/office/validate.py` 并核对实际内容。涉及关系、域、批注、修订、隐藏或身份信息、图像、题注、样式或格式清单再用 `scripts/audit_docx.py`。普通精确替换已有结构与范围检查时不重复全面审计。重开并核对受影响部件。
 

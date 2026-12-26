@@ -12,4 +12,4 @@ description: "编辑、压缩或终审已有中英文学术文本、研究报告
 - 多轮返修、多人协作或需要净稿与标注稿时才读[修订流程](references/revision-workflow.md)。单条审稿回复按[投稿材料](../academic-publishing/references/submission-materials.md)处理。
 - 基金、投稿信或科研邮件读[专门文种](references/writing-modes.md)。实际编辑 Word 时配合 `docx` 核对结构、修订和显示。
 
-正式稿交付前运行 `python scripts/check_defensive_writing.py 文件 --json`，ERROR 清零或逐条说明豁免理由。支持 md、txt、docx，位置为行号或段落号及句序。用 `--waivers 理由.json` 提交从当前问题 ID 到非空理由的 JSON 对象，过期编号须重新核实。WARN 由作者按语境判断。
+正式稿交付前运行 `python scripts/check_defensive_writing.py 文件 --json`。每条候选都要改写后复查或写明具体保留理由，尚有未处置项就不交付。脚本按行或段及句序定位 md、txt、docx，不判断正误。`--waivers 理由.json` 接受当前候选 ID 到理由的映射。脚本按文件名或标题识别审稿回复、操作指南和受托报告，跳过过程类筛查。无文种标识时可加 `--service`。人工核实理由与事实，保留必要限定。

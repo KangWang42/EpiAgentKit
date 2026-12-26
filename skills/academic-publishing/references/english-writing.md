@@ -3,33 +3,11 @@
 > 英文稿的写作细则。各部件框架、写作流程与自检清单见本文件；使用 `english-phrasebank.md`
 > 审查时态、衔接、hedging、论断强度和模板痕迹，不从中复制套句。数字按固定结果名称从 `results/results.yaml` 读取；旧项目可读取旧版结果文件，没有项目结果数据文件时使用用户明确指定且来源可核验的正式结果。润色或改写同时执行 `academic-humanizer` 的事实保护与论断依据检查。
 
-## Contents
-1. Manuscript spine and section purposes
-2. Title
-3. Abstract
-4. Introduction
-5. Literature review (synthesis, not list)
-6. Aims / Significance / Scope
-7. Methods (reproducible)
-8. Results
-9. Discussion
-10. Conclusion
-11. Per-section self-check checklists
-
----
-
 ## 1 Manuscript spine
 
 Order in manuscript: Title → Abstract → Keywords → Introduction → Methods → Results → Discussion →
 (Conclusion) → References → Tables/Figures → Supplementary → Declarations. (Cover letter is separate;
 see `submission-materials.md`.)
-
-When the venue uses IMRaD, each section answers one question:
-- Introduction — **why** was the study done?
-- Methods — **how** was it done?
-- Results — **what** was found?
-- Discussion — **what do the findings mean?**
-- Conclusion — **what is the contribution and implication?**
 
 **Writing order**: Results + Methods first, then Introduction + Discussion, then Abstract + Title + cover letter.
 
@@ -39,21 +17,12 @@ the result, and the boundary on interpretation. Related results may share one li
 explanation; do not force every result to have a mechanism and significance sentence. Cross-check that the
 Introduction's gap is answered by Methods and Results and that the Discussion returns to that gap.
 
-Before revising existing prose, also build a fact lock containing every number, citation, equation,
-table/figure reference, technical term, and claim direction. If the author supplies prior work, note their
-sentence rhythm, preferred subjects, connective habits, and placement of hedging. Preserve these unless
-they impair clarity or accuracy.
-
----
+Follow `english-phrasebank.md` for author voice and the pre-edit fact check.
 
 ## 2 Title
 
 Include: study population/object · core exposure/intervention/method · core outcome · design/data source
-(when informative). Common patterns:
-- `Association between X and Y among Z: a cohort study`
-- `Effects of X on Y: evidence from [data source]`
-- `X and risk of Y: a population-based study`
-- `Interactive effects of X and Y on Z`
+(when informative).
 
 Title page items (per journal): Full title · Running title · Authors · Affiliations · Corresponding
 author · Author contributions · Word count · No. of tables/figures · Funding · Conflicts of interest ·
@@ -198,25 +167,6 @@ material boundary when omitting it would change how readers interpret the conclu
 Forbidden: new results; large new literature; causal over-claim; repeating the abstract; data-unrelated
 policy claims.
 
----
+## 11 Whole-draft check
 
-## 11 Per-section self-check (consolidated)
-
-Run before marking any section complete:
-
-| Section | Must pass |
-|---------|-----------|
-| Title | reflects design; no over-claim; meets journal title rules |
-| Abstract | explicit objective; key numbers w/ CI/P; conclusion = results; within word limit |
-| Introduction | specific gap; purpose maps to gap; no result leak; no fixed paragraph template |
-| Methods | reproducible; models map to aim; analysis platform/α stated when required; guideline followed |
-| Results | order matches objectives/estimands; tables/figures cited; numbers match source; no table-by-table rewrite |
-| Discussion | returns to gap; related findings grouped; specific comparisons; limitations and implications proportionate |
-| Conclusion | no new content; no over-claim; proportionate |
-
-Cross-section coherence (whole-draft): sample size consistent everywhere; same number in Abstract = Results
-= Discussion = tables = source; Introduction gap answered by Results; Discussion returns to Introduction;
-tense usage per `english-phrasebank.md`.
-
-After any edit, compare the revised section against the fact lock. A fluent rewrite that changes a number,
-citation, equation, table/figure reference, claim direction, population, outcome, or time window fails review.
+Apply each section’s self-check before marking it complete. Verify consistent sample sizes and estimates across the source, tables, abstract, results and discussion. Check that the findings answer the original question, then review tense and compare the final text against the fact list in `english-phrasebank.md`.

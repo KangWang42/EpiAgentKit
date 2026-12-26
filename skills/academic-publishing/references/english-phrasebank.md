@@ -2,15 +2,6 @@
 
 > Use these cues to decide what a sentence must do, not to retrieve ready-made sentences. Draft from the study's evidence and terminology first. Pair with `english-writing.md`, `submission-materials.md`, and `academic-humanizer`.
 
-## Contents
-
-1. Tense by function
-2. Coherence
-3. Hedging and claim strength
-4. Drafting cues by section
-5. Template-trace audit
-6. Fact lock and author voice
-
 ## 1 Tense by function
 
 | Function | Usual tense |
@@ -45,34 +36,9 @@ Choose verbs from the evidence:
 
 Keep legitimate hedging, necessary passive voice, `we`, technical terms, equations, symbols, citation keys, and deliberate terminology repetition.
 
-## 4 Drafting cues by section
+Follow the section requirements in [English IMRaD](english-writing.md). Draft from the study’s evidence. Use a subject, action and object for reproducible methods. Vary table references naturally. Avoid a stock call for further research at the end of the abstract or conclusion.
 
-Answer the relevant questions with exact study content. Do not begin from a stock sentence and substitute X, Y, and Z.
-
-### 4.1 Introduction
-
-- Context: What verified burden, mechanism, policy issue, or decision makes this question consequential?
-- Evidence: What do the closest studies agree on, and where do populations, measurements, methods, or estimates differ?
-- Gap: What quantity, population, time window, mechanism, or decision remains unresolved and is answerable here?
-- Aim: What primary and secondary questions does this study estimate or test?
-
-### 4.2 Methods
-
-Write subject + action + object + the parameters or definitions needed for replication. Include rationale when it affects bias, interpretation, or reproducibility. Report exclusions, missing data, quality control, deviations, diagnostics, and validation status where they help a reviewer assess the work. Remove abandoned attempts and engineering logs.
-
-### 4.3 Results
-
-Name the comparison or estimand, then report the estimate, uncertainty, denominator, time point, and model level needed to interpret it. Group related numbers. Point to a table or figure where useful, but do not make every paragraph begin with `Table N shows` or end with `These results suggest`.
-
-### 4.4 Discussion
-
-Select the moves supported by evidence: summarize a principal finding, compare a specific prior estimate, explain a discrepancy, consider a supported mechanism, state an implication, or delimit applicability. Related findings may share one paragraph. Do not force each paragraph through all moves.
-
-### 4.5 Abstract and conclusion
-
-Compress the actual objective, design, population, main estimate, uncertainty, scope, and evidence-proportionate contribution. Do not append `further research is needed`, `these findings highlight`, or a generic impact clause merely to create a conventional ending.
-
-## 5 Template-trace audit
+## 4 Template-trace audit
 
 Review, do not automatically delete, the following:
 
@@ -87,8 +53,8 @@ Review, do not automatically delete, the following:
 
 Use the migration test: if a sentence or paragraph could move unchanged to an unrelated manuscript, replace it with verified study-specific content or remove it. Pattern matches in titles, technical terms, or genuinely necessary transitions may remain with a reason.
 
-## 6 Fact lock and author voice
+## 5 Fact lock and author voice
 
-Before editing, record every number, unit, citation, equation, table or figure reference, population, outcome, time window, and claim direction. After editing, compare them one by one. A fluent rewrite that changes any item fails review.
+Check the original against the [fact list](../../academic-humanizer/references/chinese-academic-style.md) before and after editing.
 
 If the author supplies prior writing, match stable features such as sentence rhythm, preferred subjects, connective habits, terminology, and placement of hedging. Do not copy source sentences or manufacture a casual persona. Without a sample, use precise, restrained, venue-appropriate prose and let the study's actual evidence create variation.

@@ -5,57 +5,20 @@
 > Prerequisite: a near-final manuscript with locked data. Author info / ethics / funding missing →
 > `[NEED CONFIRMATION: item]`, never invent. Files go to `paper/submission/` (legacy projects: `07_paper/submission/`).
 
-## Contents
-1. Cover Letter
-2. Response to Reviewers / rebuttal
-3. Highlights
-4. Graphical Abstract (text spec)
-5. Title Page & Declarations
-6. Editorial and research correspondence
-7. Pre-submission checklist
-
----
-
 ## 1 Cover Letter
 
-Structure: Header (corresponding author affiliation) → Date → Salutation (editor name + journal) → Opening
-(title, article type, target journal) → Background (~80–120 words: why the study) → Key findings →
-Contribution (why it fits this journal) → Statements (originality, no concurrent submission, no conflict of
-interest, ethics, all authors approved) → Closing → Corresponding author info.
+Write to the verified editor of the target journal. Check the editor’s name on the official editorial board page. Include the date, corresponding author’s affiliation and contact details, manuscript title, article type and journal. Introduce the question and gap in about 80–120 words, then give the principal finding, contribution and fit to the journal without repeating the abstract.
 
-Get the editor name from the journal's Editorial Board, not a guess. Keep background concise — do not
-restate the abstract.
+Verify originality, concurrent submission status, competing interests, ethics and all authors’ approval before making any declaration. State each fact as documented and flag missing confirmations.
 
-Templates:
-```
-Dear Dr. [Surname],
-
-We are pleased to submit our manuscript entitled "[Title]" for consideration as a [Article Type] in
-[Journal Name].
-
-[Topic] has become an important issue because [reason]. Although previous studies have examined [known
-evidence], limited evidence is available regarding [specific gap]. Understanding [specific issue] is
-important for [clinical/public health/theoretical/policy relevance].
-
-In this study, we found that [main finding 1]. We also observed that [main finding 2]. These findings
-provide [type of evidence] and may help [implication]. We believe this work is well suited to [Journal
-Name] because [fit].
-
-This manuscript has not been published elsewhere and is not under consideration by any other journal. All
-authors have approved the submission. The authors declare no conflicts of interest. [Ethics statement if
-applicable.]
-
-Thank you for considering our manuscript. We look forward to hearing from you.
-
+```text
+Dear Dr. [verified surname],
+Please consider “[title]” for publication as [article type] in [journal].
+[Specific problem and gap.] [Principal finding and fit.]
+[Verified declarations required by this journal.]
 Sincerely,
-[Corresponding Author Name, affiliation, email]
+[Corresponding author, affiliation and contact details]
 ```
-
-Self-check: editor name from official Editorial Board; journal name & article type accurate; background
-concise (not abstract redux); fit-to-journal stated; originality/no-concurrent/COI/ethics statements
-present; corresponding author info complete.
-
----
 
 ## 2 Response to Reviewers / rebuttal
 

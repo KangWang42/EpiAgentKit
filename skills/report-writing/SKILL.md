@@ -39,4 +39,4 @@ description: 撰写、续写或重构中文分析报告、进展报告、操作�
 
 表图只选对读者有独立贡献的，优先复用，核对尺寸、题注与引用。咨询交付包转 `epi-project-audit` 写入分支。
 
-正式稿交付前运行 `python ../academic-humanizer/scripts/check_defensive_writing.py 文件 --json`，ERROR 清零或逐条说明豁免理由。
+正式稿交付前运行 `python ../academic-humanizer/scripts/check_defensive_writing.py 文件 --json`，按 `academic-humanizer` 逐条改写或说明具体保留理由，未处置完不得交付。

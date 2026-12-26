@@ -203,7 +203,7 @@ README 仅并排展示两份文档的第一页，Word 与 PDF 包含连续单栏
 | `report-writing` | 把已核验结果整理成报告正文 | [分析报告 DOCX](docs/demo/output/document-skills/report-writing/fixed-cohort-survival-report.docx) · [复现核查备忘录 DOCX](docs/demo/output/document-skills/report-writing/fixed-cohort-reproducibility-memo.docx) |
 | `epi-project-audit` 咨询打包 | 把已完成分析整理为外发交付包 | [具体交付图](docs/showcase/illustrations/consulting-delivery.png) · [咨询项目结构示例](docs/showcase/project-init/consulting.md) |
 | `manuscript-peer-review` | 以同行评审人身份生成可定位审稿报告 | [同行评审 DOCX](docs/demo/output/document-skills/manuscript-peer-review/cohort-manuscript-review-report.docx) · [审稿标准](skills/manuscript-peer-review/references/review-criteria.md) |
-| `epi-project-audit` | `python <skill>/scripts/run_check_project.py <项目根> --json` | [审查清单](skills/epi-project-audit/references/audit-checklist.md) · [论断校准](skills/epi-project-audit/references/claim-calibration.md) |
+| `epi-project-audit` | `python <skill>/scripts/run_check_project.py <项目根> --release --json` | [审查清单](skills/epi-project-audit/references/audit-checklist.md) · [论断校准](skills/epi-project-audit/references/claim-calibration.md) |
 | `build-web-ui` | 按网页类型、主题配色与组件行为创建、美化或验收真实网页与 Web UI | [桌面示例](docs/showcase/build-web-ui/desktop.png) · [手机示例](docs/showcase/build-web-ui/mobile.png) · [实际 HTML](docs/showcase/build-web-ui/index.html) · [视觉设计手册](skills/build-web-ui/references/design-playbook.md) · [配色系统](skills/build-web-ui/references/color-systems.md) · [开源组件采用](skills/build-web-ui/references/external-design-research.md) · [浏览器验收规范](skills/build-web-ui/references/quality-gates.md) |
 | `docx` / `pdf` | 打开、渲染、验证或转换实际文件 | [Word](docs/demo/output/academic-publishing/manuscript-preview-zh.docx) · [PDF](docs/demo/output/academic-publishing/manuscript-preview-zh.pdf) |
 | `xlsx` | 读取、清洗、创建或核验工作簿 | [工作簿操作规范](skills/xlsx/SKILL.md)；需绑定用户数据后生成，不放虚构表格 |
@@ -388,8 +388,10 @@ python scripts/epiagentkit.py list
 python scripts/epiagentkit.py install --target all --preset custom --skills academic-ppt,report-writing --with-rules --yes
 
 # 对正式研究项目运行项目最终检查
-python scripts/epiagentkit.py check-project <项目根>
+python scripts/epiagentkit.py check-project <项目根> --release
 ```
+
+日常复核省略 `--release`，只列出写作候选。正式交付加上该选项，按 `academic-humanizer` 处理每句候选。即使只有 WARN，尚有候选未处置也会返回失败。
 
 Codex 默认把自定义 skills 安装到官方目录 `~/.agents/skills/`。`--codex-layout codex` 与 `both` 仅用于兼容旧布局，并会提示重复技能风险。Antigravity (agy CLI、App 2.0 与 IDE) 统一使用 `~/.gemini/config/`：规则由 `CLAUDE.md` 确定性拆分为 `~/.gemini/config/rules/epiagentkit-rules-*.md`（均带 `trigger: always_on` 且单文件不超过 24,000 字节，避免截断并保留用户个人 `~/.gemini/GEMINI.md`），skills 同步到 `~/.gemini/config/skills/` 并检查 CLI 额外目录中的同名重复，hooks 以顶层 `"epiagentkit"` 项合并写入 `~/.gemini/config/hooks.json`。
 

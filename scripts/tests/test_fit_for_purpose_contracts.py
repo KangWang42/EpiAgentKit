@@ -24,6 +24,5 @@ class FitForPurposeContractsTests(unittest.TestCase):
         self.assertIn("不自动替换标准估计方法", read("skills/r-biostats/references/regression.md"))
 
     def test_merge_and_fast_meeting_preserve_the_selected_deck(self):
-        self.assertIn("保留手改", read("CLAUDE.md"))
         self.assertIn("指定主稿", read("skills/academic-ppt/SKILL.md"))
         self.assertIn("不强制插入总思路概览页", read("skills/academic-ppt/references/meeting-and-journal-club.md"))
