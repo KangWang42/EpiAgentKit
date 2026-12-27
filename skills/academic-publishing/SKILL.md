@@ -47,4 +47,4 @@ description: "起草或重写论文、投稿材料与审稿回复，核对返修
 
 正式投稿、返修提交、外发或归档还必须按 `submission-signoff.md` 锁定唯一当前稿，确认研究事实和分析层级，复用适用的项目审查、引文核验、修订闭合和文件检查证据，并运行 `scripts/validate_manuscript_contract.py <稿件约定> --signoff --json`。返修同时运行 `../academic-humanizer/scripts/validate_revision_state.py <修订状态> --signoff --json`；前者判定整套稿件是否可以提交，后者只判定逐条意见是否闭合，二者不重复检查。正式项目用 `epi-project-audit` 核对数据链和结果来源；外部稿件没有项目级结果文件时使用已声明的只读证据映射，不为提交前确认补建结果文件。任何仍可能改变研究设计、样本、量表、方法、结果、结论或伦理合规的作者待确认事项均阻止“可提交”结论。
 
-正式稿交付前运行 `python ../academic-humanizer/scripts/check_defensive_writing.py 文件 --json`，按 `academic-humanizer` 逐条改写或说明具体保留理由，未处置完不得交付。
+正式稿交付前按 `academic-humanizer` 的[正式稿逐段复核](../academic-humanizer/SKILL.md#正式稿逐段复核)执行。

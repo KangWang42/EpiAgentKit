@@ -391,7 +391,7 @@ python scripts/epiagentkit.py install --target all --preset custom --skills acad
 python scripts/epiagentkit.py check-project <项目根> --release
 ```
 
-日常复核省略 `--release`，只列出写作候选。正式交付加上该选项，按 `academic-humanizer` 处理每句候选。即使只有 WARN，尚有候选未处置也会返回失败。
+日常复核省略 `--release`，不检查写作记录。正式交付加上该选项，缺少有效的[逐段复核记录](skills/academic-humanizer/SKILL.md#正式稿逐段复核)时检查失败。
 
 Codex 默认把自定义 skills 安装到官方目录 `~/.agents/skills/`。`--codex-layout codex` 与 `both` 仅用于兼容旧布局，并会提示重复技能风险。Antigravity (agy CLI、App 2.0 与 IDE) 统一使用 `~/.gemini/config/`：规则由 `CLAUDE.md` 确定性拆分为 `~/.gemini/config/rules/epiagentkit-rules-*.md`（均带 `trigger: always_on` 且单文件不超过 24,000 字节，避免截断并保留用户个人 `~/.gemini/GEMINI.md`），skills 同步到 `~/.gemini/config/skills/` 并检查 CLI 额外目录中的同名重复，hooks 以顶层 `"epiagentkit"` 项合并写入 `~/.gemini/config/hooks.json`。
 

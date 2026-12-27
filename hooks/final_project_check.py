@@ -152,8 +152,8 @@ def finding(
     category = check.split(".", 1)[0]
     guidance = {
         "writing": (
-            "Formal prose may need revision or a documented exception.",
-            "Review the sentence with check_defensive_writing.py and verify each waiver.",
+            "The manuscript lacks a valid paragraph review record.",
+            "Follow academic-humanizer and verify the record with review_record.py.",
         ),
         "contract": (
             "The project-specific validation contract cannot be applied reliably.",
@@ -947,9 +947,9 @@ def secret_check(
 
 
 def writing_check(project: Path, roots: list[Path], contract: dict, findings: list) -> None:
-    """Inspect active manuscripts on explicit project checks only. Never log their text."""
+    """Validate review records at release without logging manuscript text or reasons."""
     script = (Path(__file__).resolve().parents[1] / "skills" / "academic-humanizer"
-              / "scripts" / "check_defensive_writing.py")
+              / "scripts" / "review_record.py")
     checker = None
     for path, rel in active_files(project, roots, contract):
         if rel.parts[0] not in {"paper", "07_paper", "05_reports", "reports"}:
@@ -958,30 +958,27 @@ def writing_check(project: Path, roots: list[Path], contract: dict, findings: li
             continue
         if path.stem.casefold() in {"readme", "claude", "agents", "references", "template"}:
             continue
-        waiver = path.with_name(path.name + ".waivers.json")
-        if any(p.resolve() != p or inside(p, roots) for p in (path, waiver)):
-            finding(findings, "ERROR", "writing.unsafe_path", rel)
-            continue
         if checker is None:
-            spec = importlib.util.spec_from_file_location("defensive_writing", script)
+            spec = importlib.util.spec_from_file_location("review_record", script)
             if not script.is_file() or not spec or not spec.loader:
                 finding(findings, "ERROR", "writing.unavailable", rel)
                 return
             checker = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(checker)
+        record = checker.record_path(path)
+        if any(p.resolve() != p or inside(p, roots) for p in (path, record)):
+            finding(findings, "ERROR", "writing.unsafe_path", rel)
+            continue
         try:
-            reasons = checker.read_waivers(waiver) if waiver.exists() else None
-            report = checker.check(path, reasons)
-        except (OSError, ValueError, KeyError, RuntimeError, checker.ET.ParseError, checker.BadZipFile) as exc:
+            problems = checker.verify(path, record)
+        except checker.INPUT_ERRORS as exc:
             finding(findings, "ERROR", "writing.invalid_input", rel, type(exc).__name__)
             continue
-        for item in report["findings"]:
-            level = "INFO" if "waiver" in item else item["level"]
-            finding(findings, level, "writing." + item["type"], rel,
-                    f"{item['location']} {item['id']}")
+        if problems:
+            finding(findings, "ERROR", "writing.invalid_record", rel, ", ".join(problems))
 
 
-def run_checks(project: Path) -> list[dict[str, str]]:
+def run_checks(project: Path, *, release: bool = False) -> list[dict[str, str]]:
     project = project.expanduser().resolve(strict=False)
     findings: list[dict[str, str]] = []
     if not project.is_dir():
@@ -999,7 +996,8 @@ def run_checks(project: Path) -> list[dict[str, str]]:
     result_sync_check(project, contract, findings)
     log_check(project, protected, contract, findings)
     secret_check(project, protected, contract, findings)
-    writing_check(project, protected, contract, findings)
+    if release:
+        writing_check(project, protected, contract, findings)
     submission_state_check(project, findings)
     return findings
 
@@ -1007,7 +1005,7 @@ def run_checks(project: Path) -> list[dict[str, str]]:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("project", nargs="?", type=Path, default=Path.cwd())
-    parser.add_argument("--release", action="store_true", help="Require decisions for every writing candidate")
+    parser.add_argument("--release", action="store_true", help="Require current paragraph review records for formal manuscripts")
     parser.add_argument("--json", action="store_true", dest="as_json")
     return parser.parse_args(argv)
 
@@ -1015,17 +1013,13 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     project = args.project.expanduser().resolve(strict=False)
-    findings = run_checks(project)
-    pending = [item for item in findings if item["check"].startswith("writing.") and item["level"] != "INFO"]
-    if not args.release:
-        for item in pending:
-            item["level"] = "WARN"
+    findings = run_checks(project, release=args.release)
     errors = [item for item in findings if item["level"] == "ERROR"]
-    ok = not errors and not (args.release and pending)
+    ok = not errors
     if args.as_json:
         print(
             json.dumps(
-                {"ok": ok, "project": str(project), "findings": findings, "writing_pending": len(pending)},
+                {"ok": ok, "project": str(project), "findings": findings},
                 ensure_ascii=False,
                 indent=2,
             )
@@ -1041,7 +1035,7 @@ def main(argv: list[str] | None = None) -> int:
         print(
             f"Final project check {'passed' if ok else 'failed'}: "
             f"{len(errors)} error(s), "
-            f"{sum(item['level'] == 'WARN' for item in findings)} warning(s), {len(pending)} writing item(s) pending"
+            f"{sum(item['level'] == 'WARN' for item in findings)} warning(s)"
         )
     return 0 if ok else 1
 

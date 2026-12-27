@@ -69,7 +69,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("project", type=Path, nargs="?", default=Path.cwd())
     parser.add_argument("--json", action="store_true", dest="as_json")
-    parser.add_argument("--release", action="store_true", help="Require decisions for every writing candidate")
+    parser.add_argument("--release", action="store_true", help="Require current paragraph review records for formal manuscripts")
     parser.add_argument("--repo-root", type=Path)
     parser.add_argument("--print-cli", action="store_true")
     return parser.parse_args()
