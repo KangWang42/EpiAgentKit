@@ -60,7 +60,7 @@ description: "从真实数据或已验证结果绘制、修改或审查 R/Python
 
 - R 使用项目现有 ggplot2 或既定绘图栈；Python 使用项目既有 matplotlib/seaborn 等。R 项目没有既定主题时，加载 [scripts/fig_setup.R](scripts/fig_setup.R)（新项目已复制到 `02_code/vendored/fig_setup.R`）：`theme_pub(language = "english" | "chinese" | "mixed")` 注册英文与中文字体，`pub_palette()` 和 `scale_color_pub()` 优先读取项目 `PALETTE`，`save_fig(p, stem, type = )` 按 `fig_dim()` 的推荐尺寸导出，默认只生成 PNG 预览。`ggsurvplot` 等组合对象用 `ragg` 设备导出，不用基础 `png()`。普通包缺失按依赖分流，用户不安装时优先验证现有 R 环境中的等价实现。
 
-- 代码写入主流程或 L 目标脚本并实际运行。验证完整日志、文件可打开性、像素或物理尺寸、字体、裁切、颜色、数值与结果清单。
+- 代码写入主流程或 L 目标脚本并实际运行。验证完整日志、文件可打开性、像素或物理尺寸、字体、颜色、数值与结果清单。成图后检查标签、图例和数据线有无相互遮挡或裁切。
 
 - 本轮已知修改全部明确后，在真实论文页、报告、PPT 或交付包中检查正式图一次；孤立图看起来清楚不代表嵌入后的字号、裁切和信息层级可读。用户要求立即交付、修改已完成或后续工作需要当前正式文件时，直接完成相应检查。
 
