@@ -41,7 +41,6 @@ PUBLICATION_FIGURE_FILES = (
     "SKILL.md",
     "references/chart-gallery.md",
     "references/manuscript-layout.md",
-    "references/recipe-quarantine.md",
     "scripts/fig_setup.R",
 )
 IGNORED_NAMES = {".DS_Store", "Thumbs.db"}

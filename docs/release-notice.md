@@ -14,7 +14,6 @@ release 1.4 包含 `SKILLS_INCLUDED.txt` 列出的 17 个 skills、`CLAUDE.md`�
 - `academic-ppt` 和 `academic-publishing` 的中大专属分支：包含中山大学模板资产，本 release 不提供机构模板。
 - `python-ecg-analysis`：属于本机开发内容。
 - `epiagentkit-maintenance`：依赖完整源仓库的规则、hooks、scripts、测试与同步器，不适合轻量包；只分发其中不依赖维护流程的独立检索脚本，不分发该 skill 及其其它资源。
-- `publication-figures/references/recipes_common_50/`、`recipes_advanced/`、旧目录索引和目录生成资料：来源、许可、依赖和统计方法尚未完成核查。包内仅保留 `recipe-quarantine.md` 说明其隔离原因。
 
 ## 三、外部能力与运行时
 

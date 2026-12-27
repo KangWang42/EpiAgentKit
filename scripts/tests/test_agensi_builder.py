@@ -47,9 +47,10 @@ class AgensiBuilderTests(unittest.TestCase):
             package = self.builder.build(name)
             self.assertFalse(package.warnings, package.warnings)
 
-    def test_publication_figures_excludes_third_party_recipes(self):
+    def test_publication_figures_includes_rendering_files(self):
         package = self.builder.build("publication-figures")
-        self.assertFalse(any("recipes_" in path for path in package.files))
+        for path in ("references/chart-gallery.md", "references/manuscript-layout.md", "scripts/fig_setup.R"):
+            self.assertIn(path, package.files)
 
     def test_zip_has_single_top_folder_and_bilingual_frontmatter(self):
         package = self.builder.build("epi-project-audit")

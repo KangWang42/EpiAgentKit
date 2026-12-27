@@ -20,19 +20,12 @@ import zipfile
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
-from build_release import distributable, distribution_bytes, FIXED_ZIP_TIME, IGNORED_NAMES, IGNORED_PARTS, IGNORED_SUFFIXES
+from build_release import (
+    FIXED_ZIP_TIME, IGNORED_NAMES, IGNORED_PARTS, IGNORED_SUFFIXES,
+    PUBLICATION_FIGURE_FILES, distributable, distribution_bytes,
+)
 
-# publication-figures ships only its vetted files; the recipe folders are
-# third-party material without redistribution rights.
-FILE_ALLOWLIST = {
-    "publication-figures": {
-        "SKILL.md",
-        "references/chart-gallery.md",
-        "references/manuscript-layout.md",
-        "references/recipe-quarantine.md",
-        "scripts/fig_setup.R",
-    },
-}
+FILE_ALLOWLIST = {"publication-figures": PUBLICATION_FIGURE_FILES}
 TEXT_SUFFIXES = {
     ".css", ".csv", ".html", ".js", ".json", ".md", ".py", ".r", ".sh",
     ".svg", ".toml", ".tsv", ".txt", ".xml", ".yaml", ".yml",

@@ -23,8 +23,7 @@ class RuntimeInstallPolicyTests(unittest.TestCase):
         for name in ("biostat-principles", "r-biostats", "python-biostats"):
             self.assertIn("references/runtime-dependencies.md", self.read(f"skills/{name}/SKILL.md"))
         figures = self.read("skills/publication-figures/SKILL.md")
-        self.assertIn("不得自动安装其中依赖", figures)
-        self.assertIn("不得把它们作为方法或样式依据", figures)
+        self.assertRegex(figures, r"外部绘图示例.*未核对.*来源.*许可证.*统计方法.*不得采用")
 
     def test_shared_dependency_policy_preserves_install_boundaries(self) -> None:
         policy = self.read(
