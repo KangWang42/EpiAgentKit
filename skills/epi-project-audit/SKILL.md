@@ -9,7 +9,7 @@ description: "只读审查研究项目、复核结果与发布质控。明确要
 
 日常复核只核实际变化的输入、脚本、关键断言、结果、结果使用位置和异常，不判定整项目可发布。R 正式质控、投稿、外发或归档运行 `python scripts/run_check_project.py <项目根> --release --json`，再按[审查清单](references/audit-checklist.md)核对六层，前层失败仍继续其余只读检查。自动检查不替代设计、解释、报告规范和数据授权审查。
 
-日常检查省略 `--release`，不检查写作记录。R 范围自动核对 `paper/`、`07_paper/`、`05_reports/` 和 `reports/` 下 md、txt、docx 正文的[逐段复核记录](../academic-humanizer/SKILL.md#正式稿逐段复核)，记录缺失或无效即不通过。其他目录的正式稿按同一入口单独核对。
+日常检查省略 `--release`，不检查写作记录。R 范围只核对 `.epiagentkit-layout.json` 声明的正式稿。未声明时检查 `paper/`、`07_paper/`、`05_reports/` 和 `reports/` 下的 md、txt、docx 正文。缺少有效的[逐段复核记录](../academic-humanizer/SKILL.md#正式稿逐段复核)即不通过。
 
 1. **数据与设计**：权威输入、原始数据只读、研究对象、时间零点、分析集、纳排、终点和 estimand。
 2. **代码与执行**：总运行脚本中每个步骤的实际输入、输出和研究职责，脚本依赖、随机设置、异常、最近一次成功运行的自动记录和环境说明。

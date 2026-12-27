@@ -39,4 +39,4 @@ description: 撰写、续写或重构中文分析报告、进展报告、操作�
 
 表图只选对读者有独立贡献的，优先复用，核对尺寸、题注与引用。咨询交付包转 `epi-project-audit` 写入分支。
 
-正式稿交付前按 `academic-humanizer` 的[正式稿逐段复核](../academic-humanizer/SKILL.md#正式稿逐段复核)执行。
+仅在 R 范围按 `academic-humanizer` 的[正式稿逐段复核](../academic-humanizer/SKILL.md#正式稿逐段复核)执行。

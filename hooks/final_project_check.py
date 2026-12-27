@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import fnmatch
 import hashlib
 import importlib.util
 import json
@@ -20,6 +21,7 @@ from _path_guard import raw_roots
 
 CHECK_CONTRACT_FILE = ".epiagentkit-check.json"
 LAYOUT_MANIFEST = ".epiagentkit-layout.json"
+WRITING_ROOTS = {"paper", "07_paper", "05_reports", "reports"}
 DATA_READINESS_PATH = Path("results/derived/data-readiness.json")
 DEFAULT_CONTRACT: dict[str, Any] = {
     "code_helper_files": [
@@ -278,7 +280,9 @@ def layout_check(
     roots: list[Path],
     contract: dict[str, Any],
     findings: list[dict[str, str]],
-) -> None:
+) -> list[str] | None:
+    """Return only valid formal writing patterns from the existing layout schema."""
+    patterns = []
     manifest_path = project / LAYOUT_MANIFEST
     if not manifest_path.is_file():
         finding(findings, "WARN", "layout.manifest_missing", Path(LAYOUT_MANIFEST))
@@ -336,6 +340,12 @@ def layout_check(
                 or not isinstance(entry.get("consumers"), list)
             ):
                 finding(findings, "WARN", "layout.artifact_class_invalid", Path(LAYOUT_MANIFEST), f"artifact@{index}")
+                continue
+            pattern = entry["pattern"].replace("\\", "/").removeprefix("./")
+            if entry["class"] in {"manuscript", "report", "delivery_package"} and not (
+                Path(pattern).anchor or ".." in Path(pattern).parts
+            ):
+                patterns.append(pattern)
         actual = layout_actual_paths(project, roots, contract)
         for rel, kind in actual.items():
             if len(rel.parts) == 1 and kind == "file":
@@ -348,7 +358,7 @@ def layout_check(
                 continue
             if not any(rel == root or root in rel.parents for root in declared_roots):
                 finding(findings, "WARN", "layout.category_undeclared", rel, kind)
-        return
+        return patterns
 
     entries = payload.get("entries") if isinstance(payload, dict) else None
     if (
@@ -386,6 +396,11 @@ def layout_check(
             finding(findings, "WARN", "layout.path_duplicate", rel)
             continue
         declared[rel] = (entry["kind"], entry["lifecycle"])
+        if entry["lifecycle"] == "current_deliverable":
+            if entry["kind"] == "file" and rel.suffix.lower() in {".md", ".txt", ".docx"}:
+                patterns.append(rel.as_posix())
+            elif entry["kind"] == "dir" and rel.parts and rel.parts[0] in WRITING_ROOTS:
+                patterns.append(rel.as_posix() + "/**/*")
 
     actual = layout_actual_paths(project, roots, contract)
     for rel, kind in actual.items():
@@ -398,6 +413,8 @@ def layout_check(
         inside_raw_root = any(root == declared_path or root in declared_path.parents for root in roots)
         if lifecycle != "planned" and rel not in actual and not inside_raw_root:
             finding(findings, "WARN", "layout.declared_missing", rel, kind)
+
+    return patterns
 
 
 def submission_state_check(project: Path, findings: list[dict[str, str]]) -> None:
@@ -946,17 +963,27 @@ def secret_check(
                         reported.add(marker)
 
 
-def writing_check(project: Path, roots: list[Path], contract: dict, findings: list) -> None:
+def matches_artifact(parts: tuple[str, ...], pattern: tuple[str, ...]) -> bool:
+    """Match the project-relative path. Only ** may consume multiple directory levels."""
+    if not pattern:
+        return not parts
+    if pattern[0] == "**":
+        return any(matches_artifact(parts[i:], pattern[1:]) for i in range(len(parts) + 1))
+    return bool(parts) and fnmatch.fnmatch(parts[0], pattern[0]) and matches_artifact(parts[1:], pattern[1:])
+
+
+def writing_check(project: Path, roots: list[Path], contract: dict, findings: list, patterns: list[str]) -> None:
     """Validate review records at release without logging manuscript text or reasons."""
     script = (Path(__file__).resolve().parents[1] / "skills" / "academic-humanizer"
               / "scripts" / "review_record.py")
     checker = None
     for path, rel in active_files(project, roots, contract):
-        if rel.parts[0] not in {"paper", "07_paper", "05_reports", "reports"}:
-            continue
         if path.suffix.lower() not in {".md", ".txt", ".docx"} or path.name.startswith(("~$", ".")):
             continue
-        if path.stem.casefold() in {"readme", "claude", "agents", "references", "template"}:
+        if patterns:
+            if not any(matches_artifact(rel.parts, Path(pattern).parts) for pattern in patterns):
+                continue
+        elif rel.parts[0] not in WRITING_ROOTS or path.stem.casefold() in {"readme", "claude", "agents", "references", "template"}:
             continue
         if checker is None:
             spec = importlib.util.spec_from_file_location("review_record", script)
@@ -973,9 +1000,15 @@ def writing_check(project: Path, roots: list[Path], contract: dict, findings: li
             problems = checker.verify(path, record)
         except checker.INPUT_ERRORS as exc:
             finding(findings, "ERROR", "writing.invalid_input", rel, type(exc).__name__)
-            continue
-        if problems:
+        else:
+            if not problems:
+                continue
             finding(findings, "ERROR", "writing.invalid_record", rel, ", ".join(problems))
+        if not patterns:
+            findings[-1]["action"] += (
+                " 未声明正式稿，已扫描默认目录。可在 .epiagentkit-layout.json 的 artifact_classes 中"
+                "用 manuscript 或 report 的 pattern 指定正式稿，例如 paper/final-*.docx。"
+            )
 
 
 def run_checks(project: Path, *, release: bool = False) -> list[dict[str, str]]:
@@ -987,7 +1020,7 @@ def run_checks(project: Path, *, release: bool = False) -> list[dict[str, str]]:
     contract = load_contract(project, findings)
     protected = raw_roots(project)
     git_raw_check(project, protected, findings)
-    layout_check(project, protected, contract, findings)
+    patterns = layout_check(project, protected, contract, findings)
     data_readiness_check(project, findings)
     code_check(project, contract, findings)
     artifact_sequence_check(project / "03_tables", TABLE_PATTERN, "tables", findings)
@@ -997,7 +1030,7 @@ def run_checks(project: Path, *, release: bool = False) -> list[dict[str, str]]:
     log_check(project, protected, contract, findings)
     secret_check(project, protected, contract, findings)
     if release:
-        writing_check(project, protected, contract, findings)
+        writing_check(project, protected, contract, findings, patterns or [])
     submission_state_check(project, findings)
     return findings
 

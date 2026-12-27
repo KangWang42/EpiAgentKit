@@ -49,11 +49,9 @@
 ## 自检（生成后必跑）
 
 ```powershell
-$pp = New-Object -ComObject PowerPoint.Application
-$pres = $pp.Presentations.Open("绝对路径.pptx", $true, $false, $false)
-$pres.Export("png输出目录", "PNG", 1280, 720)
-$pres.Close(); try { $pp.Quit() } catch {}
+powershell -NoProfile -File "<pptx技能绝对目录>\scripts\render_slides.ps1" -InputPath "<演示文稿绝对路径.pptx>" -OutputDir "<空目录绝对路径>"
 ```
+该脚本在 PowerPoint 已运行时拒绝启动，避免影响用户已打开的文件。
 
 逐页读 PNG 检查（**每一项不合格都要改了重生成，不许将就**）：
 

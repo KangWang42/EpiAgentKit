@@ -16,7 +16,7 @@ license: Proprietary. LICENSE.txt has complete terms
 | 来源 | 操作 |
 | --- | --- |
 | 用户提供的模板 | 以该文件为准，保留母版、版式、主题、品牌和固定组件；按 [editing.md](editing.md) 中的模板编辑流程进行，不改走从零生成流程 |
-| 无模板 | 学术内容加载 `academic-ppt`；完整读取 [中性设计参考](design-reference.md)，从零生成时再读取 [PptxGenJS 参考](pptxgenjs.md) |
+| 无模板 | 学术内容加载 `academic-ppt`；完整读取 [中性设计参考](design-reference.md)，从零生成时按项目已有环境选 officer、python-pptx 或 [pptxgenjs](pptxgenjs.md)，缺少 pptxgenjs 时用已有工具，不停工、不安装。 |
 
 模板派生的文件完成后确认：模板仍可见，版式关系和品牌资源没有丢失，没有残留占位文字。
 
