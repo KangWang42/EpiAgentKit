@@ -64,48 +64,36 @@ def prepare(path):
 
 def record_path(path): return path.with_name(path.name + SUFFIX)
 
-def decisions(file, paragraphs):
-    data = json.loads(file.read_text(encoding='utf-8-sig'))
-    if not isinstance(data, dict) or set(data) != {'reviewer', 'items'} or data['reviewer'] not in ('自审', '独立会话') or not isinstance(data['items'], list):
-        raise ValueError('invalid reviewer or items')
-    result = {}
-    for r in data['items']:
-        i = r.get('id') if isinstance(r, dict) else None
-        if (type(i) != int or not 0 < i <= len(paragraphs) or i in result or r.get('hash') != paragraphs[i-1]['hash']
-                or set(r) - {'id', 'hash', 'decision', 'reason'} or r.get('decision') not in ('保留', '改写', '豁免')
-                or not isinstance(r.get('reason', ''), str) or r['decision'] == '豁免' and not r.get('reason', '').strip()):
-            raise ValueError(f'{i if type(i) == int else 0}: invalid or stale decision')
-        result[i] = (r['decision'], data['reviewer'])
-    return result
-
 def verify(path, record, summary=False):
     if record.absolute() != record_path(path).absolute() or record.is_symlink() or path.is_symlink():
         return ['wrong record path']
-    current, own, shared = prepare(path), {}, {}
-    for file in [record, *sorted(set(path.parent.glob('?*'+SUFFIX)) - {record})]:
-        if len(own) == len(current): break
-        source = file.with_name(file.name[:-len(SUFFIX)])
-        if not file.is_file() or file.is_symlink() or source.is_symlink() or not source.is_file():
-            continue
-        try:
-            rows = current if file == record else prepare(source)
-            valid = decisions(file, rows)
-            if file == record:
-                own = valid
-            elif len(valid) == len(rows) and all(d != '改写' for d, _ in valid.values()):
-                shared.update((p['hash'], valid[p['id']]) for p in rows)
-        except INPUT_ERRORS as exc:
-            if file == record:
-                return [str(exc) if type(exc) is ValueError else type(exc).__name__]
-    if any(d == '改写' for d, _ in own.values()):
-        return [f'{i}: pending rewrite' for i, (d, _) in own.items() if d == '改写']
-    matched = [own.get(p['id'], shared.get(p['hash'])) for p in current]
-    if not matched or None in matched:
-        return [f'{i}: missing review' for i, item in enumerate(matched, 1) if not item] or ['empty manuscript']
-    if summary:
-        decisions_used, reviewers = zip(*matched)
-        print(f'段数 {len(matched)}，改写 0，保留 {decisions_used.count("保留")}，豁免 {decisions_used.count("豁免")}，审核方式 {"、".join(sorted(set(reviewers)))}')
-    return []
+    if not record.is_file():
+        return ['missing review record']
+    try:
+        data = json.loads(record.read_text(encoding='utf-8-sig'))
+    except INPUT_ERRORS as exc:
+        return [type(exc).__name__]
+    if not isinstance(data, dict) or set(data) != {'reviewer', 'items'} or data['reviewer'] not in ('自审', '独立会话'):
+        return ['invalid reviewer or items']
+    rows, items = prepare(path), data['items']
+    if not rows or not isinstance(items, list) or len(items) != len(rows):
+        return [f'expected a nonempty review of {len(rows)} paragraphs']
+    errors, kept = [], 0
+    for row, item in zip(rows, items):
+        i = row['id']
+        if (not isinstance(item, dict) or set(item) - {'id', 'hash', 'decision', 'reason'}
+                or type(item.get('id')) != int or item['id'] != i or item.get('hash') != row['hash']
+                or not isinstance(item.get('reason', ''), str)):
+            errors.append(f'{i}: invalid or stale decision')
+        elif item.get('decision') == '保留':
+            kept += 1
+        elif item.get('decision') == '改写':
+            errors.append(f'{i}: pending rewrite')
+        elif item.get('decision') != '豁免' or not item.get('reason', '').strip():
+            errors.append(f'{i}: invalid decision or missing exemption reason')
+    if summary and not errors:
+        print(f'段数 {len(rows)}，改写 0，保留 {kept}，豁免 {len(rows)-kept}，审核方式 {data["reviewer"]}')
+    return errors
 
 if __name__ == '__main__':
     try:

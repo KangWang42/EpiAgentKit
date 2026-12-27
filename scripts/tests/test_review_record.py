@@ -36,6 +36,17 @@ class ReviewRecordTests(unittest.TestCase):
         self.assertTrue(review.verify(self.path, self.record))
         self.rows.pop()
         self.assertTrue(self.verify())
+        self.rows.clear()
+        self.assertTrue(self.verify())
+
+    def test_truncated_section_and_reordered_items_fail(self):
+        self.path.write_text('# 结果\n第一段。\n\n# 讨论\n第二段。', encoding='utf8')
+        self.assertFalse(self.verify())
+        self.path.write_text('# 结果\n第一段。', encoding='utf8')
+        self.assertTrue(review.verify(self.path, self.record))
+        self.rows.reverse()
+        self.path.write_text('# 结果\n第一段。\n\n# 讨论\n第二段。', encoding='utf8')
+        self.assertTrue(self.verify())
 
     def test_new_text_requires_new_review_only_for_edited_paragraph(self):
         self.assertFalse(self.verify())
@@ -126,39 +137,51 @@ class ReviewRecordTests(unittest.TestCase):
             ignore = self.project / folder
             ignore.mkdir(parents=True)
             (ignore / 'old.txt').write_bytes(self.path.read_bytes())
-        def audit(release, blocked):
-            cmd = [sys.executable, ROOT / 'skills/epi-project-audit/scripts/run_check_project.py',
-                   self.project, '--repo-root', ROOT, '--json']
-            proc = subprocess.run(cmd + (['--release'] if release else []), capture_output=True, encoding='utf8')
-            self.assertNotIn('第一段', proc.stdout + proc.stderr)
-            self.assertNotIn('内部理由', proc.stdout + proc.stderr)
-            data = json.loads(proc.stdout)
-            self.assertEqual(proc.returncode, int(blocked), data)
-            self.assertEqual(data['ok'], not blocked)
-            issues = [f for f in data['findings'] if f['check'].startswith('writing.')]
-            self.assertEqual([f['level'] for f in issues], ['ERROR'] if blocked else [])
-            return issues
-        audit(False, False)
-        self.assertIn('artifact_classes', audit(True, True)[0]['action'])
+        self.audit(release=False)
+        self.audit('paper/m.md')
         self.rows[0]['reason'] = '内部理由'
-        self.verify()
-        audit(True, False)
+        self.assertFalse(self.verify())
+        self.audit()
         self.path.write_text('第一段改动。\n\n第二段。', encoding='utf8')
-        audit(False, False)
-        audit(True, True)
+        self.audit(release=False)
+        self.audit('paper/m.md')
+
+    def audit(self, *expected, release=True):
+        cmd = [sys.executable, ROOT / 'skills/epi-project-audit/scripts/run_check_project.py',
+               self.project, '--repo-root', ROOT, '--json']
+        proc = subprocess.run(cmd + (['--release'] if release else []), capture_output=True, encoding='utf8')
+        self.assertNotIn('第一段', proc.stdout + proc.stderr)
+        self.assertNotIn('内部理由', proc.stdout + proc.stderr)
+        data = json.loads(proc.stdout)
+        self.assertEqual(proc.returncode, int(bool(expected)), data)
+        self.assertEqual(data['ok'], not expected)
+        issues = [f for f in data['findings'] if f['check'].startswith('writing.')]
+        self.assertEqual([f['level'] for f in issues], ['ERROR'] * len(expected))
+        self.assertCountEqual([Path(f['path']) for f in issues], [Path(p) for p in expected])
+
+    def test_layout_only_adds_to_recursive_release_scan(self):
         layout = self.project / '.epiagentkit-layout.json'
-        (self.path.parent / 'outline.md').write_text('提纲', encoding='utf8')
-        manuscript = {'class': 'manuscript', 'pattern': 'paper/**/m.*', 'producer': 'author', 'consumers': ['reader']}
-        declaration = dict(schema_version=2, policy='directory-and-artifact-types', categories=[],
-                           artifact_classes=[manuscript])
+        deep = Path('05_reports/包名/outputs/m.docx')
+        (self.project / deep.parent).mkdir(parents=True)
+        self.docx('<w:p><w:r><w:t>第一段。</w:t></w:r></w:p>').rename(self.project / deep)
+        ext = Path('out/report.txt')
+        for name in (ext, 'reports/sub/r.md', '07_paper/a.txt', 'paper/README.md', 'paper/template.docx'):
+            p = self.project / name
+            p.parent.mkdir(parents=True, exist_ok=True)
+            p.write_text('内容。', encoding='utf8')
+        required = ['paper/m.md', deep, 'reports/sub/r.md', '07_paper/a.txt']
+        artifacts = [{'class': kind, 'pattern': pattern, 'producer': 'author', 'consumers': ['reader']}
+                     for kind, pattern in [('manuscript', 'paper/*.pdf'), ('delivery_package', '05_reports/*.zip')]]
+        declaration = dict(schema_version=2, policy='directory-and-artifact-types', categories=[], artifact_classes=artifacts)
         layout.write_text(json.dumps(declaration), encoding='utf8')
-        self.assertEqual(Path(audit(True, True)[0]['path']), Path('paper/m.md'))
-        self.path.write_text('第一段。\n\n第二段。', encoding='utf8')
-        audit(True, False)
-        entry = dict(path='paper/m.md', kind='file', owner='author', purpose='paper', producer='author',
+        self.audit(*required)
+        artifacts.append(dict(artifacts[0], pattern='out/**/*.txt'))
+        layout.write_text(json.dumps(declaration), encoding='utf8')
+        self.audit(*required, ext)
+        entry = dict(path=ext.as_posix(), kind='file', owner='author', purpose='paper', producer='author',
                      consumer='reader', lifecycle='current_deliverable')
         layout.write_text(json.dumps(dict(schema_version=1, policy='declare-before-create', entries=[entry])), encoding='utf8')
-        audit(True, False)
+        self.audit(*required, ext)
 
     def test_reviewer_required_even_if_all_kept(self):
         for obj in [self.rows, {'items': self.rows}, {'reviewer': '其他', 'items': self.rows}]:
@@ -185,18 +208,19 @@ class ReviewRecordTests(unittest.TestCase):
         self.path.write_text(md, encoding='utf8')
         self.assertEqual([p['text'] for p in review.prepare(self.path)], expected)
 
-    def test_shared_hashes_need_current_source_and_only_unmatched_items(self):
+    def test_same_stem_docx_needs_own_full_record_and_takes_priority(self):
         self.path.write_text('第 一\n段。\n\n第二段。', encoding='utf8')
         self.assertFalse(self.verify())
-        body = '<w:p><w:r><w:t>第一段。</w:t></w:r></w:p>'
-        docx = self.docx(body)
+        docx = self.docx(''.join(f'<w:p><w:r><w:t>{text}</w:t></w:r></w:p>' for text in ('第一段。', '第二段。')))
         record = review.record_path(docx)
-        self.assertFalse(review.verify(docx, record))
-        self.assertFalse(record.exists())
-        self.docx(body + '<w:p><w:r><w:t>第三段。</w:t></w:r></w:p>')
-        self.assertEqual(review.verify(docx, record), ['2: missing review'])
-        item = dict(id=2, hash=hashlib.sha256('第三段。'.encode()).hexdigest(), decision='保留')
-        record.write_text(json.dumps(dict(reviewer='自审', items=[item])), encoding='utf8')
-        self.assertFalse(review.verify(docx, record))
-        self.path.write_text('过期正文。', encoding='utf8')
-        self.assertEqual(review.verify(docx, record), ['1: missing review'])
+        self.assertTrue(review.verify(docx, record))
+        self.assertTrue(review.verify(docx, self.record))
+        for items in ([], self.rows[:1]):
+            record.write_text(json.dumps(dict(reviewer='自审', items=items)), encoding='utf8')
+            self.assertTrue(review.verify(docx, record))
+        record.unlink()
+        self.audit('paper/m.docx')
+        self.record.unlink()
+        self.path.with_suffix('.txt').write_text('源稿。', encoding='utf8')
+        record.write_text(json.dumps(dict(reviewer='自审', items=self.rows)), encoding='utf8')
+        self.audit()

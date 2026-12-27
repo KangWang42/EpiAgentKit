@@ -293,28 +293,13 @@ def main() -> int:
             detail = (result.stdout + result.stderr).strip()
             problems.append(f"{skill_dir.name}: quick_validate failed: {detail}")
 
-    evidence_tests = subprocess.run(
-        [
-            sys.executable,
-            "-m",
-            "unittest",
-            "discover",
-            "-s",
-            "skills/evidence-research/tests",
-            "-p",
-            "test_*.py",
-        ],
-        cwd=ROOT,
-        capture_output=True,
-        text=True,
-        encoding="utf-8",
-        errors="replace",
-    )
-    if evidence_tests.returncode:
-        problems.append(
-            "evidence-research offline tests failed: "
-            + (evidence_tests.stdout + evidence_tests.stderr).strip()
+    for command in (["-m", "unittest", "discover", "-s", "skills/evidence-research/tests"], ["scripts/tests/test_safety.py"]):
+        result = subprocess.run(
+            [sys.executable, *command],
+            cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace",
         )
+        if result.returncode:
+            problems.append(f"{command[-1]} failed: " + (result.stdout + result.stderr).strip())
 
     routing_path = ROOT / "scripts/skill_routing_cases.json"
     try:
@@ -352,8 +337,7 @@ def main() -> int:
     except (OSError, json.JSONDecodeError, TypeError) as error:
         problems.append(f"routing cases could not be validated: {error}")
 
-    # Keep prohibitions with safety or routing impact. Positive policies are
-    # checked at their owner in test_safety.py, run by discovery above.
+    # test_safety.py checks positive policies at their source.
     forbidden = {
         "AGENTS.md": ("commit and normally push",),
         "CLAUDE.md": (

@@ -399,7 +399,7 @@ def layout_check(
         if entry["lifecycle"] == "current_deliverable":
             if entry["kind"] == "file" and rel.suffix.lower() in {".md", ".txt", ".docx"}:
                 patterns.append(rel.as_posix())
-            elif entry["kind"] == "dir" and rel.parts and rel.parts[0] in WRITING_ROOTS:
+            elif entry["kind"] == "dir" and rel.parts:
                 patterns.append(rel.as_posix() + "/**/*")
 
     actual = layout_actual_paths(project, roots, contract)
@@ -976,15 +976,20 @@ def writing_check(project: Path, roots: list[Path], contract: dict, findings: li
     """Validate review records at release without logging manuscript text or reasons."""
     script = (Path(__file__).resolve().parents[1] / "skills" / "academic-humanizer"
               / "scripts" / "review_record.py")
-    checker = None
+    manuscripts, word = {}, {}
     for path, rel in active_files(project, roots, contract):
         if path.suffix.lower() not in {".md", ".txt", ".docx"} or path.name.startswith(("~$", ".")):
             continue
-        if patterns:
-            if not any(matches_artifact(rel.parts, Path(pattern).parts) for pattern in patterns):
-                continue
-        elif rel.parts[0] not in WRITING_ROOTS or path.stem.casefold() in {"readme", "claude", "agents", "references", "template"}:
+        if path.stem.casefold() in {"readme", "claude", "agents", "references", "template"}:
             continue
+        stem = path.with_suffix("")
+        if path.suffix.lower() == ".docx":
+            word[stem] = path
+        if rel.parts[0] in WRITING_ROOTS or any(matches_artifact(rel.parts, Path(p).parts) for p in patterns):
+            manuscripts[path] = stem
+    checker = None
+    for path in dict.fromkeys(word.get(stem, source) for source, stem in manuscripts.items()):
+        rel = relative(path, project)
         if checker is None:
             spec = importlib.util.spec_from_file_location("review_record", script)
             if not script.is_file() or not spec or not spec.loader:
@@ -1004,11 +1009,6 @@ def writing_check(project: Path, roots: list[Path], contract: dict, findings: li
             if not problems:
                 continue
             finding(findings, "ERROR", "writing.invalid_record", rel, ", ".join(problems))
-        if not patterns:
-            findings[-1]["action"] += (
-                " 未声明正式稿，已扫描默认目录。可在 .epiagentkit-layout.json 的 artifact_classes 中"
-                "用 manuscript 或 report 的 pattern 指定正式稿，例如 paper/final-*.docx。"
-            )
 
 
 def run_checks(project: Path, *, release: bool = False) -> list[dict[str, str]]:
